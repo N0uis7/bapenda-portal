@@ -1,0 +1,3112 @@
+﻿========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\ComplaintController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreComplaintRequest;
+use App\Models\Complaint;
+use App\Models\Uppd;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class ComplaintController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $uppds = Uppd::aktif()->orderBy('name')->get();
+        $ticketResult = null;
+        $searchedTicket = trim((string) $request->query('ticket', ''));
+
+        if ($searchedTicket !== '') {
+            $ticketResult = Complaint::with(['uppd', 'responder'])
+                ->where('ticket_number', $searchedTicket)
+                ->first();
+        }
+
+        return view('frontend.complaints.index', compact('uppds', 'ticketResult', 'searchedTicket'));
+    }
+
+    public function store(StoreComplaintRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $data['attachment'] = $file->storeAs('complaints', $file->hashName(), 'public');
+        }
+
+        $prefix = 'BPD-' . now()->format('Ymd') . '-';
+        $countToday = Complaint::whereDate('created_at', today())->count() + 1;
+        $ticketNumber = $prefix . str_pad((string) $countToday, 4, '0', STR_PAD_LEFT);
+
+        while (Complaint::where('ticket_number', $ticketNumber)->exists()) {
+            $countToday++;
+            $ticketNumber = $prefix . str_pad((string) $countToday, 4, '0', STR_PAD_LEFT);
+        }
+
+        $data['ticket_number'] = $ticketNumber;
+        $data['status'] = 'Baru';
+
+        Complaint::create($data);
+
+        return redirect()
+            ->route('complaints.index', ['ticket' => $ticketNumber, 'tab' => 'cek-tiket'])
+            ->with('success', "Pengaduan/Permohonan Anda berhasil dikirim dengan Nomor Tiket: {$ticketNumber}. Simpan nomor tiket ini untuk memantau status penyelesaian.");
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\DataPpidController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\InfoPage;
+use Illuminate\View\View;
+
+class DataPpidController extends Controller
+{
+    public function showData(string $slug): View
+    {
+        return $this->renderSectionPage('data', $slug, 'frontend.data.show', 'Data & Layanan Informasi');
+    }
+
+    public function showPpid(string $slug): View
+    {
+        return $this->renderSectionPage('ppid', $slug, 'frontend.ppid.show', 'PPID Pelaksana');
+    }
+
+    private function renderSectionPage(string $section, string $slug, string $viewName, string $sectionLabel): View
+    {
+        $pages = InfoPage::aktif()->section($section)->get();
+        $page = $pages->firstWhere('slug', $slug);
+
+        if (! $page) {
+            abort(404);
+        }
+
+        return view($viewName, [
+            'page' => $page,
+            'pages' => $pages,
+            'section' => $section,
+            'sectionLabel' => $sectionLabel,
+        ]);
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\HomeController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Banner;
+use App\Models\Gallery;
+use App\Models\News;
+use App\Models\Service;
+use App\Models\Uppd;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function index(): View
+    {
+        $banners = Banner::active()->get();
+        $totalServices = Service::active()->count();
+        $latestNews = News::with(['category', 'author'])
+            ->published()
+            ->latest('published_at')
+            ->take(6)
+            ->get();
+        $galleries = Gallery::active()->latest('event_date')->get();
+        $uppds = Uppd::aktif()->orderBy('name')->take(6)->get();
+        $totalUppd = Uppd::aktif()->count();
+
+        return view('frontend.home', compact(
+            'banners',
+            'totalServices',
+            'latestNews',
+            'galleries',
+            'uppds',
+            'totalUppd'
+        ));
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\LayananPajakController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class LayananPajakController extends Controller
+{
+    public function index(): View
+    {
+        $services = $this->getServicesData();
+
+        return view('frontend.layanan-pajak.index', compact('services'));
+    }
+
+    public function show(string $slug): View
+    {
+        $services = $this->getServicesData();
+
+        if (! isset($services[$slug])) {
+            abort(404);
+        }
+
+        $service = $services[$slug];
+
+        return view('frontend.layanan-pajak.show', compact('service', 'services'));
+    }
+
+    private function getServicesData(): array
+    {
+        return [
+            'alat-berat' => [
+                'slug' => 'alat-berat',
+                'route_name' => 'layanan_pajak.alat_berat',
+                'pajak_route' => 'pajak.alat_berat',
+                'short_name' => 'Pelayanan PAB',
+                'name' => 'Pelayanan Pajak Alat Berat (PAB)',
+                'icon' => 'bi bi-truck-flatbed',
+                'menu_desc' => 'Ketentuan & alur pelayanan Pajak Alat Berat',
+                'cover' => asset('images/layanan-pajak/pab-PAB-dan-PAB-1-1024x576.jpg'),
+                'tarif_highlight' => '0,2% per 12 Bulan',
+                'masa_pajak' => '12 bulan berturut-turut sejak kepemilikan/penguasaan sah',
+                'dasar_hukum' => 'Peraturan Pemerintah (PP) Nomor 35 Tahun 2023 tentang Ketentuan Umum Pajak Daerah dan Retribusi Daerah dan Peraturan Daerah Provinsi Kalimantan Selatan Nomor 1 Tahun 2024 tentang Pajak Daerah dan Retribusi Daerah.',
+                'deskripsi' => 'Menurut Peraturan Pemerintah (PP) Nomor 35 Tahun 2023 dan Peraturan Daerah Provinsi Kalimantan Selatan Nomor 1 Tahun 2024, Pajak Alat Berat adalah iuran wajib dan/atau kontribusi wajib kepada daerah yang terutang oleh orang pribadi atau badan yang bersifat memaksa berdasarkan undang-undang, dengan tidak mendapatkan imbalan secara langsung dan digunakan untuk membiayai penyelenggaraan Pemerintahan Daerah dan pembangunan daerah.',
+                'objek' => 'Kepemilikan dan/atau penguasaan Alat Berat yang digunakan di wilayah Provinsi Kalimantan Selatan.',
+                'pengecualian' => [
+                    'Alat Berat yang dimiliki dan/atau dikuasai Pemerintah, Pemerintah Daerah, dan TNI/Polri;',
+                    'Alat Berat yang dimiliki dan/atau dikuasai kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, serta lembaga internasional yang memperoleh fasilitas pembebasan pajak.',
+                ],
+                'infografis' => [
+                    [
+                        'src' => asset('images/layanan-pajak/pab-PAB-dan-PAB-1-1024x576.jpg'),
+                        'title' => 'Pengenalan Pelayanan Pajak Alat Berat (Bagian 1)',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pab-PAB-dan-PAB-1024x576.jpg'),
+                        'title' => 'Pengenalan Pelayanan Pajak Alat Berat (Bagian 2)',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pab-1-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Alat Berat - Slide 1',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pab-2-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Alat Berat - Slide 2',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pab-3-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Alat Berat - Slide 3',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pab-4-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Alat Berat - Slide 4',
+                    ],
+                ],
+            ],
+            'air-permukaan' => [
+                'slug' => 'air-permukaan',
+                'route_name' => 'layanan_pajak.air_permukaan',
+                'pajak_route' => 'pajak.air_permukaan',
+                'short_name' => 'Pelayanan PAP',
+                'name' => 'Pelayanan Pajak Air Permukaan (PAP)',
+                'icon' => 'bi bi-droplet-half',
+                'menu_desc' => 'Ketentuan & alur pelayanan Pajak Air Permukaan',
+                'cover' => asset('images/layanan-pajak/pap-5-1024x576.jpg'),
+                'tarif_highlight' => '10% dari Nilai Perolehan Air Permukaan',
+                'masa_pajak' => '1 (satu) bulan kalender',
+                'dasar_hukum' => 'Undang-Undang Nomor 1 Tahun 2022 tentang HKPD, PP Nomor 35 Tahun 2023, dan Peraturan Daerah Provinsi Kalimantan Selatan Nomor 1 Tahun 2024 tentang Pajak Daerah dan Retribusi Daerah.',
+                'deskripsi' => 'Objek Pajak Air Permukaan adalah pengambilan dan/atau pemanfaatan Air Permukaan oleh orang pribadi atau Badan di wilayah Provinsi Kalimantan Selatan.',
+                'objek' => 'Pengambilan dan/atau pemanfaatan Air Permukaan untuk keperluan usaha, industri, dan pemanfaatan lainnya.',
+                'pengecualian' => [
+                    'Keperluan dasar rumah tangga;',
+                    'Pengairan pertanian rakyat;',
+                    'Perikanan rakyat;',
+                    'Keperluan keagamaan; dan',
+                    'Kegiatan yang mengambil dan memanfaatkan air laut baik yang berada di lautan dan/atau di daratan (air payau).',
+                ],
+                'infografis' => [
+                    [
+                        'src' => asset('images/layanan-pajak/pap-5-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Air Permukaan - Slide 1',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pap-6-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Air Permukaan - Slide 2',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pap-7-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Air Permukaan - Slide 3',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pap-8-1024x576.jpg'),
+                        'title' => 'Panduan Pelayanan Pajak Air Permukaan - Slide 4',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pap-shutterstock_725506729-1024x683.jpg'),
+                        'title' => 'Ilustrasi Pemanfaatan Sumber Daya Air Permukaan',
+                    ],
+                    [
+                        'src' => asset('images/layanan-pajak/pap-Lake_Kinney_mit_Mount_Whitehorn-1024x678.jpg'),
+                        'title' => 'Ilustrasi Ekosistem Air Permukaan',
+                    ],
+                ],
+            ],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\LayananSamsatController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class LayananSamsatController extends Controller
+{
+    public function show(string $slug): View
+    {
+        $services = $this->getServicesData();
+
+        if (! isset($services[$slug])) {
+            abort(404);
+        }
+
+        $service = $services[$slug];
+
+        return view('frontend.layanan-samsat.show', compact('service', 'services'));
+    }
+
+    public function getServicesData(): array
+    {
+        $jsonPath = base_path('layanan_samsat.json');
+        if (! is_file($jsonPath)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($jsonPath), true);
+        if (! is_array($decoded)) {
+            return [];
+        }
+
+        $meta = [
+            'pelayanan-kesamsatan' => [
+                'icon' => 'bi bi-building-check',
+                'subtitle' => 'Registrasi kendaraan, pembayaran PKB, BBNKB, dan SWDKLLJ terintegrasi.',
+                'callout_type' => 'Dasar Hukum',
+                'callout_icon' => 'bi bi-journal-bookmark-fill',
+                'callout_text' => 'Peraturan Presiden Republik Indonesia Nomor 5 Tahun 2015 tentang Penyelenggaraan Sistem Administrasi Manunggal Satu Atap Kendaraan Bermotor (Pasal 1 Bab 1).',
+                'summary' => 'Sistem Administrasi Manunggal Satu Atap (Samsat) merupakan rangkaian kegiatan pelayanan publik yang dilaksanakan secara terintegrasi dan terkoordinasi dalam Kantor Bersama Samsat.',
+                'ketentuan' => [
+                    'Penyelenggaraan Registrasi dan Identifikasi Kendaraan Bermotor.',
+                    'Pembayaran Pajak Kendaraan Bermotor (PKB).',
+                    'Pembayaran Bea Balik Nama Kendaraan Bermotor (BBNKB).',
+                    'Pembayaran Sumbangan Wajib Dana Kecelakaan Lalu Lintas dan Angkutan Jalan (SWDKLLJ).',
+                ],
+            ],
+            'samsat-pembantu' => [
+                'icon' => 'bi bi-house-door',
+                'subtitle' => 'Pelayanan jemput pajak di desa dan wilayah jauh dari Samsat induk.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-geo-alt-fill',
+                'callout_text' => 'Pelayanan jemput pajak di desa-desa tertentu yang berlokasi jauh dari kantor Samsat induk.',
+                'summary' => 'Samsat Pembantu hadir di tingkat desa untuk mendekatkan akses pembayaran Pajak Kendaraan Bermotor bagi wajib pajak yang berada jauh dari kantor Samsat induk.',
+                'ketentuan' => [
+                    'Berlokasi di desa-desa tertentu di wilayah Provinsi Kalimantan Selatan.',
+                    'Memudahkan wajib pajak melakukan pembayaran PKB tanpa harus datang ke kantor Samsat induk.',
+                ],
+            ],
+            'samsat-keliling' => [
+                'icon' => 'bi bi-truck',
+                'subtitle' => 'Layanan unit keliling untuk memudahkan pembayaran pajak tahunan.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-truck',
+                'callout_text' => 'Unit pelayanan bergerak untuk menjangkau wajib pajak yang tinggal jauh dari pusat kota dan kantor Samsat.',
+                'summary' => 'Samsat Keliling diselenggarakan untuk memudahkan masyarakat yang bertempat tinggal jauh dari kota dan kantor pelayanan Samsat dalam menunaikan kewajiban pajaknya.',
+                'ketentuan' => [
+                    'Menyediakan layanan pembayaran pajak kendaraan secara bergerak di titik lokasi strategis.',
+                    'Ditujukan bagi wajib pajak yang berada jauh dari kantor Samsat induk.',
+                ],
+            ],
+            'samsat-mall-pelayanan-publik' => [
+                'icon' => 'bi bi-shop',
+                'subtitle' => 'Loket pembayaran PKB dan pengesahan STNK tahunan di MPP kabupaten/kota.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-building',
+                'callout_text' => 'Pelayanan administrasi publik terintegrasi di Mall Pelayanan Publik (MPP) pada beberapa kabupaten/kota di Provinsi Kalimantan Selatan.',
+                'summary' => 'Bapenda Provinsi Kalimantan Selatan melalui UPPD/Samsat hadir di Mall Pelayanan Publik yang mengintegrasikan layanan pusat, daerah, serta BUMN/BUMD.',
+                'ketentuan' => [
+                    'Melayani pembayaran Pajak Kendaraan Bermotor (PKB).',
+                    'Melayani pengesahan STNK 1 tahunan baik secara reguler maupun online dalam daerah Provinsi Kalimantan Selatan.',
+                ],
+            ],
+            'warung-samsat-sore-malam' => [
+                'icon' => 'bi bi-moon-stars',
+                'subtitle' => 'Layanan pembayaran pajak kendaraan bermotor pada sore dan malam hari.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-clock-history',
+                'callout_text' => 'Layanan pembayaran Pajak Kendaraan Bermotor di luar jam kerja reguler Samsat (sore dan malam hari).',
+                'summary' => 'Warung Samsat Sore-Malam (Sorelam) mempermudah wajib pajak melakukan pembayaran pajak kendaraan karena tetap melayani pada sore hingga malam hari.',
+                'ketentuan' => [
+                    'Beroperasi di luar jam kerja kantor Samsat reguler pada sore dan malam hari.',
+                    'Melayani pembayaran Pajak Kendaraan Bermotor (PKB).',
+                ],
+            ],
+            'samsat-antar-jemput' => [
+                'icon' => 'bi bi-telephone-outbound',
+                'subtitle' => 'Layanan jemput antar berkas pajak langsung ke lokasi wajib pajak.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-telephone-inbound-fill',
+                'callout_text' => 'Layanan unggulan UPPD Kotabaru dan UPPD Banjarmasin I untuk jemput antar berkas pajak langsung ke rumah wajib pajak.',
+                'summary' => 'Wajib pajak cukup menghubungi kantor layanan Samsat melalui telepon, dan petugas dengan unit motor operasional siap mengambil serta mengantarkan STNK ke lokasi wajib pajak.',
+                'ketentuan' => [
+                    'Permintaan layanan dilakukan via telepon langsung ke kantor layanan Samsat terkait.',
+                    'Petugas menjemput berkas ke alamat wajib pajak tanpa perlu datang ke kantor induk.',
+                    'Ditujukan untuk memudahkan masyarakat yang tidak sempat keluar rumah dalam mengurus pajak daerah.',
+                ],
+            ],
+            'galuh-samsat' => [
+                'icon' => 'bi bi-person-badge',
+                'subtitle' => 'Perpanjangan pajak 1 tahun seluruh Kalsel oleh petugas khusus perempuan.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-person-check-fill',
+                'callout_text' => 'Layanan perpanjangan pajak 1 tahun untuk seluruh wilayah Kalimantan Selatan dengan petugas khusus perempuan.',
+                'summary' => 'Galuh Samsat mempermudah wajib pajak dalam mengurus pengesahan pajak kendaraan tahunan lintas wilayah Kalimantan Selatan dengan pelayanan ramah dari petugas khusus perempuan.',
+                'ketentuan' => [
+                    'Melayani perpanjangan pajak kendaraan 1 tahun untuk seluruh wilayah Provinsi Kalimantan Selatan.',
+                    'Dilayani oleh petugas pemberi layanan khusus perempuan.',
+                ],
+            ],
+            'kedai-samsat' => [
+                'icon' => 'bi bi-shop-window',
+                'subtitle' => 'Layanan perpanjangan pajak 1 tahun pada sore atau malam hari.',
+                'callout_type' => 'Fokus Layanan',
+                'callout_icon' => 'bi bi-moon-stars-fill',
+                'callout_text' => 'Layanan perpanjangan pajak 1 tahun untuk seluruh wilayah Kalimantan Selatan yang beroperasi pada sore atau malam hari.',
+                'summary' => 'Kedai Samsat hadir untuk mempermudah wajib pajak melakukan pembayaran dan perpanjangan pajak kendaraan 1 tahun pada waktu sore maupun malam hari.',
+                'ketentuan' => [
+                    'Melayani perpanjangan pajak kendaraan 1 tahun untuk seluruh wilayah Provinsi Kalimantan Selatan.',
+                    'Tersedia pada jam layanan sore atau malam hari.',
+                ],
+            ],
+        ];
+
+        $services = [];
+
+        foreach ($meta as $slug => $info) {
+            if (! isset($decoded[$slug]) || ! is_array($decoded[$slug])) {
+                continue;
+            }
+
+            $entry = $decoded[$slug];
+            $paragraphs = [];
+            $requirements = [];
+
+            foreach ($entry['konten'] ?? [] as $block) {
+                $tag = strtolower((string) ($block['tag'] ?? ''));
+                $text = trim(preg_replace('/\s+/u', ' ', str_replace("\xc2\xa0", ' ', (string) ($block['isi'] ?? ''))));
+                if ($text === '') {
+                    continue;
+                }
+
+                if ($tag === 'p') {
+                    $paragraphs[] = $text;
+                } elseif ($tag === 'li') {
+                    $requirements[] = $text;
+                }
+            }
+
+            $heroImage = null;
+            $images = [];
+            foreach ($entry['gambar'] ?? [] as $idx => $url) {
+                $path = parse_url((string) $url, PHP_URL_PATH) ?: '';
+                $origName = urldecode(basename($path));
+                $localName = sprintf('%s-%02d-%s', $slug, $idx + 1, $origName);
+                $localPath = public_path('images/layanan-samsat/' . $localName);
+
+                $src = is_file($localPath)
+                    ? asset('images/layanan-samsat/' . $localName)
+                    : (string) $url;
+
+                $item = [
+                    'src' => $src,
+                    'title' => $this->formatImageTitle($origName, $entry['nama'] ?? 'Layanan Samsat', $idx + 1),
+                ];
+
+                if ($idx === 0) {
+                    $heroImage = $item;
+                    continue;
+                }
+
+                $images[] = $item;
+            }
+
+            $services[$slug] = [
+                'slug' => $slug,
+                'name' => (string) ($entry['nama'] ?? Str::title(str_replace('-', ' ', $slug))),
+                'url' => (string) ($entry['url'] ?? ''),
+                'icon' => $info['icon'],
+                'subtitle' => $info['subtitle'],
+                'callout_type' => $info['callout_type'],
+                'callout_icon' => $info['callout_icon'],
+                'callout_text' => $info['callout_text'],
+                'summary' => $info['summary'],
+                'ketentuan' => $info['ketentuan'],
+                'paragraphs' => $paragraphs,
+                'requirements' => $requirements,
+                'tabel' => is_array($entry['tabel'] ?? null) ? $entry['tabel'] : [],
+                'dokumen' => is_array($entry['dokumen'] ?? null) ? $entry['dokumen'] : [],
+                'hero_image' => $heroImage,
+                'images' => $images,
+            ];
+        }
+
+        return $services;
+    }
+
+    private function formatImageTitle(string $filename, string $serviceName, int $index): string
+    {
+        $base = pathinfo($filename, PATHINFO_FILENAME);
+        $base = preg_replace('/-\d+x\d+$/', '', $base);
+        $base = str_replace(['_-_', '_', '-'], [' / ', ' ', ' '], $base);
+        $base = trim(preg_replace('/\s+/', ' ', $base));
+
+        if ($base === '' || preg_match('/^(WhatsApp Image|\d{8,}|[0-9_]+)$/i', $base)) {
+            return $serviceName . ' - Dokumentasi ' . $index;
+        }
+
+        $title = Str::title(Str::lower($base));
+
+        return str_replace(
+            ['Stnk', 'Bbn', 'Nopol', 'Ranmor', 'Bjm1', 'Brbfto1', 'Mtp', 'Ktb'],
+            ['STNK', 'BBN', 'Nopol', 'Ranmor', 'Banjarmasin I', 'Barabai', 'Martapura', 'Kotabaru'],
+            $title
+        );
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\NewsController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\News;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class NewsController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $query = News::with(['category', 'author'])->published();
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('category')) {
+            $query->whereHas('category', function ($q) use ($request) {
+                $q->where('slug', $request->category);
+            });
+        }
+
+        $newsList = $query->latest('published_at')->paginate(9)->withQueryString();
+        $categories = Category::withCount(['news' => fn ($q) => $q->published()])->orderBy('name')->get();
+
+        return view('frontend.news.index', compact('newsList', 'categories'));
+    }
+
+    public function show(string $slug): View
+    {
+        $news = News::with(['category', 'author'])
+            ->published()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $news->increment('views_count');
+
+        $relatedNews = News::with('category')
+            ->published()
+            ->where('id', '!=', $news->id)
+            ->where('category_id', $news->category_id)
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        return view('frontend.news.show', compact('news', 'relatedNews'));
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\PajakController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class PajakController extends Controller
+{
+    public function index(): View
+    {
+        $taxes = $this->getTaxesData();
+
+        return view('frontend.pajak.index', compact('taxes'));
+    }
+
+    public function show(string $slug): View
+    {
+        $taxes = $this->getTaxesData();
+
+        if (! isset($taxes[$slug])) {
+            abort(404);
+        }
+
+        $tax = $taxes[$slug];
+
+        return view('frontend.pajak.show', compact('tax', 'taxes'));
+    }
+
+    private function getTaxesData(): array
+    {
+        return [
+            'pkb' => [
+                'slug' => 'pkb',
+                'route_name' => 'pajak.pkb',
+                'short_name' => 'PKB',
+                'name' => 'Pajak Kendaraan Bermotor (PKB)',
+                'icon' => 'bi bi-car-front-fill',
+                'menu_desc' => 'Tarif 1,2% pribadi & 0,5% angkutan umum',
+                'image' => asset('images/pajak/pkb-1024x448.jpg'),
+                'highlight_rate' => '1,2% (Pribadi) Â· 0,5% (Umum/Sosial)',
+                'masa_pajak' => '12 bulan berturut-turut, dibayar sekaligus di muka',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pajak atas kepemilikan dan/atau penguasaan kendaraan bermotor yang wajib didaftarkan di wilayah Provinsi Kalimantan Selatan.',
+                'objek' => 'Kepemilikan dan/atau penguasaan Kendaraan Bermotor yang wajib didaftarkan di Daerah sesuai ketentuan peraturan perundang-undangan.',
+                'pengecualian' => [
+                    'Kereta api;',
+                    'Kendaraan Bermotor yang semata-mata digunakan untuk keperluan pertahanan dan keamanan negara;',
+                    'Kendaraan Bermotor kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, dan lembaga internasional yang memperoleh fasilitas pembebasan pajak; dan',
+                    'Kendaraan Bermotor berbasis energi terbarukan.',
+                ],
+                'subjek' => 'Orang pribadi atau Badan yang memiliki dan/atau menguasai Kendaraan Bermotor.',
+                'wajib_pajak' => 'Orang pribadi atau Badan yang memiliki Kendaraan Bermotor.',
+                'dasar_pengenaan' => [
+                    'Hasil perkalian antara Nilai Jual Kendaraan Bermotor (NJKB) dengan bobot yang mencerminkan relatif tingkat kerusakan jalan dan/atau pencemaran lingkungan.',
+                    'Khusus Kendaraan Bermotor di air ditetapkan hanya berdasarkan NJKB.',
+                    'NJKB ditentukan berdasarkan harga pasaran umum pada minggu pertama bulan Desember tahun pajak sebelumnya dan ditinjau paling lama setiap 3 tahun.',
+                    'Bobot dinyatakan dalam koefisien (= 1 masih dalam batas toleransi; > 1 melewati batas toleransi) berdasarkan tekanan gandar, jenis bahan bakar, dan isi silinder.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Kendaraan Bermotor Pribadi (Tahun 2025 dst.)', 'tarif' => '1,2%', 'keterangan' => 'Tahun 2024 berlaku 1,5%'],
+                    ['kategori' => 'Angkutan Umum, Karyawan, Sekolah, Ambulans, Pemadam, Sosial Keagamaan, Pemerintah/Pemda (Tahun 2025 dst.)', 'tarif' => '0,5%', 'keterangan' => 'Tahun 2024 angkutan umum 1%, sosial/pemerintah 0,5%'],
+                ],
+                'catatan' => [
+                    'PKB dikenakan untuk masa pajak 12 bulan berturut-turut terhitung sejak tanggal pendaftaran dan dibayar sekaligus di muka.',
+                    'Apabila terjadi keadaan kahar (force majeure) sehingga kepemilikan/penguasaan tidak sampai 12 bulan, dapat diajukan pengembalian PKB untuk porsi jangka waktu yang belum dilalui sesuai Peraturan Gubernur.',
+                ],
+            ],
+            'pbbkb' => [
+                'slug' => 'pbbkb',
+                'route_name' => 'pajak.pbbkb',
+                'short_name' => 'PBBKB',
+                'name' => 'Pajak Bahan Bakar Kendaraan Bermotor (PBBKB)',
+                'icon' => 'bi bi-fuel-pump-fill',
+                'menu_desc' => 'Tarif 10% atas penyerahan bahan bakar',
+                'image' => asset('images/pajak/pbbkb-1024x448.jpg'),
+                'highlight_rate' => '10% (Umum/Pribadi) Â· 50% tarif utk Kendaraan Umum',
+                'masa_pajak' => '1 (satu) bulan kalender',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pajak atas penyerahan bahan bakar kendaraan bermotor oleh produsen dan/atau importir penyedia bahan bakar kepada konsumen.',
+                'objek' => 'Penyerahan Bahan Bakar Kendaraan Bermotor oleh penyedia Bahan Bakar Kendaraan Bermotor kepada konsumen atau pengguna Kendaraan Bermotor.',
+                'pengecualian' => [],
+                'subjek' => 'Konsumen Bahan Bakar Kendaraan Bermotor.',
+                'wajib_pajak' => 'Orang pribadi atau Badan penyedia (produsen dan/atau importir) yang menyerahkan Bahan Bakar Kendaraan Bermotor, baik untuk dijual maupun digunakan sendiri.',
+                'dasar_pengenaan' => [
+                    'Nilai jual Bahan Bakar Kendaraan Bermotor sebelum dikenakan Pajak Pertambahan Nilai (PPN).',
+                    'Pemungutan PBBKB dilakukan langsung oleh penyedia Bahan Bakar Kendaraan Bermotor.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tarif Umum PBBKB', 'tarif' => '10%', 'keterangan' => 'Dari nilai jual sebelum PPN'],
+                    ['kategori' => 'Bahan Bakar Kendaraan Umum', 'tarif' => '50% dari tarif PBBKB pribadi', 'keterangan' => 'Ketentuan khusus sektor angkutan umum'],
+                ],
+                'catatan' => [
+                    'Masa Pajak PBBKB adalah jangka waktu 1 (satu) bulan kalender.',
+                ],
+            ],
+            'bbnkb' => [
+                'slug' => 'bbnkb',
+                'route_name' => 'pajak.bbnkb',
+                'short_name' => 'BBNKB',
+                'name' => 'Pajak Bea Balik Nama Kendaraan Bermotor (BBNKB)',
+                'icon' => 'bi bi-arrow-left-right',
+                'menu_desc' => 'Tarif 12% penyerahan pertama kendaraan baru',
+                'image' => asset('images/pajak/pbbnkb-1024x448.jpg'),
+                'highlight_rate' => '12% (Penyerahan Pertama Tahun 2025 dst.)',
+                'masa_pajak' => 'Setiap penyerahan pertama kendaraan bermotor',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pajak atas penyerahan hak milik pertama atas kendaraan bermotor yang wajib didaftarkan di Provinsi Kalimantan Selatan.',
+                'objek' => 'Penyerahan pertama atas Kendaraan Bermotor yang wajib didaftarkan di Daerah sesuai ketentuan peraturan perundang-undangan, termasuk pemasukan dari luar negeri untuk dipakai tetap di Daerah.',
+                'pengecualian' => [
+                    'Kereta api;',
+                    'Kendaraan Bermotor yang semata-mata digunakan untuk keperluan pertahanan dan keamanan negara;',
+                    'Kendaraan Bermotor kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, dan lembaga internasional yang memperoleh fasilitas pembebasan pajak;',
+                    'Kendaraan Bermotor berbasis energi terbarukan; serta',
+                    'Pemasukan dari luar negeri untuk diperdagangkan, dikeluarkan kembali dari wilayah kepabeanan, atau pameran/penelitian (berlaku bila dikeluarkan kembali sebelum 12 bulan).',
+                ],
+                'subjek' => 'Orang pribadi atau Badan yang menerima penyerahan Kendaraan Bermotor.',
+                'wajib_pajak' => 'Orang pribadi atau Badan yang menerima penyerahan Kendaraan Bermotor.',
+                'dasar_pengenaan' => [
+                    'Nilai Jual Kendaraan Bermotor (NJKB) yang ditetapkan dalam peraturan menteri yang menyelenggarakan urusan pemerintahan dalam negeri.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tahun 2025 dan seterusnya (Penyerahan Pertama)', 'tarif' => '12%', 'keterangan' => 'Dari Nilai Jual Kendaraan Bermotor (NJKB)'],
+                    ['kategori' => 'Tahun 2024 (Penyerahan Pertama)', 'tarif' => '10%', 'keterangan' => 'Tarif transisi sebelum 2025'],
+                    ['kategori' => 'Tahun 2024 (Penyerahan Kedua dst.)', 'tarif' => '1%', 'keterangan' => 'Pembebasan BBNKB II berlaku mulai 2025 sesuai UU HKPD'],
+                ],
+                'catatan' => [
+                    'Pengecualian pemasukan dari luar negeri gugur apabila selama 12 bulan berturut-turut kendaraan tidak dikeluarkan kembali dari wilayah kepabeanan Indonesia.',
+                ],
+            ],
+            'alat-berat' => [
+                'slug' => 'alat-berat',
+                'route_name' => 'pajak.alat_berat',
+                'short_name' => 'PAB',
+                'name' => 'Pajak Alat Berat (PAB)',
+                'icon' => 'bi bi-truck-flatbed',
+                'menu_desc' => 'Tarif 0,2% dari nilai jual alat berat',
+                'image' => asset('images/pajak/pab-1024x448.jpg'),
+                'highlight_rate' => '0,2% per 12 Bulan',
+                'masa_pajak' => '12 bulan berturut-turut sejak kepemilikan/penguasaan sah',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pajak atas kepemilikan dan/atau penguasaan alat berat yang beroperasi di wilayah Provinsi Kalimantan Selatan.',
+                'objek' => 'Kepemilikan dan/atau penguasaan Alat Berat.',
+                'pengecualian' => [
+                    'Alat Berat yang dimiliki dan/atau dikuasai Pemerintah, Pemerintah Daerah, dan TNI/Polri; serta',
+                    'Alat Berat yang dimiliki dan/atau dikuasai kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, dan lembaga internasional yang memperoleh fasilitas pembebasan pajak.',
+                ],
+                'subjek' => 'Orang pribadi atau Badan yang memiliki dan/atau menguasai Alat Berat.',
+                'wajib_pajak' => 'Orang pribadi atau Badan yang memiliki dan/atau menguasai Alat Berat.',
+                'dasar_pengenaan' => [
+                    'Nilai jual Alat Berat berdasarkan harga rata-rata pasaran umum alat berat yang bersangkutan.',
+                    'Harga rata-rata pasaran umum ditetapkan pada minggu pertama bulan Desember tahun pajak sebelumnya berpedoman pada peraturan Mendagri.',
+                    'Dasar pengenaan Pajak Alat Berat ditinjau kembali paling lama setiap 3 (tiga) tahun dengan memperhatikan indeks harga dan perkembangan perekonomian.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tarif Pajak Alat Berat (PAB)', 'tarif' => '0,2%', 'keterangan' => 'Dikalikan Nilai Jual Alat Berat untuk jangka waktu 12 bulan'],
+                ],
+                'catatan' => [
+                    'Dikenakan untuk setiap jangka waktu 12 bulan berturut-turut terhitung sejak kepemilikan dan/atau penguasaan Alat Berat secara sah.',
+                ],
+            ],
+            'air-permukaan' => [
+                'slug' => 'air-permukaan',
+                'route_name' => 'pajak.air_permukaan',
+                'short_name' => 'PAP',
+                'name' => 'Pajak Air Permukaan (PAP)',
+                'icon' => 'bi bi-droplet-half',
+                'menu_desc' => 'Tarif 10% dari Nilai Perolehan Air Permukaan',
+                'image' => asset('images/pajak/pap-1024x448.jpg'),
+                'highlight_rate' => '10% dari Nilai Perolehan Air Permukaan',
+                'masa_pajak' => '1 (satu) bulan kalender',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pajak atas pengambilan dan/atau pemanfaatan air permukaan untuk keperluan komersial maupun industri.',
+                'objek' => 'Pengambilan dan/atau pemanfaatan Air Permukaan.',
+                'pengecualian' => [
+                    'Keperluan dasar rumah tangga;',
+                    'Pengairan pertanian rakyat;',
+                    'Perikanan rakyat;',
+                    'Keperluan keagamaan; dan',
+                    'Kegiatan yang mengambil dan memanfaatkan air laut baik di lautan maupun di daratan (air payau).',
+                ],
+                'subjek' => 'Orang pribadi atau Badan yang melakukan pengambilan dan/atau pemanfaatan Air Permukaan.',
+                'wajib_pajak' => 'Orang pribadi atau Badan yang melakukan pengambilan dan/atau pemanfaatan Air Permukaan.',
+                'dasar_pengenaan' => [
+                    'Nilai Perolehan Air Permukaan (NPAP), yaitu hasil perkalian antara harga dasar Air Permukaan dengan bobot Air Permukaan.',
+                    'Harga dasar ditetapkan dalam rupiah berdasarkan biaya pemeliharaan dan pengendalian sumber daya Air Permukaan.',
+                    'Bobot dinyatakan dalam koefisien berdasarkan lokasi pengambilan air, volume air, dan kewenangan pengelolaan sumber daya air.',
+                    'Besaran NPAP ditetapkan dengan Peraturan Gubernur berpedoman pada ketentuan Menteri PUPR.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tarif Pajak Air Permukaan (PAP)', 'tarif' => '10%', 'keterangan' => 'Dari Nilai Perolehan Air Permukaan (NPAP)'],
+                ],
+                'catatan' => [
+                    'Masa Pajak PAP adalah jangka waktu 1 (satu) bulan kalender.',
+                ],
+            ],
+            'rokok' => [
+                'slug' => 'rokok',
+                'route_name' => 'pajak.rokok',
+                'short_name' => 'Pajak Rokok',
+                'name' => 'Pajak Rokok',
+                'icon' => 'bi bi-receipt',
+                'menu_desc' => 'Tarif 10% dari cukai rokok pemerintah',
+                'image' => asset('images/pajak/pr-1024x448.jpg'),
+                'highlight_rate' => '10% dari Cukai Rokok',
+                'masa_pajak' => '1 (satu) bulan kalender',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pungutan atas cukai rokok yang dipungut pemerintah pusat bersamaan dengan pemungutan cukai rokok.',
+                'objek' => 'Konsumsi rokok meliputi sigaret, cerutu, rokok daun, dan bentuk rokok lainnya yang dikenai cukai rokok.',
+                'pengecualian' => [
+                    'Rokok yang tidak dikenai cukai rokok berdasarkan ketentuan peraturan perundang-undangan di bidang cukai.',
+                ],
+                'subjek' => 'Konsumen rokok.',
+                'wajib_pajak' => 'Pengusaha pabrik rokok/produsen dan importir rokok yang memiliki izin berupa nomor pokok pengusaha barang kena cukai.',
+                'dasar_pengenaan' => [
+                    'Cukai yang ditetapkan oleh Pemerintah terhadap rokok.',
+                    'Pajak Rokok dipungut oleh instansi Pemerintah yang berwenang memungut cukai bersamaan dengan pemungutan cukai rokok.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tarif Pajak Rokok', 'tarif' => '10%', 'keterangan' => 'Dihitung dari besaran cukai rokok yang ditetapkan Pemerintah'],
+                ],
+                'catatan' => [
+                    'Masa Pajak adalah jangka waktu yang lamanya sama dengan 1 (satu) bulan kalender.',
+                ],
+            ],
+            'opsen-mblb' => [
+                'slug' => 'opsen-mblb',
+                'route_name' => 'pajak.opsen_mblb',
+                'short_name' => 'Opsen MBLB',
+                'name' => 'Opsen Pajak Mineral Bukan Logam dan Batuan (MBLB)',
+                'icon' => 'bi bi-layers-half',
+                'menu_desc' => 'Tarif 25% dari Pajak MBLB terutang',
+                'image' => asset('images/pajak/mblb-1024x448.jpg'),
+                'highlight_rate' => '25% dari Pajak MBLB Terutang',
+                'masa_pajak' => 'Bersamaan dengan pemungutan Pajak MBLB terutang',
+                'dasar_hukum' => 'UU No. 1 Tahun 2022 tentang HKPD dan Peraturan Daerah Provinsi Kalimantan Selatan tentang Pajak Daerah dan Retribusi Daerah.',
+                'ringkasan' => 'Pungutan tambahan pajak menurut persentase tertentu yang dikenakan atas Pajak MBLB terutang di kabupaten/kota.',
+                'objek' => 'Pajak Mineral Bukan Logam dan Batuan (MBLB) terutang.',
+                'pengecualian' => [],
+                'subjek' => 'Wajib Pajak Mineral Bukan Logam dan Batuan (MBLB).',
+                'wajib_pajak' => 'Wajib Pajak Mineral Bukan Logam dan Batuan (MBLB) di wilayah Provinsi Kalimantan Selatan.',
+                'dasar_pengenaan' => [
+                    'Pajak Mineral Bukan Logam dan Batuan (MBLB) terutang.',
+                    'Dipungut oleh pemerintah kabupaten/kota di wilayah Daerah bersamaan dengan pemungutan Pajak MBLB terutang.',
+                ],
+                'tarif_table' => [
+                    ['kategori' => 'Tarif Opsen Pajak MBLB', 'tarif' => '25%', 'keterangan' => 'Dihitung dari besaran Pajak MBLB terutang'],
+                ],
+                'catatan' => [
+                    'Pemungutan Opsen Pajak MBLB dilakukan bersamaan dengan pemungutan Pajak Mineral Bukan Logam dan Batuan terutang oleh pemerintah kabupaten/kota.',
+                ],
+            ],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\ProfilController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class ProfilController extends Controller
+{
+    public function strukturOrganisasi(): View
+    {
+        $units = [
+            [
+                'id' => 'kepala-badan',
+                'num' => '01',
+                'badge' => 'PIMPINAN',
+                'title' => 'Kepala Badan Pendapatan Daerah',
+                'official' => 'H. Subhan Nor Yaumil, SE., M.Si',
+                'tugas_pokok' => 'Melaksanakan fungsi penunjang urusan pemerintahan yang menjadi kewenangan Daerah dalam bidang pengelolaan pendapatan daerah.',
+                'uraian' => [
+                    'Merumuskan kebijakan teknis bidang pengelolaan pendapatan daerah.',
+                    'Mengoordinasikan, membina, dan mengawasi pelaksanaan pemungutan pajak daerah.',
+                    'Mengoordinasikan, membina, dan mengawasi pemungutan retribusi daerah.',
+                    'Mengoordinasikan, membina, dan mengawasi pengelolaan dana transfer daerah serta pengembangan pendapatan.',
+                    'Mengoordinasikan, membina, mengendalikan, dan mengawasi pengelolaan Unit Pelayanan Pendapatan Daerah (UPPD).',
+                    'Membina dan mengawasi pengelolaan kesekretariatan serta melaksanakan tugas lain sesuai kewenangannya.',
+                ],
+                'fungsi' => [
+                    'Perumusan kebijakan teknis bidang pengelolaan pendapatan daerah.',
+                    'Koordinasi pelaksanaan pemungutan pajak dan retribusi daerah.',
+                    'Perencanaan pengembangan pendapatan pajak, retribusi, dan pendapatan lainnya.',
+                    'Pembinaan, pengawasan, pengendalian UPPD, serta pengelolaan kesekretariatan.',
+                ],
+                'route' => route('profil.kepala'),
+                'route_label' => 'Lihat Profil Kepala Bapenda',
+            ],
+            [
+                'id' => 'sekretariat',
+                'num' => '02',
+                'badge' => 'SEKRETARIAT',
+                'title' => 'Sekretariat Bapenda',
+                'official' => 'Jaya Abadi, SE (Sekretaris Bapenda)',
+                'tugas_pokok' => 'Mengoordinasikan, membina, dan mengendalikan penyusunan rencana dan program, pengelolaan teknologi informasi, pengelolaan anggaran dan aset, serta menyelenggarakan urusan umum dan administrasi kepegawaian.',
+                'uraian' => [
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan rencana kegiatan serta evaluasi dan pelaporan Badan Pendapatan Daerah.',
+                    'Mengoordinasikan penyusunan anggaran, pengelolaan pendapatan, dan pengelolaan aset Badan Pendapatan Daerah.',
+                    'Mengoordinasikan pengelolaan surat-menyurat, rumah tangga, administrasi kepegawaian, organisasi, tata laksana, dan hubungan masyarakat.',
+                ],
+                'fungsi' => [
+                    'Sub Bagian Perencanaan, Keuangan dan Aset.',
+                    'Sub Bagian Umum dan Kepegawaian.',
+                ],
+                'route' => route('profil.sekretariat'),
+                'route_label' => 'Lihat Profil Sekretariat',
+            ],
+            [
+                'id' => 'bidang-pppd',
+                'num' => '03',
+                'badge' => 'BIDANG PPPD',
+                'title' => 'Bidang Perencanaan & Pengendalian Pendapatan Daerah',
+                'official' => 'Dessy Erlinda, S.E.',
+                'tugas_pokok' => 'Mengoordinasikan, merencanakan, menganalisa, mengendalikan, dan melakukan evaluasi pendapatan daerah.',
+                'uraian' => [
+                    'Menyusun program, mengoordinasikan, dan merumuskan perencanaan, analisa, pengendalian, dan evaluasi pendapatan daerah.',
+                    'Menghimpun bahan sistem pengendalian serta melakukan evaluasi operasional prosedur dan administrasi pelayanan pajak serta retribusi daerah.',
+                    'Melaksanakan monitoring, sinkronisasi regulasi, dan evaluasi pemungutan pajak serta retribusi daerah.',
+                ],
+                'fungsi' => [
+                    'Sub Bidang Perencanaan Pendapatan Daerah.',
+                    'Sub Bidang Analisa Pendapatan Daerah.',
+                    'Sub Bidang Pengendalian dan Evaluasi Pendapatan Daerah.',
+                ],
+                'route' => route('profil.pppd'),
+                'route_label' => 'Lihat Profil Bidang PPPD',
+            ],
+            [
+                'id' => 'bidang-ppd',
+                'num' => '04',
+                'badge' => 'BIDANG PPD',
+                'title' => 'Bidang Pengelolaan Pendapatan Daerah',
+                'official' => 'Indra Surya Saputra, S.STP, M.M (Plt.)',
+                'tugas_pokok' => 'Mengoordinasikan, membina, mengatur, dan mengendalikan pengelolaan pendapatan daerah.',
+                'uraian' => [
+                    'Menyusun bahan perumusan kebijakan teknis pengelolaan pendapatan daerah.',
+                    'Mengoordinasikan, membina, mengatur, dan mengendalikan perencanaan, pengembangan, pemungutan, serta pelayanan pendapatan daerah.',
+                    'Melaksanakan supervisi dan pemantauan pelayanan pajak daerah, retribusi daerah, dan dana transfer daerah.',
+                ],
+                'fungsi' => [
+                    'Sub Bidang Pajak Daerah.',
+                    'Sub Bidang Retribusi dan Dana Transfer.',
+                    'Sub Bidang Penyusunan Kebijakan Pendapatan Daerah.',
+                ],
+                'route' => route('profil.ppd'),
+                'route_label' => 'Lihat Profil Bidang PPD',
+            ],
+            [
+                'id' => 'bidang-ipsipd',
+                'num' => '05',
+                'badge' => 'BIDANG IPSIPD',
+                'title' => 'Bidang Inovasi & Pengelolaan Sistem Informasi Pendapatan Daerah',
+                'official' => 'Andi Irawan, S.Kom., M.I.P',
+                'tugas_pokok' => 'Melaksanakan pengembangan dan inovasi pendapatan serta pengelolaan sistem informasi pendapatan daerah baik perangkat lunak maupun perangkat keras guna menunjang peningkatan pendapatan daerah.',
+                'uraian' => [
+                    'Melakukan inventarisasi dan identifikasi potensi pendapatan daerah serta menghimpun bahan kebijakan teknis pengembangan penerimaan.',
+                    'Merumuskan kebijakan teknis pengelolaan sistem informasi pajak daerah serta menghimpun, mengolah, dan menganalisis data pendapatan berbasis teknologi informasi.',
+                    'Menyelenggarakan pembangunan, pengembangan, pemeliharaan basis data, dan integrasi sistem informasi layanan pajak, retribusi, dan pendapatan lainnya.',
+                ],
+                'fungsi' => [
+                    'Sub Bidang Inovasi Pendapatan.',
+                    'Sub Bidang Infrastruktur dan Tata Kelola Pendapatan.',
+                    'Sub Bidang Pengelolaan Data Pendapatan dan Aplikasi Pendapatan.',
+                ],
+                'route' => route('profil.ipsipd'),
+                'route_label' => 'Lihat Profil Bidang IPSIPD',
+            ],
+            [
+                'id' => 'uppd-samsat',
+                'num' => '06',
+                'badge' => 'UPPD SAMSAT',
+                'title' => 'Unit Pelayanan Pendapatan Daerah (UPPD / Samsat)',
+                'official' => '14 Unit UPPD se-Kalimantan Selatan',
+                'tugas_pokok' => 'Melaksanakan sebagian kegiatan teknis operasional dan/atau kegiatan teknis penunjang pelayanan pemungutan Pajak Kendaraan Bermotor (PKB), BBNKB, dan retribusi daerah di wilayah kabupaten/kota se-Kalimantan Selatan.',
+                'uraian' => [
+                    'Menyelenggarakan pelayanan kesamsatan bersama mitra terkait (Ditlantas Polda Kalsel dan Jasa Raharja) di Kantor Bersama Samsat Induk, Samsat Pembantu, dan Samsat Keliling.',
+                    'Melaksanakan pemungutan, penagihan, verifikasi administrasi, dan pelayanan pengesahan STNK serta pembayaran PKB/BBNKB.',
+                    'Menyediakan kanal layanan tambahan seperti Kedai Samsat, Galuh Samsat, Samsat Sore Malam, dan Mall Pelayanan Publik.',
+                ],
+                'fungsi' => [
+                    'Pelayanan registrasi dan pembayaran pajak kendaraan bermotor tingkat kabupaten/kota.',
+                    'Pelaksanaan penagihan, pendataan potensi, dan sosialisasi kepatuhan wajib pajak daerah.',
+                ],
+                'route' => route('uppd.index'),
+                'route_label' => 'Buka Direktori UPPD',
+            ],
+        ];
+
+        return view('frontend.profil.struktur-organisasi', [
+            'baganImage' => asset('images/profil/struktur_organisasi-Bagan-Bapenda.jpg'),
+            'units' => $units,
+        ]);
+    }
+
+    public function tupoksi(): View
+    {
+        $tugasPokok = 'Badan Pendapatan Daerah Provinsi Kalimantan Selatan mempunyai tugas melaksanakan fungsi penunjang urusan pemerintahan yang menjadi kewenangan Daerah dalam bidang pengelolaan pendapatan daerah.';
+
+        $uraianTugas = [
+            'Merumuskan kebijakan teknis bidang pengelolaan pendapatan daerah;',
+            'Mengoordinasikan, membina, dan mengawasi pelaksanaan pemungutan pajak daerah;',
+            'Mengoordinasikan, membina, dan mengawasi pemungutan retribusi daerah;',
+            'Mengoordinasikan, membina, dan mengawasi pengelolaan dana transfer daerah;',
+            'Mengoordinasikan, membina, dan mengawasi pengembangan pendapatan;',
+            'Mengoordinasikan, membina, mengendalikan, dan mengawasi pengelolaan Unit Pelayanan Pendapatan Daerah (UPPD);',
+            'Membina dan mengawasi pengelolaan kesekretariatan; dan',
+            'Melaksanakan tugas lain sesuai dengan tugas dan kewenangannya.',
+        ];
+
+        $fungsi = [
+            'Perumusan kebijakan teknis bidang pengelolaan pendapatan daerah;',
+            'Koordinasi pelaksanaan pemungutan pajak dan retribusi daerah;',
+            'Perencanaan pengembangan pendapatan pajak, retribusi, dan pendapatan lainnya;',
+            'Pembinaan, pengawasan, dan pengendalian UPPD serta pengelolaan kesekretariatan.',
+        ];
+
+        return view('frontend.profil.tupoksi', compact('tugasPokok', 'uraianTugas', 'fungsi'));
+    }
+
+    public function kepalaBapenda(): View
+    {
+        $leader = [
+            'name' => 'H. Subhan Nor Yaumil, SE., M.Si',
+            'title' => 'Kepala Badan Pendapatan Daerah Provinsi Kalimantan Selatan',
+            'tenure' => '15 Maret 2023 - Sekarang',
+            'photo' => asset('images/profil/kepala_bapenda-WhatsApp-Image-2025-01-23-at-10.22.57.jpeg'),
+            'education' => [
+                'Sarjana (S1) Ekonomi Akuntansi, Universitas Merdeka Malang (1997)',
+                'Pascasarjana (S2) Ilmu Administrasi Negara, Universitas Brawijaya (2003)',
+            ],
+            'career' => [
+                ['year' => '2005', 'role' => 'Kepala Sub Bidang Pembukuan, Badan Keuangan Daerah Kota Banjarmasin'],
+                ['year' => '2007', 'role' => 'Kepala Sub Bidang Pengendalian dan Otorisasi, Badan Keuangan Daerah Kota Banjarmasin'],
+                ['year' => '2008', 'role' => 'Kepala Sub Bagian Kepegawaian dan Keuangan, Bagian Umum Setda Kota Banjarmasin'],
+                ['year' => '2009', 'role' => 'Kepala Bidang Penetapan, Dinas Pendapatan Daerah Kota Banjarmasin'],
+                ['year' => '2011', 'role' => 'Kepala Bidang Pajak, Dinas Pendapatan, Pengelolaan Keuangan dan Aset Daerah Kota Banjarmasin'],
+                ['year' => '2012', 'role' => 'Sekretaris Dinas Pendapatan, Pengelolaan Keuangan dan Aset Daerah Kota Banjarmasin'],
+                ['year' => '2014', 'role' => 'Kepala Dinas Kebudayaan, Pariwisata, Pemuda dan Olahraga Kota Banjarmasin'],
+                ['year' => '2014', 'role' => 'Kepala Dinas Pendapatan Daerah Kota Banjarmasin'],
+                ['year' => '2016', 'role' => 'Kepala Badan Keuangan Daerah Kota Banjarmasin'],
+                ['year' => '2022', 'role' => 'Kepala Badan Keuangan Daerah Provinsi Kalimantan Selatan'],
+                ['year' => '2023 - Kini', 'role' => 'Kepala Badan Pendapatan Daerah Provinsi Kalimantan Selatan'],
+            ],
+            'tugas_pokok' => 'Badan Pendapatan Daerah mempunyai tugas melaksanakan fungsi penunjang urusan pemerintahan yang menjadi kewenangan Daerah dalam bidang pengelolaan pendapatan daerah.',
+            'uraian_tugas' => [
+                'Merumuskan kebijakan teknis bidang pengelolaan pendapatan daerah;',
+                'Mengoordinasikan, membina, dan mengawasi pelaksanaan pemungutan pajak daerah;',
+                'Mengoordinasikan, membina, dan mengawasi pemungutan retribusi daerah;',
+                'Mengoordinasikan, membina, dan mengawasi pengelolaan dana transfer daerah;',
+                'Mengoordinasikan, membina, dan mengawasi pengembangan pendapatan;',
+                'Mengoordinasikan, membina, mengendalikan, dan mengawasi pengelolaan Unit Pelayanan Pendapatan Daerah;',
+                'Membina dan mengawasi pengelolaan kesekretariatan; dan',
+                'Melaksanakan tugas lain sesuai dengan tugas dan kewenangannya.',
+            ],
+            'fungsi' => [
+                'Perumusan kebijakan teknis bidang pengelolaan pendapatan daerah;',
+                'Koordinasi pelaksanaan pemungutan pajak dan retribusi daerah;',
+                'Perencanaan pengembangan pendapatan pajak, retribusi, dan lainnya;',
+                'Pembinaan, pengawasan, dan pengendalian UPPD serta pengelolaan kesekretariatan.',
+            ],
+        ];
+
+        return view('frontend.profil.kepala-bapenda', compact('leader'));
+    }
+
+    public function sekretariat(): View
+    {
+        $unit = [
+            'breadcrumb' => 'Sekretariat Bapenda',
+            'page_title' => 'Sekretariat Badan Pendapatan Daerah',
+            'subtitle' => 'Koordinasi perencanaan program, pengelolaan keuangan dan aset, teknologi informasi, serta urusan umum dan kepegawaian.',
+            'head' => [
+                'name' => 'Jaya Abadi, SE',
+                'role' => 'Sekretaris Bapenda Provinsi Kalimantan Selatan',
+                'photo' => asset('images/profil/sekretariat_bapenda-105.png'),
+                'tugas_pokok' => 'Mengoordinasikan, membina, dan mengendalikan penyusunan rencana dan program serta pengelolaan teknologi informasi, pengelolaan pendapatan dan aset, serta menyelenggarakan urusan umum dan administrasi kepegawaian.',
+                'uraian_tugas' => [
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan penyusunan program dan rencana kegiatan Badan Pendapatan Daerah;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan evaluasi dan pelaporan kegiatan Badan Pendapatan Daerah;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan pengelolaan teknologi informasi;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan penyusunan anggaran dan pengelolaan pendapatan;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan pengelolaan aset Badan Pendapatan Daerah;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan pengelolaan surat-menyurat dan rumah tangga;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan pengelolaan administrasi kepegawaian;',
+                    'Menyusun program, mengoordinasikan, membina, dan mengendalikan pengelolaan organisasi, tata laksana, dan hubungan masyarakat; dan',
+                    'Melaksanakan tugas lain sesuai dengan bidang tugas dan kewenangannya.',
+                ],
+                'fungsi' => [
+                    'Penyusunan program, koordinasi, pembinaan, dan pengendalian program serta rencana kegiatan Bapenda;',
+                    'Koordinasi evaluasi, pelaporan kegiatan, dan pengelolaan teknologi informasi;',
+                    'Koordinasi penyusunan anggaran, pengelolaan pendapatan, dan pengelolaan aset;',
+                    'Koordinasi pengelolaan surat-menyurat, rumah tangga, administrasi kepegawaian, organisasi, tata laksana, dan kehumasan.',
+                ],
+            ],
+            'sub_units' => [
+                [
+                    'name' => 'Ifit Bagus Setiadi, SE',
+                    'role' => 'Kepala Sub Bagian Perencanaan, Keuangan dan Aset',
+                    'photo' => asset('images/profil/sekretariat_bapenda-pas-foto-bapenda.png'),
+                    'tugas_pokok' => 'Melaksanakan penyusunan program, rencana kegiatan, administrasi keuangan, dan pengelolaan aset.',
+                    'uraian_tugas' => [
+                        'Menyiapkan bahan dan menyusun program serta rencana kegiatan Badan Pendapatan Daerah;',
+                        'Menghimpun, mengolah, menganalisis, dan menyajikan data Badan Pendapatan Daerah;',
+                        'Menyiapkan bahan dan melaksanakan kerja sama penyusunan rencana stratejik serta evaluasi program;',
+                        'Menyiapkan bahan dan menyusun sistem informasi serta Laporan Akuntabilitas Kinerja Badan Pendapatan Daerah;',
+                        'Menyiapkan bahan Laporan Pertanggungjawaban (LPJ) dan Laporan Keterangan Pertanggungjawaban (LKPJ);',
+                        'Melaksanakan urusan administrasi keuangan meliputi penyusunan anggaran, pembukuan, pelaksanaan DPA/DPPA, penyiapan SPP, verifikasi SPJ, serta penyusunan laporan keuangan;',
+                        'Menyiapkan bahan dan memproses administrasi pembayaran gaji dan tunjangan pegawai;',
+                        'Menyiapkan bahan petunjuk teknis, inventarisasi, dan pengelolaan aset daerah.',
+                    ],
+                ],
+                [
+                    'name' => 'M. Riduansyah, S.M',
+                    'role' => 'Kepala Sub Bagian Umum dan Kepegawaian',
+                    'photo' => asset('images/profil/sekretariat_bapenda-100.png'),
+                    'tugas_pokok' => 'Menyusun perencanaan kebutuhan perlengkapan sarana dan prasarana, urusan rumah tangga, surat-menyurat, ekspedisi dan kearsipan, hubungan masyarakat dan keprotokolan, organisasi dan ketatalaksanaan, serta administrasi kepegawaian.',
+                    'uraian_tugas' => [
+                        'Menyiapkan bahan dan menyusun rencana pengadaan sarana-prasarana, Rencana Kebutuhan Barang Unit, dan urusan rumah tangga;',
+                        'Mengelola fasilitas kerumahtanggaan serta mengendalikan ketertiban dan keamanan lingkungan kantor;',
+                        'Melaksanakan inventarisasi dan ketatausahaan barang/aset milik daerah;',
+                        'Menyusun rencana kegiatan dan petunjuk teknis pengelolaan surat-menyurat, ekspedisi, kearsipan, kehumasan, keprotokolan, dan ketatalaksanaan;',
+                        'Mengelola surat-surat, ekspedisi, arsip, jadwal retensi, serta penghapusan arsip;',
+                        'Melaksanakan kegiatan hubungan masyarakat, keprotokolan, serta analisis efektivitas organisasi;',
+                        'Menyusun daftar nominatif, daftar urut kepangkatan, fasilitasi penilaian kinerja, mutasi, dokumen, dan pembinaan pegawai.',
+                    ],
+                ],
+            ],
+        ];
+
+        return view('frontend.profil.unit', compact('unit'));
+    }
+
+    public function bidangPppd(): View
+    {
+        $unit = [
+            'breadcrumb' => 'Bidang PPPD',
+            'page_title' => 'Bidang Perencanaan dan Pengendalian Pendapatan Daerah (PPPD)',
+            'subtitle' => 'Perencanaan target penerimaan, analisa potensi, serta pengendalian dan evaluasi operasional pemungutan pendapatan daerah.',
+            'head' => [
+                'name' => 'Dessy Erlinda, S.E.',
+                'role' => 'Kepala Bidang Perencanaan dan Pengendalian Pendapatan Daerah',
+                'photo' => asset('images/profil/bidang_pppd-pas-foto-bapenda-blank-biru.png'),
+                'tugas_pokok' => 'Mengoordinasikan, merencanakan, menganalisa, mengendalikan, dan melakukan evaluasi pendapatan daerah.',
+                'uraian_tugas' => [
+                    'Menyusun program, mengoordinasikan, dan merumuskan perencanaan, analisa, pengendalian, dan evaluasi pendapatan;',
+                    'Menghimpun bahan sistem pengendalian dan evaluasi pendapatan daerah;',
+                    'Melakukan pengendalian dan evaluasi operasional prosedur pajak daerah dan retribusi daerah;',
+                    'Melaksanakan monitoring dan evaluasi pemungutan pajak daerah dan retribusi daerah;',
+                    'Melaksanakan tugas lain sesuai dengan bidang tugas dan kewenangannya.',
+                ],
+                'fungsi' => [
+                    'Penyusunan program, koordinasi, perencanaan, analisa, pengendalian, dan evaluasi pendapatan daerah;',
+                    'Penyusunan bahan sistem pengendalian dan evaluasi pendapatan daerah;',
+                    'Pengendalian dan evaluasi operasional prosedur serta administrasi pelayanan pajak dan retribusi daerah;',
+                    'Pelaksanaan monitoring dan sinkronisasi regulasi serta pemungutan pajak dan retribusi daerah.',
+                ],
+            ],
+            'sub_units' => [
+                [
+                    'name' => 'Muhammad Husni Thamrin, S.Ak',
+                    'role' => 'Kepala Sub Bidang Perencanaan Pendapatan Daerah',
+                    'photo' => asset('images/profil/bidang_pppd-107.png'),
+                    'tugas_pokok' => 'Melaksanakan penyusunan bahan perhitungan target pendapatan, perencanaan pendapatan, dan pelaksanaan perencanaan kinerja pendapatan.',
+                    'uraian_tugas' => [
+                        'Menyiapkan dan melaksanakan bahan penyusunan rencana Target Pendapatan Pajak Daerah, Retribusi Daerah, Dana Transfer Daerah, dan Pendapatan Daerah Lainnya yang Sah;',
+                        'Menghimpun, mengolah, dan menyajikan data informasi target pendapatan daerah dari seluruh sumber pendapatan daerah;',
+                        'Menyiapkan bahan, mengolah, dan menyusun rencana target pendapatan daerah yang akan ditetapkan dalam APBD;',
+                        'Menyiapkan bahan dan melaksanakan monitoring serta evaluasi dalam rangka memprediksi target pendapatan daerah.',
+                    ],
+                ],
+                [
+                    'name' => 'Emzita Hudaya, ST',
+                    'role' => 'Kepala Sub Bidang Analisa Pendapatan Daerah',
+                    'photo' => asset('images/profil/bidang_pppd-110.png'),
+                    'tugas_pokok' => 'Melaksanakan analisa terhadap target dan realisasi penerimaan pendapatan daerah.',
+                    'uraian_tugas' => [
+                        'Menghimpun dan menyusun bahan analisa terhadap target pendapatan daerah;',
+                        'Melakukan kerja sama dengan pihak terkait dalam rangka analisa perhitungan target pendapatan daerah;',
+                        'Menghimpun data penerimaan pendapatan daerah sebagai bahan analisa penerimaan pendapatan daerah;',
+                        'Melaksanakan tugas lain sesuai dengan bidang tugas dan kewenangannya.',
+                    ],
+                ],
+                [
+                    'name' => 'Ronny Wijaya, S.STP., M.M',
+                    'role' => 'Kepala Sub Bidang Pengendalian dan Evaluasi Pendapatan Daerah',
+                    'photo' => asset('images/profil/bidang_pppd-ronny.png'),
+                    'tugas_pokok' => 'Melaksanakan pengendalian, evaluasi, dan pembinaan operasional pemungutan pendapatan daerah.',
+                    'uraian_tugas' => [
+                        'Melaksanakan pengendalian operasional prosedur pajak daerah dan retribusi daerah;',
+                        'Melaksanakan pengendalian administrasi pelayanan pajak daerah dan retribusi daerah;',
+                        'Melaksanakan evaluasi operasional prosedur pajak daerah dan retribusi daerah;',
+                        'Melaksanakan monitoring dan sinkronisasi regulasi yang terkait dengan pendapatan daerah;',
+                        'Melaksanakan monitoring dan evaluasi internal terhadap penyelenggaraan administrasi penerimaan pendapatan daerah.',
+                    ],
+                ],
+            ],
+        ];
+
+        return view('frontend.profil.unit', compact('unit'));
+    }
+
+    public function bidangPpd(): View
+    {
+        $unit = [
+            'breadcrumb' => 'Bidang PPD',
+            'page_title' => 'Bidang Pengelolaan Pendapatan Daerah (PPD)',
+            'subtitle' => 'Koordinasi, pembinaan, fasilitasi, dan supervisi pemungutan pajak daerah, retribusi daerah, dana transfer, serta penyusunan kebijakan.',
+            'head' => [
+                'name' => 'Indra Surya Saputra, S.STP, M.M',
+                'role' => 'Plt. Kepala Bidang Pengelolaan Pendapatan Daerah',
+                'photo' => asset('images/profil/bidang_ppd-101.png'),
+                'tugas_pokok' => 'Mengoordinasikan, membina, mengatur, dan mengendalikan pengelolaan pendapatan daerah.',
+                'uraian_tugas' => [
+                    'Menyusun bahan perumusan kebijakan teknis pengelolaan pendapatan daerah;',
+                    'Menyusun program, mengoordinasikan, membina, mengatur, dan mengendalikan perencanaan serta pengembangan pendapatan daerah;',
+                    'Menyusun program, mengoordinasikan, membina, mengatur, dan mengendalikan pemungutan dan pelayanan pendapatan daerah;',
+                    'Menyusun program, mengoordinasikan, membina, mengatur, dan mengendalikan supervisi serta pemantauan pelayanan pendapatan daerah;',
+                    'Melaksanakan tugas lain sesuai dengan bidang tugas dan kewenangannya.',
+                ],
+                'fungsi' => [
+                    'Penyusunan program, koordinasi, pembinaan, pengaturan, dan pengendalian pengelolaan serta pengembangan pendapatan daerah;',
+                    'Koordinasi, pembinaan, pengaturan, dan pengendalian pemungutan dan pelayanan pendapatan daerah;',
+                    'Koordinasi, pembinaan, pengaturan, dan pengendalian supervisi serta pemantauan pelayanan pendapatan daerah.',
+                ],
+            ],
+            'sub_units' => [
+                [
+                    'name' => 'M. Zharifinur Aufar, S.STP, MA',
+                    'role' => 'Kepala Sub Bidang Pajak Daerah',
+                    'photo' => asset('images/profil/bidang_ppd-104.png'),
+                    'tugas_pokok' => 'Melaksanakan dan memberikan bimbingan teknis, fasilitasi, serta supervisi pemungutan dan pelayanan pajak daerah.',
+                    'uraian_tugas' => [
+                        'Menyiapkan bahan rencana kegiatan, petunjuk teknis, norma, standar, prosedur, dan kriteria pemungutan serta pelayanan pajak daerah;',
+                        'Mengumpulkan, mengolah, menganalisis, dan menyajikan data pendapatan pajak daerah;',
+                        'Melaksanakan intensifikasi dan ekstensifikasi pemungutan serta pelayanan pajak daerah;',
+                        'Melaksanakan pelayanan dan penyelesaian pengaduan serta keberatan pajak daerah;',
+                        'Melaksanakan supervisi, monitoring, dan analisis hasil pengelolaan pajak daerah secara periodik;',
+                        'Menyusun laporan kinerja pemungutan dan pelayanan pajak daerah serta berkoordinasi dengan instansi terkait.',
+                    ],
+                ],
+                [
+                    'name' => 'Muhammad Ridho Yudha Pratama, S.IP, M.A.P.',
+                    'role' => 'Kepala Sub Bidang Retribusi dan Dana Transfer',
+                    'photo' => asset('images/profil/bidang_ppd-103.png'),
+                    'tugas_pokok' => 'Melaksanakan monitoring, pembinaan, fasilitasi, koordinasi, dan supervisi pemungutan serta pengelolaan pendapatan retribusi daerah, dana transfer, dan pendapatan lainnya.',
+                    'uraian_tugas' => [
+                        'Menyiapkan bahan rencana kegiatan pemungutan dan pengelolaan pendapatan retribusi daerah, dana transfer, serta pendapatan lainnya;',
+                        'Mengumpulkan, mengolah, dan menyajikan data pendapatan retribusi daerah, dana transfer, dan pendapatan lainnya;',
+                        'Menyusun laporan hasil penerimaan dan pemungutan pengelolaan retribusi daerah, dana transfer, dan pendapatan lainnya;',
+                        'Melaksanakan intensifikasi, ekstensifikasi, dan pemantauan pengelolaan retribusi daerah, dana transfer, dan pendapatan lainnya;',
+                        'Melaksanakan koordinasi dengan satuan/unit kerja dan instansi terkait serta menyusun laporan kinerja pengelolaan.',
+                    ],
+                ],
+                [
+                    'name' => 'Gusti Muhammad Chalifah, SE',
+                    'role' => 'Kepala Sub Bidang Penyusunan Kebijakan Pendapatan Daerah',
+                    'photo' => asset('images/profil/bidang_ppd-102.png'),
+                    'tugas_pokok' => 'Menyusun kebijakan dalam hal pengelolaan pajak daerah, retribusi daerah, dan dana transfer daerah.',
+                    'uraian_tugas' => [
+                        'Menyusun dan mengoordinasikan petunjuk teknis pengelolaan pemungutan dan pelayanan pajak daerah, retribusi daerah, serta dana transfer;',
+                        'Menyusun dan mengoordinasikan norma, standar, prosedur, dan kriteria pemungutan dan pelayanan pendapatan daerah;',
+                        'Menyusun kebijakan penghapusan, keringanan, dan restitusi pajak daerah, retribusi daerah, dan pendapatan lainnya;',
+                        'Menyusun kebijakan penghapusan piutang pajak daerah, retribusi daerah, dan pendapatan lainnya;',
+                        'Menyelenggarakan telaahan staf sebagai bahan pengambilan kebijakan serta berkoordinasi dengan pihak terkait.',
+                    ],
+                ],
+            ],
+        ];
+
+        return view('frontend.profil.unit', compact('unit'));
+    }
+
+    public function bidangIpsipd(): View
+    {
+        $unit = [
+            'breadcrumb' => 'Bidang IPSIPD',
+            'page_title' => 'Bidang Inovasi dan Pengelolaan Sistem Informasi Pendapatan Daerah (IPSIPD)',
+            'subtitle' => 'Pengembangan inovasi pendapatan, tata kelola infrastruktur TI, serta pengelolaan data dan aplikasi pendapatan daerah.',
+            'head' => [
+                'name' => 'Andi Irawan, S.Kom., M.I.P',
+                'role' => 'Kepala Bidang Inovasi dan Pengelolaan Sistem Informasi Pendapatan Daerah',
+                'photo' => asset('images/profil/bidang_ipsipd-108.png'),
+                'tugas_pokok' => 'Melaksanakan pengembangan dan inovasi pendapatan serta pengelolaan sistem informasi pendapatan daerah baik dari sistem perangkat lunak maupun perangkat keras yang menunjang peningkatan pendapatan daerah.',
+                'uraian_tugas' => [
+                    'Melakukan inventarisasi dan identifikasi potensi pendapatan daerah;',
+                    'Menghimpun bahan perumusan kebijakan teknis pengembangan penerimaan pendapatan daerah;',
+                    'Mengoordinasikan pelaksanaan pengkajian terhadap rencana pengembangan penerimaan pendapatan daerah;',
+                    'Merumuskan kebijakan teknis pengelolaan sistem informasi pajak daerah serta menghimpun, mengolah, dan menganalisis kebutuhan data berbasis teknologi informasi;',
+                    'Mengelola dan memelihara basis data pendapatan daerah (PAD, Dana Transfer Daerah, dan Lain-lain Pendapatan Daerah yang Sah);',
+                    'Mengoordinasikan dan menyelenggarakan pembangunan serta pengembangan sistem informasi layanan pajak daerah, retribusi daerah, dan pendapatan lainnya.',
+                ],
+                'fungsi' => [
+                    'Inventarisasi dan identifikasi potensi pendapatan daerah;',
+                    'Koordinasi bahan perumusan kebijakan teknis pengembangan penerimaan pendapatan daerah;',
+                    'Pengelolaan infrastruktur dan tata kelola pendapatan;',
+                    'Pengelolaan data dan aplikasi pendapatan daerah.',
+                ],
+            ],
+            'sub_units' => [
+                [
+                    'name' => 'Muhammad Noor Aprida Dharmawan, S.E., M.M.',
+                    'role' => 'Kepala Sub Bidang Inovasi Pendapatan',
+                    'photo' => asset('images/profil/bidang_ipsipd-109.png'),
+                    'tugas_pokok' => 'Melaksanakan supervisi, monitoring, dan identifikasi potensi guna inovasi pengembangan pendapatan daerah.',
+                    'uraian_tugas' => [
+                        'Menyiapkan bahan dan melaksanakan inventarisasi serta identifikasi potensi pendapatan daerah;',
+                        'Menghimpun bahan perencanaan kebijakan inovasi terhadap penerimaan pendapatan daerah;',
+                        'Melaksanakan koordinasi dan pengkajian terhadap rencana pengembangan penerimaan pendapatan daerah melalui intensifikasi dan ekstensifikasi;',
+                        'Melaksanakan koordinasi, supervisi, monitoring, dan identifikasi terkait pengembangan potensi penerimaan pendapatan daerah.',
+                    ],
+                ],
+                [
+                    'name' => 'Mahyuni, SE',
+                    'role' => 'Kepala Sub Bidang Infrastruktur dan Tata Kelola Pendapatan',
+                    'photo' => asset('images/profil/bidang_ipsipd-pas-foto-bapenda-2.png'),
+                    'tugas_pokok' => 'Menyelenggarakan pembangunan dan tata kelola sistem informasi layanan pendapatan daerah serta mengelola sarana dan prasarana teknologi informasi pendapatan daerah.',
+                    'uraian_tugas' => [
+                        'Menyelenggarakan pembangunan, pengembangan, integrasi, dan tata kelola sistem informasi layanan pajak daerah, retribusi daerah, dan pendapatan lainnya;',
+                        'Menyiapkan bahan dan melaksanakan inventarisasi kebutuhan sarana dan prasarana penyelenggaraan sistem pendapatan berbasis teknologi;',
+                        'Menyelenggarakan koordinasi, pembinaan, dan pengendalian teknis di bidang pengelolaan sistem informasi pendapatan;',
+                        'Menyusun Standar Operasional Prosedur (SOP), pengkajian program kerja, serta bahan pengoordinasian dan pembinaan UPPD.',
+                    ],
+                ],
+                [
+                    'name' => 'Ridhana Maulani, S.Kom',
+                    'role' => 'Kepala Sub Bidang Pengelolaan Data Pendapatan dan Aplikasi Pendapatan',
+                    'photo' => asset('images/profil/bidang_ipsipd-111.png'),
+                    'tugas_pokok' => 'Melaksanakan dan memberikan bimbingan teknis, fasilitasi, dan supervisi pengelolaan data serta sistem informasi pendapatan daerah.',
+                    'uraian_tugas' => [
+                        'Menghimpun, mengolah, dan menganalisis kebutuhan data sistem informasi pendapatan berbasis teknologi informasi;',
+                        'Menyelenggarakan pengelolaan dan keamanan data serta sistem informasi layanan pajak daerah, retribusi daerah, dan pendapatan lainnya;',
+                        'Mengelola data Pendapatan Daerah (PAD, Dana Transfer Daerah, dan Lain-lain Pendapatan Daerah yang Sah);',
+                        'Menyusun SOP, mengkaji program kerja, serta menyiapkan bahan pembinaan UPPD terkait Sistem Informasi Pendapatan Daerah.',
+                    ],
+                ],
+            ],
+        ];
+
+        return view('frontend.profil.unit', compact('unit'));
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\ServiceController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Service;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class ServiceController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $search = trim((string) $request->query('q', ''));
+        $activeTab = $request->query('tab') === 'pajak' ? 'pajak' : 'samsat';
+
+        $baseQuery = Service::active();
+
+        if ($search !== '') {
+            $baseQuery->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('short_description', 'like', "%{$search}%")
+                    ->orWhere('detail_content', 'like', "%{$search}%");
+            });
+        }
+
+        $services = $baseQuery->get();
+        $samsatServices = $services->where('category', 'samsat')->values();
+        $taxServices = $services->where('category', 'pajak_daerah')->values();
+
+        if ($search !== '' && $samsatServices->isEmpty() && $taxServices->isNotEmpty()) {
+            $activeTab = 'pajak';
+        }
+
+        return view('frontend.services.index', compact(
+            'samsatServices',
+            'taxServices',
+            'activeTab',
+            'search'
+        ));
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\UppdController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Uppd;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class UppdController extends Controller
+{
+    public const UPPD_SLUG_MAP = [
+        'banjarmasin-i' => ['code' => 'UPPD-BJM1', 'name' => 'UPPD Banjarmasin I', 'short' => 'Banjarmasin I', 'in_nav' => true],
+        'banjarmasin-ii' => ['code' => 'UPPD-BJM2', 'name' => 'UPPD Banjarmasin II', 'short' => 'Banjarmasin II', 'in_nav' => true],
+        'banjarbaru' => ['code' => 'UPPD-BJB', 'name' => 'UPPD Banjarbaru', 'short' => 'Banjarbaru', 'in_nav' => true],
+        'martapura' => ['code' => 'UPPD-MTP', 'name' => 'UPPD Martapura', 'short' => 'Martapura', 'in_nav' => true],
+        'kotabaru' => ['code' => 'UPPD-KTB', 'name' => 'UPPD Kotabaru', 'short' => 'Kotabaru', 'in_nav' => true],
+        'pelaihari' => ['code' => 'UPPD-PLH', 'name' => 'UPPD Pelaihari', 'short' => 'Pelaihari', 'in_nav' => true],
+        'marabahan' => ['code' => 'UPPD-MRB', 'name' => 'UPPD Marabahan', 'short' => 'Marabahan', 'in_nav' => true],
+        'rantau' => ['code' => 'UPPD-RNT', 'name' => 'UPPD Rantau', 'short' => 'Rantau', 'in_nav' => true],
+        'kandangan' => ['code' => 'UPPD-KDG', 'name' => 'UPPD Kandangan', 'short' => 'Kandangan', 'in_nav' => true],
+        'barabai' => ['code' => 'UPPD-BRB', 'name' => 'UPPD Barabai', 'short' => 'Barabai', 'in_nav' => true],
+        'paringin' => ['code' => 'UPPD-PRG', 'name' => 'UPPD Paringin', 'short' => 'Paringin', 'in_nav' => true],
+        'batulicin' => ['code' => 'UPPD-BTL', 'name' => 'UPPD Samsat Batulicin', 'short' => 'Batulicin', 'in_nav' => false],
+        'amuntai' => ['code' => 'UPPD-AMT', 'name' => 'UPPD Samsat Amuntai', 'short' => 'Amuntai', 'in_nav' => false],
+        'tanjung' => ['code' => 'UPPD-TJG', 'name' => 'UPPD Samsat Tanjung', 'short' => 'Tanjung', 'in_nav' => false],
+    ];
+
+    public function index(Request $request): View
+    {
+        $query = Uppd::aktif();
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('regency', 'like', "%{$search}%")
+                    ->orWhere('address', 'like', "%{$search}%")
+                    ->orWhere('services', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('regency')) {
+            $query->where('regency', $request->regency);
+        }
+
+        $uppds = $query->orderBy('name')->get();
+        $regencies = Uppd::aktif()->select('regency')->distinct()->orderBy('regency')->pluck('regency');
+
+        $codeToSlug = [];
+        foreach (self::UPPD_SLUG_MAP as $slug => $meta) {
+            $codeToSlug[$meta['code']] = $slug;
+        }
+
+        return view('frontend.uppd.index', compact('uppds', 'regencies', 'codeToSlug'));
+    }
+
+    public function show(string $slug): View
+    {
+        if (! isset(self::UPPD_SLUG_MAP[$slug])) {
+            abort(404);
+        }
+
+        $allUnits = $this->getUppdUnitsData();
+        $unit = $allUnits[$slug] ?? null;
+
+        if (! $unit) {
+            abort(404);
+        }
+
+        $uppdModel = Uppd::aktif()->where('code', self::UPPD_SLUG_MAP[$slug]['code'])->first();
+
+        if ($uppdModel) {
+            if ($uppdModel->maklumat_image_url) {
+                array_unshift($unit['standar_pelayanan'], [
+                    'src' => $uppdModel->maklumat_image_url,
+                    'title' => 'Maklumat Pelayanan ' . $unit['name'],
+                ]);
+            }
+            if ($uppdModel->layanan_unggulan_image_url) {
+                array_unshift($unit['unggulan'], [
+                    'src' => $uppdModel->layanan_unggulan_image_url,
+                    'title' => 'Layanan Unggulan ' . $unit['name'],
+                ]);
+            }
+            if ($uppdModel->sarana_prasarana_image_url) {
+                array_unshift($unit['sarana_prasarana'], [
+                    'src' => $uppdModel->sarana_prasarana_image_url,
+                    'title' => 'Sarana Prasarana ' . $unit['name'],
+                ]);
+            }
+        }
+
+        return view('frontend.uppd.show', [
+            'unit' => $unit,
+            'allUnits' => $allUnits,
+            'uppdModel' => $uppdModel,
+        ]);
+    }
+
+    private function getUppdUnitsData(): array
+    {
+        $jsonPath = base_path('uppd_bapenda.json');
+        $decoded = is_file($jsonPath)
+            ? json_decode((string) file_get_contents($jsonPath), true)
+            : [];
+
+        if (! is_array($decoded)) {
+            $decoded = [];
+        }
+
+        $detailPath = base_path('uppd_bapenda_detail.json');
+        $detailDecoded = is_file($detailPath)
+            ? json_decode((string) file_get_contents($detailPath), true)
+            : [];
+
+        if (! is_array($detailDecoded)) {
+            $detailDecoded = [];
+        }
+
+        $units = [];
+
+        foreach (self::UPPD_SLUG_MAP as $slug => $meta) {
+            $entry = is_array($decoded[$slug] ?? null) ? $decoded[$slug] : [];
+            $detail = is_array($detailDecoded[$slug] ?? null) ? $detailDecoded[$slug] : [];
+            $unitName = (string) ($entry['nama'] ?? $meta['name']);
+
+            $blocks = [];
+            foreach ($entry['konten'] ?? [] as $block) {
+                $tag = strtolower((string) ($block['tag'] ?? 'p'));
+                $text = trim(preg_replace('/\s+/u', ' ', str_replace("\xc2\xa0", ' ', (string) ($block['isi'] ?? ''))));
+                if ($text === '' || stripos($text, '[email protected]') !== false) {
+                    continue;
+                }
+
+                $text = preg_replace('/^m(?=PETUGAS)/i', '', $text);
+
+                if (preg_match('/^(Pejabat Struktural|Kepala\s+(?:UPPD|Sub Bagian|Seksi)|Plt\s*\.?\s*Kepala\s+(?:UPPD|Sub Bagian|Seksi)|Maklumat Pelayanan|Indeks Kepuasan Masyarakat|Layanan Unggulan|Sarana Prasarana|PAP|Pengaduan)/i', $text)) {
+                    continue;
+                }
+
+                $blocks[] = [
+                    'tag' => $tag,
+                    'text' => $text,
+                ];
+            }
+
+            // Build lookup from image URL -> image_box metadata (for Pejabat Struktural & Sarana Prasarana titles)
+            $boxByUrl = [];
+            $officials = [];
+            $officialUrls = [];
+
+            foreach ($detail['image_boxes'] ?? [] as $box) {
+                $imgUrl = (string) ($box['img'] ?? '');
+                $boxTitle = $this->cleanText((string) ($box['title'] ?? ''));
+                $boxDesc = $this->cleanText((string) ($box['desc'] ?? ''));
+                if ($imgUrl === '') {
+                    continue;
+                }
+
+                $boxByUrl[$imgUrl] = ['title' => $boxTitle, 'desc' => $boxDesc];
+
+                if ($boxDesc !== '') {
+                    $officialUrls[] = $imgUrl;
+                    $officials[] = [
+                        'url' => $imgUrl,
+                        'src' => $imgUrl,
+                        'name' => $boxTitle !== '-' ? $boxTitle : 'Pejabat Struktural',
+                        'role' => $boxDesc,
+                        'title' => ($boxTitle !== '-' ? $boxTitle . ' - ' : '') . $boxDesc,
+                    ];
+                }
+            }
+
+            $officeImage = null;
+            $standarPelayanan = [];
+            $unggulan = [];
+            $saranaPrasarana = [];
+
+            // Resolve local paths for officials
+            $officialIdxByUrl = [];
+            foreach ($entry['gambar'] ?? [] as $idx => $url) {
+                $path = parse_url((string) $url, PHP_URL_PATH) ?: '';
+                $origName = urldecode(basename($path));
+                $localName = sprintf('%s-%02d-%s', $slug, $idx + 1, $origName);
+                $localPath = public_path('images/uppd/' . $localName);
+
+                $src = is_file($localPath)
+                    ? asset('images/uppd/' . $localName)
+                    : (string) $url;
+
+                $officialIdxByUrl[(string) $url] = $src;
+
+                if ($idx === 0) {
+                    $officeImage = [
+                        'src' => $src,
+                        'title' => 'Gedung Kantor ' . $unitName,
+                    ];
+                    continue;
+                }
+
+                // Skip official photos here (already handled in $officials)
+                if (in_array((string) $url, $officialUrls, true)) {
+                    continue;
+                }
+
+                $lowerName = strtolower($origName);
+                $isStandarDoc = (bool) preg_match('/(maklumat|^mp-\d|ikm|indek|skm|alur|laporan-kajian|standar-pelayanan|pengaduanloket|fotopengaduan)/i', $lowerName);
+                $isFacilityBox = isset($boxByUrl[(string) $url]) && $boxByUrl[(string) $url]['desc'] === '';
+                $isSnapinsta = str_starts_with($lowerName, 'snapinsta');
+
+                if ($isStandarDoc) {
+                    $standarPelayanan[] = [
+                        'src' => $src,
+                        'title' => $this->formatStandarTitle($origName, $unitName),
+                    ];
+                    continue;
+                }
+
+                if (! $isFacilityBox && ! $isSnapinsta) {
+                    $unggulan[] = [
+                        'src' => $src,
+                        'title' => $this->formatUnggulanTitle($slug, $origName, $unitName, count($unggulan) + 1),
+                    ];
+                    continue;
+                }
+
+                if ($isFacilityBox) {
+                    $caption = ($boxByUrl[(string) $url]['title'] ?? '') !== ''
+                        ? $boxByUrl[(string) $url]['title']
+                        : $this->formatImageTitle($origName, $unitName, count($saranaPrasarana) + 1);
+
+                    $saranaPrasarana[] = [
+                        'src' => $src,
+                        'title' => $caption,
+                    ];
+                }
+            }
+
+            foreach ($officials as &$off) {
+                if (isset($officialIdxByUrl[$off['url']])) {
+                    $off['src'] = $officialIdxByUrl[$off['url']];
+                }
+            }
+            unset($off);
+
+            $iframes = array_values(array_filter(is_array($entry['iframes'] ?? null) ? $entry['iframes'] : []));
+
+            $units[$slug] = [
+                'slug' => $slug,
+                'code' => $meta['code'],
+                'name' => $unitName,
+                'short' => $meta['short'],
+                'url' => (string) ($entry['url'] ?? ''),
+                'office_image' => $officeImage,
+                'officials' => $officials,
+                'standar_pelayanan' => $standarPelayanan,
+                'unggulan' => $unggulan,
+                'blocks' => $blocks,
+                'tabel' => is_array($entry['tabel'] ?? null) ? $entry['tabel'] : [],
+                'sarana_prasarana' => $saranaPrasarana,
+                'map_embed_url' => $iframes[0] ?? '',
+            ];
+        }
+
+        return $units;
+    }
+
+    private function cleanText(string $text): string
+    {
+        $cleaned = str_replace(["\u{200B}", "\u{200C}", "\u{200D}", "\xEF\xBB\xBF", "\xc2\xa0"], ['', '', '', '', ' '], $text);
+
+        return trim(preg_replace('/\s+/u', ' ', $cleaned));
+    }
+
+    private function formatStandarTitle(string $filename, string $unitName): string
+    {
+        $lower = strtolower($filename);
+
+        if (preg_match('/(maklumat|^mp-\d)/', $lower)) {
+            return 'Maklumat Pelayanan ' . $unitName;
+        }
+        if (str_contains($lower, 'alur-pap')) {
+            return 'Alur Pelayanan Pajak Air Permukaan (PAP)';
+        }
+        if (str_contains($lower, 'pengaduanloket')) {
+            return 'Alur Pengaduan Loket';
+        }
+        if (str_contains($lower, 'fotopengaduan')) {
+            return 'Layanan Pengaduan ' . $unitName;
+        }
+        if (preg_match('/(ikm|indek|skm|laporan-kajian)/', $lower)) {
+            if (preg_match('/(202[3-6])/', $lower, $m)) {
+                return 'Indeks Kepuasan Masyarakat (IKM) ' . $m[1];
+            }
+            return 'Indeks Kepuasan Masyarakat (IKM)';
+        }
+
+        return 'Standar Pelayanan ' . $unitName;
+    }
+
+    private function formatUnggulanTitle(string $slug, string $filename, string $unitName, int $index): string
+    {
+        $base = pathinfo($filename, PATHINFO_FILENAME);
+        $base = preg_replace('/-\d+x\d+$/', '', $base);
+        $lower = strtolower($base);
+
+        $perUnitMap = [
+            'banjarmasin-ii' => [
+                'samkel-1-mesjid-sabilal-muhtadin-' => 'Samsat Keliling I â€“ Masjid Sabilal Muhtadin',
+                'samkel-ii-asrama-phb' => 'Samsat Keliling II â€“ Asrama PHB',
+                '8-1' => 'Samsat Keliling III â€“ Universitas Terbuka',
+                '5-1' => 'Samsat Keliling IV â€“ Dinas Perhubungan',
+                '6-1' => 'Samsat Mall Pelayanan Publik',
+                '1-2' => 'Samsat Drive Thru R2',
+                '2-2' => 'Kedai Samsat',
+                '3-2' => 'Galuh Samsat',
+                '4-2' => 'Samsat Antar Jemput',
+                '9-1' => 'E-Samsat / SIGNAL',
+            ],
+        ];
+
+        if (isset($perUnitMap[$slug][$lower])) {
+            return $perUnitMap[$slug][$lower];
+        }
+
+        $namedMap = [
+            'galuh-samsat' => 'Galuh Samsat',
+            'kedai-samsat' => 'Kedai Samsat',
+            'esamsat' => 'E-Samsat / SIGNAL',
+            'samsat-jemput-antar' => 'Samsat Jemput Antar',
+            'samkelbjm' => 'Samsat Keliling Banjarmasin',
+            'samsatketukpintu' => 'Samsat Ketuk Pintu',
+            'sipmantap' => 'SIP MANTAP',
+            'nananggaluh' => 'Nanang Galuh Samsat',
+            'samkelkdg' => 'Samsat Keliling Kandangan',
+            'fotobjb' => 'Layanan Samsat ' . $unitName,
+            'fotoktb' => 'Layanan Samsat ' . $unitName,
+            'fotokdg' => 'Layanan Samsat ' . $unitName,
+            'fotokdg-1' => 'Layanan Lapangan ' . $unitName,
+            'fotokdg-2' => 'Pelayanan Pajak ' . $unitName,
+        ];
+
+        if (isset($namedMap[$lower])) {
+            return $namedMap[$lower];
+        }
+
+        $clean = trim(preg_replace('/\s+/', ' ', str_replace(['_', '-'], ' ', $base)));
+        if ($clean === '' || preg_match('/^(\d+|\d+\s+\d+)$/', $clean)) {
+            return 'Layanan Samsat ' . $unitName . ' #' . $index;
+        }
+
+        return Str::title(Str::lower($clean));
+    }
+
+    private function formatImageTitle(string $filename, string $unitName, int $index): string
+    {
+        $base = pathinfo($filename, PATHINFO_FILENAME);
+        $base = preg_replace('/-\d+x\d+$/', '', $base);
+        $base = str_replace(['_', '-'], ' ', $base);
+        $base = trim(preg_replace('/\s+/', ' ', $base));
+
+        if ($base === '' || preg_match('/^(\d+|\d+\s+\d+|WhatsApp Image.*|Snapinsta.*)$/i', $base)) {
+            return $unitName . ' - Dokumentasi ' . $index;
+        }
+
+        $title = Str::title(Str::lower($base));
+
+        return str_replace(['Uppd', 'Pkb', 'Bbnkb', 'Samkel', 'Ikm', 'Skm', 'Pap'], ['UPPD', 'PKB', 'BBNKB', 'Samsat Keliling', 'IKM', 'SKM', 'PAP'], $title);
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Frontend\VideoNewsController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\VideoNews;
+use Illuminate\View\View;
+
+class VideoNewsController extends Controller
+{
+    public function index(): View
+    {
+        $videos = VideoNews::published()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('frontend.video-news.index', compact('videos'));
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Controllers\Auth\LoginController.php
+========================================
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Services\ActivityLogger;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class LoginController extends Controller
+{
+    public function showLoginForm(): View
+    {
+        return view('auth.login');
+    }
+
+    public function login(Request $request): RedirectResponse
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $user = Auth::user();
+            if (! $user->is_active) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun Anda sedang dinonaktifkan oleh Administrator.',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
+            ActivityLogger::log('login', 'Autentikasi', "Pengguna {$user->name} ({$user->role}) masuk ke sistem.", $user->id);
+
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        return back()->withErrors([
+            'email' => 'Email atau kata sandi yang dimasukkan tidak sesuai.',
+        ])->onlyInput('email');
+    }
+
+    public function logout(Request $request): RedirectResponse
+    {
+        $user = Auth::user();
+        if ($user) {
+            ActivityLogger::log('logout', 'Autentikasi', "Pengguna {$user->name} keluar dari sistem.", $user->id);
+        }
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Requests\Admin\BannerRequest.php
+========================================
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class BannerRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        $imageRule = $this->isMethod('POST')
+            ? ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000']
+            : ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'];
+
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'subtitle' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'image' => $imageRule,
+            'link_url' => ['nullable', 'string', 'max:255'],
+            'sort_order' => ['required', 'integer', 'min:1'],
+            'is_active' => ['nullable', 'boolean'],
+            'start_date' => ['nullable', 'date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Requests\Admin\GalleryRequest.php
+========================================
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class GalleryRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        $imageRule = $this->isMethod('POST')
+            ? ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000']
+            : ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'];
+
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'image' => $imageRule,
+            'category' => ['required', 'in:kegiatan,ucapan,infografis'],
+            'event_date' => ['nullable', 'date'],
+            'is_active' => ['nullable', 'boolean'],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Requests\Admin\NewsRequest.php
+========================================
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class NewsRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'category_id' => ['required', 'exists:categories,id'],
+            'title' => ['required', 'string', 'max:255'],
+            'excerpt' => ['nullable', 'string', 'max:500'],
+            'content' => ['required', 'string'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
+            'status' => ['required', 'in:draft,published'],
+            'published_at' => ['nullable', 'date'],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Requests\Admin\UppdRequest.php
+========================================
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UppdRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        $uppdId = $this->route('uppd')?->id;
+
+        return [
+            'code' => ['required', 'string', 'max:30', Rule::unique('uppds', 'code')->ignore($uppdId)],
+            'name' => ['required', 'string', 'max:255'],
+            'regency' => ['required', 'string', 'max:120'],
+            'address' => ['required', 'string'],
+            'phone' => ['nullable', 'string', 'max:60'],
+            'email' => ['nullable', 'email', 'max:120'],
+            'operational_hours' => ['required', 'string', 'max:255'],
+            'services' => ['nullable', 'string'],
+            'status' => ['required', 'in:aktif,nonaktif'],
+            'map_url' => ['nullable', 'url', 'max:255'],
+            'maps_url' => ['nullable', 'url', 'max:500'],
+            'maklumat_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
+            'layanan_unggulan_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
+            'sarana_prasarana_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Requests\Admin\VideoNewsRequest.php
+========================================
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use App\Models\VideoNews;
+use Illuminate\Foundation\Http\FormRequest;
+
+class VideoNewsRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'video_url' => [
+                'required',
+                'url',
+                'max:500',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (! VideoNews::extractYoutubeId((string) $value)) {
+                        $fail('Tautan video harus berupa URL YouTube yang valid (youtube.com/watch?v=..., youtu.be/..., atau youtube.com/shorts/...).');
+                    }
+                },
+            ],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
+            'is_published' => ['required', 'boolean'],
+            'published_at' => ['nullable', 'date'],
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\Authenticate.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Http\Request;
+
+class Authenticate extends Middleware
+{
+    /**
+     * Get the path the user should be redirected to when they are not authenticated.
+     */
+    protected function redirectTo(Request $request): ?string
+    {
+        return $request->expectsJson() ? null : route('login');
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\EncryptCookies.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Cookie\Middleware\EncryptCookies as Middleware;
+
+class EncryptCookies extends Middleware
+{
+    /**
+     * The names of the cookies that should not be encrypted.
+     *
+     * @var array<int, string>
+     */
+    protected $except = [
+        //
+    ];
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\PreventRequestsDuringMaintenance.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance as Middleware;
+
+class PreventRequestsDuringMaintenance extends Middleware
+{
+    /**
+     * The URIs that should be reachable while maintenance mode is enabled.
+     *
+     * @var array<int, string>
+     */
+    protected $except = [
+        //
+    ];
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\RedirectIfAuthenticated.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Providers\RouteServiceProvider;
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+class RedirectIfAuthenticated
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next, string ...$guards): Response
+    {
+        $guards = empty($guards) ? [null] : $guards;
+
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->check()) {
+                return redirect(RouteServiceProvider::HOME);
+            }
+        }
+
+        return $next($request);
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\RoleMiddleware.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class RoleMiddleware
+{
+    public function handle(Request $request, Closure $next, string ...$roles): Response
+    {
+        $user = $request->user();
+
+        if (! $user) {
+            return redirect()->route('login');
+        }
+
+        if (! $user->is_active) {
+            auth()->logout();
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.',
+            ]);
+        }
+
+        if (! empty($roles) && ! in_array($user->role, $roles, true)) {
+            abort(403, 'Anda tidak memiliki hak akses untuk membuka halaman ini.');
+        }
+
+        return $next($request);
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\SecurityHeaders.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class SecurityHeaders
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $response->headers->set('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+
+        return $response;
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\TrackPageVisit.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Models\PageVisit;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class TrackPageVisit
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+
+        // Only record successful public GET HTML page requests (exclude AJAX, JSON, admin, login, and assets)
+        if (
+            ! $request->isMethod('GET') ||
+            $request->ajax() ||
+            $request->expectsJson() ||
+            $request->is('admin', 'admin/*', 'login', 'logout', 'storage/*', 'assets/*') ||
+            $response->getStatusCode() >= 400
+        ) {
+            return $response;
+        }
+
+        $path = '/' . ltrim($request->path(), '/');
+        if ($path !== '/') {
+            $path = rtrim($path, '/');
+        }
+
+        PageVisit::create([
+            'ip_address' => $request->ip(),
+            'session_id' => $request->hasSession() ? $request->session()->getId() : null,
+            'url_path' => $path,
+            'page_title' => $this->resolvePageTitle($request, $path),
+            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+            'visit_date' => now()->toDateString(),
+        ]);
+
+        return $response;
+    }
+
+    private function resolvePageTitle(Request $request, string $path): string
+    {
+        $routeName = $request->route()?->getName();
+
+        return match ($routeName) {
+            'home' => 'Beranda Portal Bapenda Kalsel',
+            'news.index' => 'Berita & Artikel Bapenda Kalsel',
+            'news.show' => 'Detail Berita: ' . str_replace('-', ' ', ucfirst((string) $request->route('slug'))),
+            'uppd.index' => 'Direktori UPPD / Samsat Kalimantan Selatan',
+            'complaints.index' => 'Layanan Pengaduan & Permohonan Informasi Publik',
+            default => 'Halaman Publik (' . $path . ')',
+        };
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\TrimStrings.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Foundation\Http\Middleware\TrimStrings as Middleware;
+
+class TrimStrings extends Middleware
+{
+    /**
+     * The names of the attributes that should not be trimmed.
+     *
+     * @var array<int, string>
+     */
+    protected $except = [
+        'current_password',
+        'password',
+        'password_confirmation',
+    ];
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\TrustHosts.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Http\Middleware\TrustHosts as Middleware;
+
+class TrustHosts extends Middleware
+{
+    /**
+     * Get the host patterns that should be trusted.
+     *
+     * @return array<int, string|null>
+     */
+    public function hosts(): array
+    {
+        return [
+            $this->allSubdomainsOfApplicationUrl(),
+        ];
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\TrustProxies.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Http\Middleware\TrustProxies as Middleware;
+use Illuminate\Http\Request;
+
+class TrustProxies extends Middleware
+{
+    /**
+     * The trusted proxies for this application.
+     *
+     * @var array<int, string>|string|null
+     */
+    protected $proxies;
+
+    /**
+     * The headers that should be used to detect proxies.
+     *
+     * @var int
+     */
+    protected $headers =
+        Request::HEADER_X_FORWARDED_FOR |
+        Request::HEADER_X_FORWARDED_HOST |
+        Request::HEADER_X_FORWARDED_PORT |
+        Request::HEADER_X_FORWARDED_PROTO |
+        Request::HEADER_X_FORWARDED_AWS_ELB;
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\ValidateSignature.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Routing\Middleware\ValidateSignature as Middleware;
+
+class ValidateSignature extends Middleware
+{
+    /**
+     * The names of the query string parameters that should be ignored.
+     *
+     * @var array<int, string>
+     */
+    protected $except = [
+        // 'fbclid',
+        // 'utm_campaign',
+        // 'utm_content',
+        // 'utm_medium',
+        // 'utm_source',
+        // 'utm_term',
+    ];
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Http\Middleware\VerifyCsrfToken.php
+========================================
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as Middleware;
+
+class VerifyCsrfToken extends Middleware
+{
+    /**
+     * The URIs that should be excluded from CSRF verification.
+     *
+     * @var array<int, string>
+     */
+    protected $except = [
+        //
+    ];
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\app\Providers\AppServiceProvider.php
+========================================
+<?php
+
+namespace App\Providers;
+
+use Carbon\Carbon;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Paginator::useBootstrapFive();
+        Carbon::setLocale('id');
+    }
+}
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2014_10_12_000000_create_users_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->enum('role', ['admin', 'operator'])->default('operator');
+            $table->boolean('is_active')->default(true);
+            $table->rememberToken();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('users');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2014_10_12_100000_create_password_reset_tokens_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('password_reset_tokens');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2019_08_19_000000_create_failed_jobs_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('failed_jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('uuid')->unique();
+            $table->text('connection');
+            $table->text('queue');
+            $table->longText('payload');
+            $table->longText('exception');
+            $table->timestamp('failed_at')->useCurrent();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('failed_jobs');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2019_12_14_000001_create_personal_access_tokens_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('personal_access_tokens', function (Blueprint $table) {
+            $table->id();
+            $table->morphs('tokenable');
+            $table->string('name');
+            $table->string('token', 64)->unique();
+            $table->text('abilities')->nullable();
+            $table->timestamp('last_used_at')->nullable();
+            $table->timestamp('expires_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('personal_access_tokens');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000001_create_categories_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('categories', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 100);
+            $table->string('slug', 120)->unique();
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('categories');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000002_create_news_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('news', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->text('excerpt')->nullable();
+            $table->longText('content');
+            $table->string('thumbnail')->nullable();
+            $table->enum('status', ['draft', 'published'])->default('draft');
+            $table->timestamp('published_at')->nullable();
+            $table->unsignedInteger('views_count')->default(0);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('news');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000003_create_banners_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('banners', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('subtitle')->nullable();
+            $table->text('description')->nullable();
+            $table->string('image');
+            $table->string('link_url')->nullable();
+            $table->unsignedInteger('sort_order')->default(1);
+            $table->boolean('is_active')->default(true);
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('banners');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000004_create_galleries_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('galleries', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->string('image');
+            $table->enum('category', ['kegiatan', 'ucapan', 'infografis'])->default('kegiatan');
+            $table->date('event_date')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('galleries');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000005_create_uppds_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('uppds', function (Blueprint $table) {
+            $table->id();
+            $table->string('code', 30)->unique();
+            $table->string('name');
+            $table->string('regency', 120);
+            $table->text('address');
+            $table->string('phone', 60)->nullable();
+            $table->string('email', 120)->nullable();
+            $table->string('operational_hours', 150)->default('Senin - Kamis: 08.00 - 15.00 WITA | Jumat: 08.00 - 11.30 WITA | Sabtu: 08.00 - 12.00 WITA');
+            $table->text('services')->nullable();
+            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
+            $table->string('map_url')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('uppds');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000006_create_services_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('icon', 80)->default('bi bi-grid-fill');
+            $table->text('short_description');
+            $table->longText('detail_content')->nullable();
+            $table->enum('category', ['samsat', 'pajak_daerah'])->default('samsat');
+            $table->unsignedInteger('sort_order')->default(1);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('services');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000007_create_complaints_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('complaints', function (Blueprint $table) {
+            $table->id();
+            $table->string('ticket_number', 40)->unique();
+            $table->string('reporter_name', 150);
+            $table->string('reporter_email', 150);
+            $table->string('reporter_phone', 40);
+            $table->enum('type', ['pengaduan', 'permohonan_informasi', 'pertanyaan_pajak'])->default('pengaduan');
+            $table->foreignId('uppd_id')->nullable()->constrained('uppds')->nullOnDelete();
+            $table->string('subject');
+            $table->text('message');
+            $table->string('attachment')->nullable();
+            $table->enum('status', ['Baru', 'Diproses', 'Selesai'])->default('Baru');
+            $table->text('official_response')->nullable();
+            $table->foreignId('responded_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('responded_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('complaints');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_01_000008_create_activity_logs_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('activity_logs', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('user_name', 120);
+            $table->string('user_role', 30);
+            $table->string('action', 40);
+            $table->string('module', 60);
+            $table->unsignedBigInteger('record_id')->nullable();
+            $table->text('description');
+            $table->string('ip_address', 45)->nullable();
+            $table->timestamp('created_at')->useCurrent();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('activity_logs');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_04_000001_create_page_visits_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('page_visits', function (Blueprint $table) {
+            $table->id();
+            $table->string('ip_address', 45)->nullable();
+            $table->string('session_id', 120)->nullable()->index();
+            $table->string('url_path', 255)->index();
+            $table->string('page_title', 255)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->date('visit_date')->index();
+            $table->timestamps();
+
+            $table->index(['visit_date', 'session_id', 'ip_address'], 'idx_visit_unique_daily');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('page_visits');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_07_000001_add_maps_url_to_uppds_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (! Schema::hasColumn('uppds', 'maps_url')) {
+            Schema::table('uppds', function (Blueprint $table) {
+                $table->text('maps_url')->nullable()->after('map_url');
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        if (Schema::hasColumn('uppds', 'maps_url')) {
+            Schema::table('uppds', function (Blueprint $table) {
+                $table->dropColumn('maps_url');
+            });
+        }
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_15_000001_add_media_columns_to_uppds_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('uppds', function (Blueprint $table) {
+            $table->string('maklumat_image')->nullable()->after('maps_url');
+            $table->string('layanan_unggulan_image')->nullable()->after('maklumat_image');
+            $table->string('sarana_prasarana_image')->nullable()->after('layanan_unggulan_image');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('uppds', function (Blueprint $table) {
+            $table->dropColumn([
+                'maklumat_image',
+                'layanan_unggulan_image',
+                'sarana_prasarana_image',
+            ]);
+        });
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_15_000002_create_info_pages_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('info_pages', function (Blueprint $table) {
+            $table->id();
+            $table->string('section', 20)->index(); // 'data' or 'ppid'
+            $table->string('slug', 120);
+            $table->string('source_key', 80)->nullable();
+            $table->string('title', 255);
+            $table->string('subtitle', 500)->nullable();
+            $table->string('icon', 80)->default('bi bi-file-earmark-text');
+            $table->json('content_blocks')->nullable();
+            $table->json('documents')->nullable();
+            $table->json('tables')->nullable();
+            $table->json('images')->nullable();
+            $table->json('embeds')->nullable();
+            $table->string('featured_image')->nullable();
+            $table->unsignedInteger('sort_order')->default(1);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['section', 'slug']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('info_pages');
+    }
+};
+
+
+
+
+========================================
+FILE: C:\Users\ACER\OneDrive\Documents\latihan-scrapping\bapenda-portal\database\migrations\2026_12_15_000002_create_video_news_table.php
+========================================
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('video_news', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->string('thumbnail')->nullable();
+            $table->string('video_url');
+            $table->string('embed_url');
+            $table->text('description')->nullable();
+            $table->timestamp('published_at')->nullable();
+            $table->boolean('is_published')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('video_news');
+    }
+};
+
+
+
+
