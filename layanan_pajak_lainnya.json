@@ -1,0 +1,50 @@
+{
+  "pab": {
+    "nama": "Pelayanan Pajak Alat Berat",
+    "url": "https://bapenda.kalselprov.go.id/pelayanan-pajak-alat-berat/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/PAB-dan-PAB-1-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/PAB-dan-PAB-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/1-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/2-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/3-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/4-1024x576.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Pelayanan Pajak Alat Berat"
+      },
+      {
+        "tag": "p",
+        "isi": "Menurut Peraturan Pemerintah (PP) Nomor 35 Tahun 2023 tentang Ketentuan Umum Pajak Daerah dan Retribusi Daerah dan Peraturan Daerah Provinsi Kalimantan Selatan Nomor 1 Tahun 2024 Tentang Pajak Daerah dan Retribusi Daerah, bahwa Pajak Alat Berat adalah Iuran wajib dan/atau kontribusi wajib kepada daerah yang terutang oleh orang pribadi atau badan yang bersifat memaksa berdasarkan undang-undang, dengan tidak mendapatkan imbalan secara langsung dan digunakan untuk membiayai penyelenggaraan Pemerintahan Daerah dan keperluan pembiayaan Pembangunan Daerah yang sebesar-besarnya untuk kemakmuran rakyat."
+      }
+    ],
+    "tabel": [],
+    "dokumen": []
+  },
+  "pap": {
+    "nama": "Pelayanan Pajak Air Permukaan",
+    "url": "https://bapenda.kalselprov.go.id/pelayanan-pajak-air-permukaan/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/shutterstock_725506729-1024x683.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/Lake_Kinney_mit_Mount_Whitehorn-1024x678.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/5-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/6-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/7-1024x576.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/8-1024x576.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Pelayanan Pajak Air Permukaan"
+      },
+      {
+        "tag": "p",
+        "isi": "Objek Pajak Air Permukaan adalah pengambilan dan/atau pemanfaatan Air Permukaan. Dikecualikan dari objek Pajak Air Permukaan adalah keperluan dasar rumah tangga; pengairan pertanian rakyat; perikanan rakyat; keperluan keagamaan; dan kegiatan yang mengambil dan memanfaatkan air laut baik yang berada di lautan dan/atau di daratan (air payau)."
+      }
+    ],
+    "tabel": [],
+    "dokumen": []
+  }
+}

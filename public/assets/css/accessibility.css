@@ -1,0 +1,658 @@
+/* ==========================================================================
+   BAPENDA KALSEL - FLOATING ACCESSIBILITY WIDGET & MODE OVERRIDES
+   ========================================================================== */
+
+/* Floating Trigger Button */
+#a11y-widget-root {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 10050;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.a11y-trigger-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background: linear-gradient(135deg, #1633e6 0%, #2c50ff 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(22, 51, 230, 0.42);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.a11y-trigger-btn:hover,
+.a11y-trigger-btn:focus-visible {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(22, 51, 230, 0.55);
+    outline: 3px solid #ffd900;
+    outline-offset: 2px;
+}
+
+.a11y-trigger-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #ec6b20;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid #ffffff;
+}
+
+.a11y-trigger-badge.visible {
+    display: flex;
+}
+
+/* Floating Drawer Panel */
+.a11y-panel {
+    position: fixed;
+    bottom: 92px;
+    left: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 116px);
+    background: #eef2fc;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(17, 29, 74, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.97);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.a11y-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Royal Blue Header with Notch Accent */
+.a11y-panel-header {
+    background: linear-gradient(135deg, #1633e6 0%, #2c50ff 100%);
+    color: #ffffff;
+    padding: 16px 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.a11y-panel-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 10px;
+    background: #eef2fc;
+    border-radius: 10px 10px 0 0;
+}
+
+.a11y-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: transparent;
+    margin: 0;
+}
+
+.a11y-header-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1633e6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.a11y-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.a11y-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.a11y-icon-btn:hover,
+.a11y-icon-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.26);
+    outline: 2px solid #ffd900;
+}
+
+.a11y-header-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.32);
+}
+
+/* Scrollable Category Container */
+.a11y-panel-body {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+}
+
+.a11y-category-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 6px 18px rgba(22, 51, 230, 0.05);
+}
+
+.a11y-category-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 10px 2px;
+}
+
+.a11y-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+/* Option Tile Card */
+.a11y-option-card {
+    background: #f3f5f8;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    min-height: 58px;
+    color: #1e293b;
+}
+
+.a11y-option-card:hover {
+    background: #e9eefb;
+    border-color: rgba(22, 51, 230, 0.25);
+}
+
+.a11y-option-card:focus-visible {
+    outline: 2px solid #1633e6;
+    outline-offset: 1px;
+}
+
+.a11y-option-card.active {
+    background: #e6ecff;
+    border-color: #1633e6;
+    color: #0f24a8;
+    font-weight: 600;
+}
+
+.a11y-option-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.a11y-option-card.active .a11y-option-icon {
+    background: #1633e6;
+    color: #ffffff;
+}
+
+.a11y-option-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.a11y-option-sub {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.a11y-option-card.active .a11y-option-sub {
+    color: #1633e6;
+}
+
+/* Multi-level Indicator Dots */
+.a11y-level-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.a11y-level-dots span {
+    width: 12px;
+    height: 4px;
+    border-radius: 2px;
+    background: #cbd5e1;
+}
+
+.a11y-level-dots span.filled {
+    background: #1633e6;
+}
+
+.a11y-span-2 {
+    grid-column: span 2;
+}
+
+/* Profil Aksesibilitas Accordion */
+.a11y-profile-box {
+    padding: 10px 12px;
+}
+
+.a11y-accordion-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 4px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.a11y-accordion-btn:focus-visible {
+    outline: 2px solid #1633e6;
+    border-radius: 8px;
+}
+
+.a11y-accordion-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.a11y-accordion-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #1633e6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.a11y-accordion-chevron {
+    transition: transform 0.2s ease;
+    color: #64748b;
+}
+
+.a11y-accordion-btn[aria-expanded="true"] .a11y-accordion-chevron {
+    transform: rotate(180deg);
+    color: #1633e6;
+}
+
+.a11y-accordion-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eef2f6;
+}
+
+.a11y-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.a11y-profile-pill {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+}
+
+.a11y-profile-pill:hover {
+    border-color: #1633e6;
+    background: #f8faff;
+    color: #1633e6;
+}
+
+.a11y-profile-pill.active {
+    background: #1633e6;
+    border-color: #1633e6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(22, 51, 230, 0.25);
+}
+
+.a11y-tts-speaking {
+    outline: 3px solid #ec6b20 !important;
+    outline-offset: 3px !important;
+    border-radius: 6px;
+}
+
+/* Royal Blue Footer Strip */
+.a11y-panel-footer {
+    background: linear-gradient(135deg, #1633e6 0%, #2c50ff 100%);
+    color: #ffffff;
+    padding: 12px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 500;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.a11y-panel-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 8px;
+    background: #eef2fc;
+    border-radius: 0 0 10px 10px;
+}
+
+/* ==========================================================================
+   PAGE ACCESSIBILITY MODES (Scoped cleanly to #bpd-page-shell & html)
+   ========================================================================== */
+
+/* 1. Bigger Text Levels */
+html.a11y-text-1 {
+    font-size: 110% !important;
+}
+
+html.a11y-text-2 {
+    font-size: 125% !important;
+}
+
+html.a11y-text-3 {
+    font-size: 140% !important;
+}
+
+/* 2. Line Height Levels */
+html.a11y-lh-1 #bpd-page-shell p,
+html.a11y-lh-1 #bpd-page-shell li,
+html.a11y-lh-1 #bpd-page-shell span,
+html.a11y-lh-1 #bpd-page-shell a {
+    line-height: 1.85 !important;
+}
+
+html.a11y-lh-2 #bpd-page-shell p,
+html.a11y-lh-2 #bpd-page-shell li,
+html.a11y-lh-2 #bpd-page-shell span,
+html.a11y-lh-2 #bpd-page-shell a {
+    line-height: 2.2 !important;
+}
+
+/* 3. Text Align Modes */
+html.a11y-align-left #bpd-page-shell p,
+html.a11y-align-left #bpd-page-shell h1,
+html.a11y-align-left #bpd-page-shell h2,
+html.a11y-align-left #bpd-page-shell h3,
+html.a11y-align-left #bpd-page-shell h4,
+html.a11y-align-left #bpd-page-shell h5,
+html.a11y-align-left #bpd-page-shell h6 {
+    text-align: left !important;
+}
+
+html.a11y-align-center #bpd-page-shell p,
+html.a11y-align-center #bpd-page-shell h1,
+html.a11y-align-center #bpd-page-shell h2,
+html.a11y-align-center #bpd-page-shell h3,
+html.a11y-align-center #bpd-page-shell h4,
+html.a11y-align-center #bpd-page-shell h5,
+html.a11y-align-center #bpd-page-shell h6 {
+    text-align: center !important;
+}
+
+html.a11y-align-right #bpd-page-shell p,
+html.a11y-align-right #bpd-page-shell h1,
+html.a11y-align-right #bpd-page-shell h2,
+html.a11y-align-right #bpd-page-shell h3,
+html.a11y-align-right #bpd-page-shell h4,
+html.a11y-align-right #bpd-page-shell h5,
+html.a11y-align-right #bpd-page-shell h6 {
+    text-align: right !important;
+}
+
+/* 4. Readable Font */
+html.a11y-readable-font #bpd-page-shell,
+html.a11y-readable-font #bpd-page-shell * {
+    font-family: Arial, Verdana, Tahoma, sans-serif !important;
+    letter-spacing: 0.02em !important;
+}
+
+html.a11y-readable-font #bpd-page-shell i[class*="bi-"] {
+    font-family: "bootstrap-icons" !important;
+}
+
+/* 5. High Contrast Mode (Dark / Yellow-Black) */
+html.a11y-high-contrast,
+html.a11y-high-contrast body,
+html.a11y-high-contrast #bpd-page-shell,
+html.a11y-high-contrast #bpd-page-shell section,
+html.a11y-high-contrast #bpd-page-shell nav,
+html.a11y-high-contrast #bpd-page-shell footer,
+html.a11y-high-contrast #bpd-page-shell .card,
+html.a11y-high-contrast #bpd-page-shell .bpd-service-card,
+html.a11y-high-contrast #bpd-page-shell .bpd-news-card,
+html.a11y-high-contrast #bpd-page-shell .bpd-uppd-card,
+html.a11y-high-contrast #bpd-page-shell .bpd-gallery-card,
+html.a11y-high-contrast #bpd-page-shell .bpd-page-intro,
+html.a11y-high-contrast #bpd-page-shell .bpd-topbar,
+html.a11y-high-contrast #bpd-page-shell .bg-white,
+html.a11y-high-contrast #bpd-page-shell .bg-light,
+html.a11y-high-contrast #bpd-page-shell .modal-content {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffd900 !important;
+}
+
+html.a11y-high-contrast #bpd-page-shell h1,
+html.a11y-high-contrast #bpd-page-shell h2,
+html.a11y-high-contrast #bpd-page-shell h3,
+html.a11y-high-contrast #bpd-page-shell h4,
+html.a11y-high-contrast #bpd-page-shell h5,
+html.a11y-high-contrast #bpd-page-shell h6,
+html.a11y-high-contrast #bpd-page-shell .bpd-section-title,
+html.a11y-high-contrast #bpd-page-shell .fw-bold {
+    color: #ffd900 !important;
+}
+
+html.a11y-high-contrast #bpd-page-shell p,
+html.a11y-high-contrast #bpd-page-shell small,
+html.a11y-high-contrast #bpd-page-shell .text-muted,
+html.a11y-high-contrast #bpd-page-shell .text-dark {
+    color: #f8fafc !important;
+}
+
+html.a11y-high-contrast #bpd-page-shell a,
+html.a11y-high-contrast #bpd-page-shell .nav-link {
+    color: #00ffff !important;
+}
+
+html.a11y-high-contrast #bpd-page-shell .btn,
+html.a11y-high-contrast #bpd-page-shell .badge {
+    background: #ffd900 !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-high-contrast #bpd-page-shell input,
+html.a11y-high-contrast #bpd-page-shell select,
+html.a11y-high-contrast #bpd-page-shell textarea {
+    background: #111111 !important;
+    color: #ffd900 !important;
+    border: 2px solid #ffd900 !important;
+}
+
+/* 6. Grayscale Mode */
+html.a11y-grayscale #bpd-page-shell {
+    filter: grayscale(100%) !important;
+}
+
+/* 7. Hide Images Mode */
+html.a11y-hide-images #bpd-page-shell img {
+    display: none !important;
+}
+
+html.a11y-hide-images #bpd-page-shell * {
+    background-image: none !important;
+}
+
+.a11y-alt-placeholder {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px dashed #64748b;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+/* 8. Pause Animations */
+html.a11y-pause-animations #bpd-page-shell *,
+html.a11y-pause-animations #bpd-page-shell *::before,
+html.a11y-pause-animations #bpd-page-shell *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* 9. Highlight Links */
+html.a11y-highlight-links #bpd-page-shell a,
+html.a11y-highlight-links #bpd-page-shell button {
+    outline: 2px solid #ffd900 !important;
+    outline-offset: 2px !important;
+    text-decoration: underline !important;
+    background-color: rgba(255, 217, 0, 0.22) !important;
+}
+
+/* 10. Big Cursor */
+html.a11y-big-cursor,
+html.a11y-big-cursor body,
+html.a11y-big-cursor #bpd-page-shell * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' stroke='%23ffffff' stroke-width='1.5' d='M4 2l14 10.5-6.2 1.2 3.3 6.8-2.6 1.2-3.3-6.7L4 19z'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html.a11y-big-cursor a,
+html.a11y-big-cursor button,
+html.a11y-big-cursor [role="button"],
+html.a11y-big-cursor input[type="submit"],
+html.a11y-big-cursor .bpd-gallery-card {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath fill='%231633e6' stroke='%23ffffff' stroke-width='1.5' d='M7 2v11.5L10.5 11l3 6.5 2.5-1.1-3-6.4 4.5-1L7 2z'/%3E%3C/svg%3E") 4 2, pointer !important;
+}
+
+@media (max-width: 575.98px) {
+    #a11y-widget-root {
+        bottom: 16px;
+        left: 16px;
+    }
+    .a11y-trigger-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+    .a11y-panel {
+        left: 4vw;
+        bottom: 76px;
+        width: 92vw;
+        max-width: 360px;
+        max-height: calc(100vh - 96px);
+        border-radius: 20px;
+    }
+    .a11y-panel-body {
+        padding: 10px;
+        gap: 10px;
+    }
+    .a11y-category-box {
+        padding: 10px;
+    }
+    .a11y-options-grid {
+        gap: 8px;
+    }
+    .a11y-option-card {
+        padding: 8px;
+        min-height: 52px;
+        gap: 7px;
+    }
+    .a11y-option-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+    .a11y-option-text {
+        font-size: 11.5px;
+    }
+}

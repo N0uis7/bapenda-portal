@@ -1,0 +1,1189 @@
+{
+  "banjarmasin-i": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/04/149.png",
+        "title": "M. Mirza Luffillah, SE​",
+        "desc": "Kepala UPPD Banjarmasin 1"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/pas-foto-bapenda.png",
+        "title": "M. Hafiz Prasetyo, S.IP",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Banjarmasin I"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/04/151.png",
+        "title": "Persada Adha Wiguna ,S.STP",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Banjarmasin I"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/04/152.png",
+        "title": "Muhammad Yasin Ridhoni, S.STP., M.M",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Banjarmasin I"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/1-1-1024x576.jpg",
+        "title": "Parkir Roda 4",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/2-1-1024x576.jpg",
+        "title": "Ruang Tunggu",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/3-1-1024x576.jpg",
+        "title": "Air Minum",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/4-1-1024x576.jpg",
+        "title": "Ruang Baca",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/5-1024x576.jpg",
+        "title": "Charging Station",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/6-1024x576.jpg",
+        "title": "Mesin Antrian",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/7-1024x576.jpg",
+        "title": "TV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/8-1024x576.jpg",
+        "title": "WiFi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/9-1024x576.jpg",
+        "title": "Ruang Bermain Anak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/10-1024x576.jpg",
+        "title": "Ruang Tunggu Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/11-1024x576.jpg",
+        "title": "Jalan Landai Parkir Khusus",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/13-1024x576.jpg",
+        "title": "Ruang Ibu Menyusui",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/15-1024x576.jpg",
+        "title": "Tempat Fotokopi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/16-1024x576.jpg",
+        "title": "Petugas Kelompok Rentan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/17-1024x576.jpg",
+        "title": "P3K",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/18-1024x576.jpg",
+        "title": "APAR",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/19-1024x576.jpg",
+        "title": "Kantin",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/20-1024x576.jpg",
+        "title": "Tempat Ibadah",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/21-1024x576.jpg",
+        "title": "Tempat Merokok",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/22-1024x576.jpg",
+        "title": "CCTV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/23-1024x576.jpg",
+        "title": "Front Office",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/24-1024x576.jpg",
+        "title": "Print Informasi Layanan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/25-1024x576.jpg",
+        "title": "Display Informasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/14-1024x576.jpg",
+        "title": "Toilet",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "banjarmasin-ii": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/02/108.png",
+        "title": "Andi Irawan, S.Kom., M.IP",
+        "desc": "Plt. Kepala UPPD Banjarmasin II"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/04/150.png",
+        "title": "Lilis Sugiati, S.E",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Banjarmasin II"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/124.png",
+        "title": "Nanda Eka Saputri, S.IP",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Banjarmasin II"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/125.png",
+        "title": "Yondi Caturadina Darnida, SE, MM",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Banjarmasin II"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Musholla-1024x768.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Panic-Button-Toilet-Kelompok-Rentan-1.jpg",
+        "title": "Toilet",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Parkir-Disabilitas-1024x768.jpg",
+        "title": "Parkir Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Parkir-Ladies-1024x768.jpg",
+        "title": "Parkir Ladies",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Ruang-Kesehatan-1-1024x768.jpg",
+        "title": "Ruang Kesehatan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Petugas-Ruang-Kesehatan-1024x768.jpg",
+        "title": "Petugas Ruang Kesehatan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Ruang-Laktasi.jpg",
+        "title": "Ruang Laktasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Ruang-Tunggu-Kelompok-Rentan.jpg",
+        "title": "Ruang Tunggu Kelompok Rentan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Toilet-Kelompok-Rentan-1024x768.jpg",
+        "title": "Toilet Kelompok Rentan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/Tempat-Bermain-Anak-1-1024x768.jpg",
+        "title": "Tempat Bermain Anak",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "banjarbaru": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/129.png",
+        "title": "Muhammad Rudy Wardhany, S.E",
+        "desc": "Kepala UPPD Banjarbaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/pas-foto-bapenda.png",
+        "title": "Winda Diastarina, SH",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Banjarbaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/nita.png",
+        "title": "Nita Chandra Dewi,SE.,M.M",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Banjarbaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/11/pas-foto-bapenda.png",
+        "title": "Deity Lestari Saptini, S.Kom",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Banjarbaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/loketinfobjb.jpg",
+        "title": "Petugas Loket Informasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/kodealarmbjb-1024x769.jpg",
+        "title": "Kode Alarm",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/kotakp3kbjb.jpg",
+        "title": "Kotak P3K",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/minumgratisbjb.jpg",
+        "title": "Minum Gratis",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/mesinantrianbjb-1024x768.jpg",
+        "title": "Mesin dan Petugas Antrian",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/monitorantrianbjb-1024x769.jpg",
+        "title": "Monitor Antrian",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/parkirwanitabjb-1024x768.jpg",
+        "title": "Parkiran Wanita",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/pojokumkmbjb-1024x768.jpg",
+        "title": "Pojok UMKM",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/pojokbacabjb-1024x768.jpg",
+        "title": "Pojok Baca",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/penitipanhelmbjb.jpg",
+        "title": "Penitipan Helm",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/tandalenganbjb.jpg",
+        "title": "Tanda Lengan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/tempatanakbjb-1024x768.jpg",
+        "title": "Tempat Bermain Anak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/kantinbjb.jpg",
+        "title": "Kantin",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/mushollabjb.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/parkirdisabibjb.jpg",
+        "title": "Parkir Disabilitas dan Lansia",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/parkirkaryawanbjb.jpg",
+        "title": "Parkir Karyawan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/posbjb.jpg",
+        "title": "Pos Security",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/02/ruang-laktasi-1024x768.jpeg",
+        "title": "Ruang Laktasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/toiletwpbjb.jpg",
+        "title": "Toilet Wajib Pajak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/toiletkhususbjb.jpg",
+        "title": "Toilet Khusus",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "martapura": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/141.png",
+        "title": "Febry Raharjo,S.IP,MM",
+        "desc": "Kepala UPPD Martapura"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/05/154.png",
+        "title": "Muhammad Zakaria ,S.STP,M.M",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Martapura"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/123.png",
+        "title": "Misli Tria Adhanti, S.Kom., M.M",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Martapura"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/05/155.png",
+        "title": "Tanzirollah, SE",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Martapura"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/musholla-1.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/kursirodakdg.jpg",
+        "title": "Kursi Roda",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/aparmtp.jpg",
+        "title": "APAR",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/cctvmtp.jpg",
+        "title": "CCTV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/daringmtp.jpg",
+        "title": "Pengaduan Daring",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/kantinmtp.jpg",
+        "title": "Kantin",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/laktasimtp.jpg",
+        "title": "Ruang Laktasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/landaimpt.jpg",
+        "title": "Ruang Landai",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/p3kmtp.jpg",
+        "title": "P3K",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/rokokmtp.jpg",
+        "title": "Ruang Merokok",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/sampahmtp-1.jpg",
+        "title": "Tempat Sampah",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/titikkumpulmtp.jpg",
+        "title": "Ruang Evakuasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/spanlapormtp.jpg",
+        "title": "SPAN LAPOR",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "kotabaru": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/02/ahmad-fauzi.png",
+        "title": "Ahmad Fauzi, SE.MM",
+        "desc": "Kepala UPPD Kotabaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/138.png",
+        "title": "Yurnita Sari, S. STP",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Kotabaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/139.png",
+        "title": "I Nyoman Sumiarta, S.Pd,M.Pd",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Kotabaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/140.png",
+        "title": "Darmansyah, S.AP",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Kotabaru"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/airminumktb.jpg",
+        "title": "Air Minum Gratis",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/kursiodaaparktb.jpg",
+        "title": "Kursi Rodan & APAR",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/parkirjalurdisabilitasktb.jpg",
+        "title": "Parkir dan Jalur Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/ruangmenyusuiktb.jpg",
+        "title": "Ruang Menyusui",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/tempatbacaktb.jpg",
+        "title": "Tempat Baca",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "pelaihari": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/03/37.png",
+        "title": "Ermina Zaidah, SE",
+        "desc": "Kepala UPPD Pelaihari"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/03/30.png",
+        "title": "Juhrani, M.Si",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Pelaihari"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/pas-foto-bapenda.png",
+        "title": "-",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Pelaihari"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115746.jpg",
+        "title": "Air Minum",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115757.jpg",
+        "title": "AC",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115810.jpg",
+        "title": "Kursi Roda",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115815.jpg",
+        "title": "Ruang Laktasi Bermain Anak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115831.jpg",
+        "title": "Loket Layanan Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115842.png",
+        "title": "Toilet Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115905.png",
+        "title": "Kotak P3K",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115911.jpg",
+        "title": "APAR",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115917.jpg",
+        "title": "Kantin",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115926.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115937.jpg",
+        "title": "Smoking Area",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115946.jpg",
+        "title": "Titik Kumpul",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-115955.jpg",
+        "title": "Tempat Sampah",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120012.png",
+        "title": "CCTV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120025.jpg",
+        "title": "Parkir Mobil",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120029.jpg",
+        "title": "Parkir Mobil Pegawai",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120033.jpg",
+        "title": "Parkir Motor",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120039.jpg",
+        "title": "Parkir Khusus Wanita",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120044.jpg",
+        "title": "Parkir Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/02/Screenshot-2025-02-24-120049.jpg",
+        "title": "Parkir Motor Pegawai",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "marabahan": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/145.png",
+        "title": "Nurul Khairiah Abdis, S.E",
+        "desc": "Kepala UPPD Marabahan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/147.png",
+        "title": "Syaiful Bachri,S.Pi.,M.M.",
+        "desc": "Plt .Kepala Sub Bagian Tata Usaha UPPD Marabahan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/148.png",
+        "title": "Pratiwie Noor Ramadhanie, S.H",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Marabahan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/146.png",
+        "title": "Indah Elyani Rumbauw, S.H.,M.M",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Marabahan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-1-1024x768.jpg",
+        "title": "Area Merokok",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-2.jpg",
+        "title": "Ruang Laktasi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-3.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-5-1024x768.jpg",
+        "title": "Wastafel",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-6-1024x768.jpg",
+        "title": "CCTV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-7-1024x768.jpg",
+        "title": "Kotak P3K",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/30-FOTO-SARANA-PRASARANA-PENUNJANG-1-8-1024x768.jpg",
+        "title": "APAR",
+        "desc": ""
+      }
+    ],
+    "sections_count": 1,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      }
+    ]
+  },
+  "rantau": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/hj-rayna-ka-uppd.png",
+        "title": "Hj.Rayna Hendriyani ,SE.,M.A.P",
+        "desc": "Kepala UPPD Rantau"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/03/Rosita-SE.jpg",
+        "title": "Rosita, SE",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Rantau"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/09/pas-foto-bapenda.png",
+        "title": "Syaiful Anwar, S.Sos",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Rantau"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224010.jpg",
+        "title": "Jalur Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224024.jpg",
+        "title": "Kursi Roda",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224035.jpg",
+        "title": "Parkir Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224050.jpg",
+        "title": "Parkir R2",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224059.jpg",
+        "title": "Parkir R4",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224127.jpg",
+        "title": "P3K / APAR",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224136.jpg",
+        "title": "Mushola",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224143.jpg",
+        "title": "Kantin",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224150.jpg",
+        "title": "AC",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224156.jpg",
+        "title": "CCTV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224203.jpg",
+        "title": "Bak Sampah",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224210.jpg",
+        "title": "Tempat Helm",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224216.jpg",
+        "title": "Titik Kumpul",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224236.jpg",
+        "title": "Tempat Tunggu Pelayanan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224243.jpg",
+        "title": "Minum Gratis",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224304.jpg",
+        "title": "TV",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224321.jpg",
+        "title": "Toilet Umum",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/03/Screenshot-2025-03-13-224330.jpg",
+        "title": "Toilet Karyawan",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "kandangan": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/133.png",
+        "title": "Taufik Rahman, SE",
+        "desc": "Kepala UPPD Kandangan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/134.png",
+        "title": "Dessy Alisa Fujianti, S.H",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Kandangan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/135.png",
+        "title": "Hj. Nurul Yuda, S.Sos",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Kandangan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/136.png",
+        "title": "Ira Setyowati, S. I.Kom",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Kandangan"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/tempatdudukkdg.jpg",
+        "title": "Tempat Duduk Prioritas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/airminumkdg.jpg",
+        "title": "Air Minum Gratis",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/bermainanakkdg-1.jpg",
+        "title": "Tempat Bermain Anak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/wifikdg-1024x768.jpg",
+        "title": "Free WiFi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2024/12/mesinskmkdg.jpg",
+        "title": "Mesin IKM",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "barabai": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/07/143.png",
+        "title": "Pengayom Bayu Ajie, S.P., MM",
+        "desc": "Kepala UPPD Barabai"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/142.png",
+        "title": "Nugraha Nisfhi Muhammad, S.STP",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Barabai"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/07/145.png",
+        "title": "M. Haprin, S.Sos",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Barabai"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/01/101.png",
+        "title": "Yudha Aditya Wicaksono, S.STP., M.E.",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Barabai"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073251.jpg",
+        "title": "Loket Pelayanan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073407.jpg",
+        "title": "Ruang Tunggu",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073415.png",
+        "title": "Parkir Disabilitas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073423.jpg",
+        "title": "Parkir Roda 4",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073431.jpg",
+        "title": "Parkir Roda 2",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073436.png",
+        "title": "Free WiFi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073443.jpg",
+        "title": "Air Minum Gratis",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073449.png",
+        "title": "Pendingin Ruangan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073458.jpg",
+        "title": "Televisi",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073508.jpg",
+        "title": "Musholla",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073528.png",
+        "title": "Pojok Baca",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073749.png",
+        "title": "Tempat Charger",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073543.png",
+        "title": "Penitipan Helm",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073619.png",
+        "title": "Ruang Menyusui",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073624.jpg",
+        "title": "Tempat Bermain Anak",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073630.png",
+        "title": "Kursi Roda",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073638.png",
+        "title": "Rambatan",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073709.jpg",
+        "title": "Jalur Pemandu",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073718.jpg",
+        "title": "Jalur Landai",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073724.jpg",
+        "title": "Loket Prioritas",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073731.png",
+        "title": "Toilet Khusus",
+        "desc": ""
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/01/Screenshot-2025-01-03-073742.jpg",
+        "title": "Parkir Khusus",
+        "desc": ""
+      }
+    ],
+    "sections_count": 2,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      },
+      {
+        "headings": [
+          "Layanan Unggulan"
+        ],
+        "imgs": [],
+        "texts": [
+          "Layanan Unggulan"
+        ]
+      }
+    ]
+  },
+  "paringin": {
+    "image_boxes": [
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/118.png",
+        "title": "Arif Sidharta, S.E.",
+        "desc": "Kepala UPPD Paringin"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/121.png",
+        "title": "Johansyah, SE",
+        "desc": "Kepala Sub Bagian Tata Usaha UPPD Paringin"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/119.png",
+        "title": "Fakhmadani, S. Kom",
+        "desc": "Kepala Seksi Pendapatan Lainnya UPPD Paringin"
+      },
+      {
+        "img": "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/120.png",
+        "title": "Alfi Febrian Ramadhan ,S.STP., M.M",
+        "desc": "Kepala Seksi Pelayanan PKB/BBN-KB UPPD Paringin"
+      }
+    ],
+    "sections_count": 1,
+    "sections": [
+      {
+        "headings": [
+          "Pejabat Struktural"
+        ],
+        "imgs": [],
+        "texts": [
+          "Pejabat Struktural"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "pkb": {
+    "nama": "Pajak Kendaraan Bermotor (PKB)",
+    "url": "https://bapenda.kalselprov.go.id/pajak-kendaraan-bermotor/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pkb-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "li",
+        "isi": "Objek Pajak Kendaraan Bermotor adalah kepemilikan dan/atau penguasaan Kendaraan Bermotor."
+      },
+      {
+        "tag": "li",
+        "isi": "Objek Pajak Kendaraan Bermotor sebagaimana dimaksud adalah Kendaraan Bermotor yang wajib didaftarkan di Daerah sesuai dengan ketentuan peraturan perundang-undangan."
+      },
+      {
+        "tag": "li",
+        "isi": "Dikecualikan dari Objek Pajak Kendaraan Bermotor sebagaimana dimaksud adalah kepemilikan dan/atau penguasaan atas:"
+      },
+      {
+        "tag": "li",
+        "isi": "kereta api;"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor yang semata-mata digunakan untuk keperluan pertahanan dan keamanan negara; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, dan lembaga internasional yang memperoleh fasilitas pembebasan Pajak dari Pemerintah; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor berbasis energi terbarukan."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Kendaraan Bermotor adalah orang pribadi atau Badan yang memiliki dan/atau menguasai Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "Wajib Pajak Kendaraan Bermotor adalah orang pribadi atau Badan yang memiliki Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "1. Dasar pengenaan Pajak Kendaraan Bermotor adalah hasil perkalian dari 2 (dua) unsur pokok:"
+      },
+      {
+        "tag": "li",
+        "isi": "nilai jual Kendaraan Bermotor; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "bobot yang mencerminkan secara relatif tingkat kerusakan jalan dan/atau pencemaran lingkungan akibat penggunaan Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "2. Dasar pengenaan Pajak Kendaraan Bermotor, khusus untuk Kendaraan Bermotor di air, ditetapkan hanya berdasarkan nilai jual Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "3. Nilai jual Kendaraan Bermotor sebagaimana dimaksud ditentukan berdasarkan harga pasaran umum atas suatu Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "4. Nilai jual Kendaraan Bermotor sebagaimana dimaksud ditetapkan berdasarkan harga pasaran umum pada minggu pertama bulan Desember Tahun Pajak sebelumnya."
+      },
+      {
+        "tag": "p",
+        "isi": "5. Harga pasaran umum sebagaimana dimaksud adalah harga rata-rata yang diperoleh dari berbagai sumber data yang akurat."
+      },
+      {
+        "tag": "p",
+        "isi": "6. Dalam hal Harga Pasaran Umum suatu Kendaraan Bermotor tidak diketahui, Nilai Jual Kendaraan Bermotor dapat ditentukan berdasarkan sebagian atau seluruh faktor:"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor dengan isi silinder dan/atau satuan tenaga yang sama;"
+      },
+      {
+        "tag": "li",
+        "isi": "penggunaan Kendaraan Bermotor untuk umum atau pribadi;"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor dengan merek Kendaraan Bermotor yang sama;"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor dengan tahun pembuatan Kendaraan Bermotor yang sama;"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor dengan pembuatan Kendaraan Bermotor;"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor dengan Kendaraan Bermotor sejenis; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "harga Kendaraan Bermotor berdasarkan dokumen pemberitahuan impor barang."
+      },
+      {
+        "tag": "p",
+        "isi": "7. Bobot sebagaimana dimaksud dinyatakan dalam koefisien, dengan ketentuan sebagai berikut:"
+      },
+      {
+        "tag": "li",
+        "isi": "koefisien sama dengan 1 (satu) berarti kerusakan jalan dan/atau pencemaran lingkungan oleh penggunaan Kendaraan Bermotor tersebut dianggap masih dalam batas toleransi; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "koefisien lebih besar dari 1 (satu) berarti kerusakan jalan dan/atau pencemaran lingkungan oleh penggunaan Kendaraan Bermotor tersebut dianggap melewati batas toleransi."
+      },
+      {
+        "tag": "p",
+        "isi": "8. Bobot sebagaimana dimaksud dihitung berdasarkan faktor:"
+      },
+      {
+        "tag": "li",
+        "isi": "tekanan gandar, yang dibedakan atas dasar jumlah sumbu/as, roda, dan berat Kendaraan Bermotor;"
+      },
+      {
+        "tag": "li",
+        "isi": "jenis bahan bakar Kendaraan Bermotor, yang dibedakan menurut bahan bakar bensin, diesel, atau jenis bahan bakar lainnya selain bahan bakar berbasis energi terbarukan; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "jenis, penggunaan, tahun pembuatan, dan ciri-ciri mesin Kendaraan"
+      },
+      {
+        "tag": "p",
+        "isi": "Bermotor yang dibedakan berdasarkan isi silinder."
+      },
+      {
+        "tag": "p",
+        "isi": "9. Dasar pengenaan PKB untuk Kendaraan Bermotor baru berpedoman pada Peraturan Menteri yang menyelenggarakan urusan pemerintahan dalam negeri mengenai dasar pengenaan Pajak Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "10. Dasar pengenaan Pajak Kendaraan Bermotor untuk selain Kendaraan Bermotor baru ditetapkan dengan Peraturan Gubernur yang berpedoman pada peraturan menteri yang menyelenggarakan urusan pemerintahan dalam negeri sebagaimana dimaksud dengan memperhatikan penyusutan nilai jual kendaraan Bermotor dan bobot sebagaimana dimaksud."
+      },
+      {
+        "tag": "p",
+        "isi": "11. Dasar pengenaan Pajak Kendaraan Bermotor sebagaimana dimaksud  ditinjau kembali paling lama setiap 3 (tiga) tahun dengan memperhatikan indeks harga dan perkembangan perekonomian."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Pajak Kendaraan Bermotor ditetapkan sebesar:"
+      },
+      {
+        "tag": "p",
+        "isi": "a. Tahun 2024 sebesar:"
+      },
+      {
+        "tag": "li",
+        "isi": "1,5 % (satu koma lima persen) untuk kepemilikan KendaraanBermotor pribadi;"
+      },
+      {
+        "tag": "li",
+        "isi": "1 % (satu persen) untuk kendaraan bermotor angkutan umum; atau"
+      },
+      {
+        "tag": "li",
+        "isi": "0,5% (nol koma lima persen) untuk kendaraan bermotor sosial keagamaan, Pemerintah/TNI/Polri dan Pemerintah Daerah; dan"
+      },
+      {
+        "tag": "p",
+        "isi": "b. Tahun 2025 dan seterusnya sebesar:"
+      },
+      {
+        "tag": "li",
+        "isi": "1,2 % (satu koma dua persen) untuk kepemilikan Kendaraan Bermotor pribadi; atau"
+      },
+      {
+        "tag": "li",
+        "isi": "0,5 % (nol koma lima persen) untuk angkutan umum, angkutan karyawan, angkutan sekolah, ambulans, pemadam kebakaran, sosial keagamaan, lembaga sosial dan keagamaan, Pemerintah, dan Pemerintah Daerah."
+      },
+      {
+        "tag": "li",
+        "isi": "Pajak Kendaraan Bermotor dikenakan untuk masa pajak 12 (dua belas) bulan berturut-turut terhitung sejak tanggal pendaftaran Kendaraan Bermotor."
+      },
+      {
+        "tag": "li",
+        "isi": "Pajak Kendaraan Bermotor dibayar sekaligus di muka."
+      },
+      {
+        "tag": "li",
+        "isi": "Dalam hal terjadi keadaan kahar ( force majeure ) sehingga kepemilikan dan/atau penguasaan kendaraan bermotor tidak sampai 12 (dua belas) bulan, dapat dilakukan pengembalian Pajak Kendaraan Bermotoryang sudah dibayar untuk porsi jangka waktu yang belum dilalui."
+      },
+      {
+        "tag": "li",
+        "isi": "Ketentuan lebih lanjut mengenai tata cara pelaksanaan pengembalian Pajak Kendaraan Bermotor sebagaimana dimaksud pada ayat (3) diatur dalam Peraturan Gubernur."
+      }
+    ],
+    "tabel": []
+  },
+  "pbbkb": {
+    "nama": "Pajak Bahan Bakar Kendaraan Bermotor (PBBKB)",
+    "url": "https://bapenda.kalselprov.go.id/pajak-bahan-bakar-kendaraan-bermotor/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pbbkb-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "p",
+        "isi": "Objek Pajak Bahan Bakar Kendaraan Bermotor adalah penyerahan Bahan Bakar Kendaraan Bermotor oleh penyedia Bahan Bakar Kendaraan Bermotor kepada konsumen atau pengguna Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Bahan Bakar Kendaraan Bermotor adalah konsumen Bahan Bakar Kendaraan Bermotor."
+      },
+      {
+        "tag": "li",
+        "isi": "Wajib Pajak Bahan Bakar Kendaraan Bermotor adalah orang pribadi atau Badan penyedia yang menyerahkan Bahan Bakar Kendaraan Bermotor."
+      },
+      {
+        "tag": "li",
+        "isi": "Pemungutan Pajak Bahan Bakar Kendaraan Bermotor dilakukan oleh penyedia Bahan Bakar Kendaraan Bermotor."
+      },
+      {
+        "tag": "li",
+        "isi": "Penyedia Bahan Bakar Kendaraan Bermotor sebagaimana dimaksud adalah produsen dan/atau importir Penyedia Bahan Bakar Kendaraan Bermotor, baik untuk dijual maupun untuk digunakan sendiri."
+      },
+      {
+        "tag": "p",
+        "isi": "Dasar pengenaan Pajak Bahan Bakar Kendaraan Bermotor adalah nilai jual Bahan Bakar Kendaraan Bermotor sebelum dikenakan Pajak Pertambahan Nilai."
+      },
+      {
+        "tag": "li",
+        "isi": "Tarif Pajak Bahan Bakar Kendaraan Bermotor ditetapkan sebesar 10% (sepuluh persen)."
+      },
+      {
+        "tag": "li",
+        "isi": "Khusus tarif Pajak Bahan Bakar Kendaraan Bermotoruntuk bahan bakar kendaraan umum ditetapkan sebesar 50% (lima puluh persen) dari tarif PBBKB untuk kendaraan pribadi."
+      },
+      {
+        "tag": "p",
+        "isi": "Masa Pajak adalah jangka waktu 1 (satu) bulan kalender."
+      }
+    ],
+    "tabel": []
+  },
+  "bbnkb": {
+    "nama": "Pajak Bea Balik Nama Kendaraan Bermotor (BBNKB)",
+    "url": "https://bapenda.kalselprov.go.id/pajak-bea-bahan-bakar-kendaraan-bermotor/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pbbnkb-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "p",
+        "isi": "1. Objek Bea Balik Nama Kendaraan Bermotor, adalah penyerahan pertama atas Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "2. Kendaraan Bermotor sebagaimana dimaksud adalah Kendaraan Bermotor yang wajib didaftarkan di Daerah sesuai dengan ketentuan peraturan perundang-undangan."
+      },
+      {
+        "tag": "p",
+        "isi": "3. Yang dikecualikan dari objek Bea Balik Nama Kendaraan Bermotor sebagaimana dimaksud adalah penyerahan atas:"
+      },
+      {
+        "tag": "li",
+        "isi": "kereta api;"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor yang semata-mata digunakan untuk keperluan pertahanan dan keamanan negara;"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik, dan lembaga internasional yang memperoleh fasilitas pembebasan pajak dari Pemerintah; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "Kendaraan Bermotor berbasis energi terbarukan."
+      },
+      {
+        "tag": "p",
+        "isi": "4. Termasuk penyerahan Kendaraan Bermotor sebagaimana dimaksud adalah pemasukan Kendaraan Bermotor dari luar negeri untuk dipakai secara tetap di Daerah, kecuali:"
+      },
+      {
+        "tag": "li",
+        "isi": "untuk diperdagangkan;"
+      },
+      {
+        "tag": "li",
+        "isi": "untuk dikeluarkan kembali dari wilayah kepabeanan Indonesia; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "digunakan untuk pameran, objek penelitian, contoh, dan kegiatan olahraga bertaraf Internasional."
+      },
+      {
+        "tag": "p",
+        "isi": "5. Pengecualian sebagaimana dimaksud tidak berlaku apabila selama 12 (dua belas) bulan berturut-turut Kendaraan Bermotor tidak dikeluarkan kembali dari wilayah kepabeanan Indonesia."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Bea Balik Nama Kendaraan Bermotor adalah orang pribadi atau Badan yang menerima penyerahan Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "Wajib Pajak Bea Balik Nama Kendaraan Bermotor adalah orang pribadi atau Badan yang menerima penyerahan Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "Dasar pengenaan Bea Balik Nama Kendaraan Bermotor merupakan nilai jual Kendaraan Bermotor yang ditetapkan dalam peraturan menteri yang menyelenggarakan urusan pemerintahan dalam negeri yang mengatur mengenai nilai jual Kendaraan Bermotor."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Bea Balik Nama Kendaraan Bermotor ditetapkan sebesar:"
+      },
+      {
+        "tag": "p",
+        "isi": "a. tahun 2024 sebesar:"
+      },
+      {
+        "tag": "li",
+        "isi": "untuk penyerahan pertama sebesar 10% (sepuluh persen); atau"
+      },
+      {
+        "tag": "li",
+        "isi": "untuk penyerahan kedua dan seterusnya sebesar 1% (satu persen)."
+      },
+      {
+        "tag": "p",
+        "isi": "b. tahun 2025 dan seterusnya sebesar 12 % (dua belas persen)"
+      }
+    ],
+    "tabel": []
+  },
+  "pajak_alat_berat": {
+    "nama": "Pajak Alat Berat (PAB)",
+    "url": "https://bapenda.kalselprov.go.id/pajak-alat-berat/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pab-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "li",
+        "isi": "Objek Pajak Alat Berat adalah kepemilikan dan/atau penguasaan Alat Berat."
+      },
+      {
+        "tag": "li",
+        "isi": "Yang dikecualikan dari objek Pajak Alat Berat sebagaimana dimaksud adalah kepemilikan dan/atau penguasaan atas:"
+      },
+      {
+        "tag": "li",
+        "isi": "Alat Berat yang dimiliki dan/ atau dikuasai Pemerintah, Pemerintah Daerah, dan Tentara Nasional Indonesia/ Kepolisian Negara Republik Indonesia; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "Alat Berat yang dimiliki dan/atau dikuasai kedutaan, konsulat, perwakilan negara asing dengan asas timbal balik dan lembaga internasional yang memperoleh fasilitas pembebasan pajak dari Pemerintah."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Alat Berat adalah orang pribadi atau Badan yang memiliki dan/atau menguasai Alat Berat."
+      },
+      {
+        "tag": "p",
+        "isi": "Wajib Pajak Alat Berat adalah orang pribadi atau Badan yang memiliki dan/atau menguasai Alat Berat."
+      },
+      {
+        "tag": "li",
+        "isi": "Dasar pengenaan Pajak Alat Berat adalah nilai jual Alat Berat."
+      },
+      {
+        "tag": "li",
+        "isi": "Nilai jual sebagaimana dimaksud ditentukan berdasarkan harga rata-rata pasaran umum Alat Berat yang bersangkutan."
+      },
+      {
+        "tag": "li",
+        "isi": "Harga rata-rata pasaran umum sebagaimana dimaksud  ditetapkan berdasarkan harga rata-rata yang diperoleh dari berbagai sumber data yang akurat pada minggu pertama bulan Desember Tahun Pajak sebelumnya."
+      },
+      {
+        "tag": "li",
+        "isi": "Penetapan dasar pengenaan Pajak Alat Berat sebagaimana dimaksud  berpedoman pada peraturan menteri yang menyelenggarakan Urusan Pemerintahan dalam negeri."
+      },
+      {
+        "tag": "li",
+        "isi": "Dasar pengenaan Pajak Alat Berat sebagaimana dimaksud ditinjau kembali paling lama setiap 3 (tiga) tahun dengan memperhatikan indeks harga dan perkembangan perekonomian."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Pajak Alat Berat ditetapkan sebesar 0,2% (nol koma dua persen)."
+      },
+      {
+        "tag": "p",
+        "isi": "Pajak Alat Berat untuk kepemilikan dan/atau penguasaan Alat Berat dikenakan untuk setiap jangka waktu 12 (dua belas) bulan berturut-turut terhitung sejak kepemilikan dan/atau penguasaan Alat Berat secara sah."
+      }
+    ],
+    "tabel": []
+  },
+  "pajak_air_permukaan": {
+    "nama": "Pajak Air Permukaan (PAP)",
+    "url": "https://bapenda.kalselprov.go.id/pajak-air-permukaan/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pap-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "li",
+        "isi": "Objek Pajak Air Permukaan adalah pengambilan dan/atau pemanfaatan Air Permukaan."
+      },
+      {
+        "tag": "li",
+        "isi": "Dikecualikan dari objek Pajak Air Permukaan adalah :"
+      },
+      {
+        "tag": "li",
+        "isi": "keperluan dasar rumah tangga;"
+      },
+      {
+        "tag": "li",
+        "isi": "pengairan pertanian rakyat;"
+      },
+      {
+        "tag": "li",
+        "isi": "perikanan rakyat;"
+      },
+      {
+        "tag": "li",
+        "isi": "keperluan keagamaan; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "kegiatan yang mengambil dan memanfaatkan air laut baik yang berada di lautan dan/atau di daratan (air payau)."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Air Permukaan adalah orang pribadi atau Badan yang melakukan pengambilan dan/atau pemanfaatan Air Permukaan."
+      },
+      {
+        "tag": "p",
+        "isi": "Wajib Pajak Air Permukaan adalah orang pribadi atau Badan yang melakukan pengambilan dan/atau pemanfaatan Air Permukaan."
+      },
+      {
+        "tag": "p",
+        "isi": "1. Dasar pengenaan Pajak Air Permukaan adalah Nilai Perolehan Air Permukaan."
+      },
+      {
+        "tag": "p",
+        "isi": "2. Nilai perolehan Air Permukaan sebagaimana dimaksud adalah hasil perkalian antara harga dasar Air Permukaan dengan bobot Air Permukaan."
+      },
+      {
+        "tag": "p",
+        "isi": "3. Harga dasar Air Permukaan ditetapkan dalam rupiah berdasarkan biaya pemeliharaan dan pengendalian sumber daya Air Permukaan."
+      },
+      {
+        "tag": "p",
+        "isi": "4. Bobot Air Permukaan sebagaimana dimaksud dinyatakan dalam koefisien yang didasarkan paling sedikit atas faktor:"
+      },
+      {
+        "tag": "li",
+        "isi": "lokasi pengambilan air;"
+      },
+      {
+        "tag": "li",
+        "isi": "volume air; dan"
+      },
+      {
+        "tag": "li",
+        "isi": "kewenangan pengelolaan sumber daya air."
+      },
+      {
+        "tag": "p",
+        "isi": "5. Besaran nilai perolehan Air Permukaan sebagaimana dimaksud ditetapkan dengan Peraturan Gubernur dengan berpedoman pada ketentuan yang ditetapkan oleh menteri yang menyelenggarakan Urusan Pemerintahan di bidang pekerjaan umum dan perumahan rakyat."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Pajak Air Permukaan ditetapkan sebesar 10% (sepuluh persen)."
+      },
+      {
+        "tag": "p",
+        "isi": "Masa Pajak adalah jangka waktu 1 (satu) bulan kalender."
+      }
+    ],
+    "tabel": []
+  },
+  "pajak_rokok": {
+    "nama": "Pajak Rokok",
+    "url": "https://bapenda.kalselprov.go.id/pajak-rokok/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/pr-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "li",
+        "isi": "Objek Pajak Rokok adalah konsumsi rokok."
+      },
+      {
+        "tag": "li",
+        "isi": "Rokok sebagaimana dimaksud meliputi sigaret, cerutu, rokok daun, dan bentuk rokok lainnya yang dikenai cukai rokok."
+      },
+      {
+        "tag": "li",
+        "isi": "Yang Dikecualikan dari objek Pajak Rokok sebagaimana dimaksud adalah rokok yang tidak dikenai cukai rokok berdasarkan ketentuan peraturan perundang-undangan di bidang cukai."
+      },
+      {
+        "tag": "p",
+        "isi": "Subjek Pajak Rokok adalah konsumen rokok."
+      },
+      {
+        "tag": "li",
+        "isi": "Wajib Pajak Rokok adalah pengusaha pabrik rokok/produsen dan importir rokok yang memiliki izin berupa nomor pokok pengusaha barang kena cukai."
+      },
+      {
+        "tag": "li",
+        "isi": "Pajak Rokok dipungut oleh instansi Pemerintah yang berwenang memungut cukai bersamaan dengan pemungutan cukai rokok."
+      },
+      {
+        "tag": "p",
+        "isi": "Dasar pengenaan Pajak Rokok adalah cukai yang ditetapkan oleh Pemerintah terhadap rokok."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Pajak Air Permukaan ditetapkan sebesar 10% (sepuluh persen)."
+      },
+      {
+        "tag": "p",
+        "isi": "Masa pajak adalah jangka waktu yang lamanya sama dengan 1 (satu) bulan kalender."
+      }
+    ],
+    "tabel": []
+  },
+  "opsen_mblb": {
+    "nama": "Opsen Pajak Mineral Bukan Logam dan Batuan (MBLB)",
+    "url": "https://bapenda.kalselprov.go.id/opsen-pajak-mblb/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/03/mblb-1024x448.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "p",
+        "isi": "Objek Opsen Pajak Mineral Bukan Logam dan Batuan adalah Pajak Mineral Bukan Logam dan Batuan terutang."
+      },
+      {
+        "tag": "li",
+        "isi": "Wajib Pajak untuk Opsen Pajak Mineral Bukan Logam dan Batuan merupakan Wajib Pajak Mineral Bukan Logam dan Batuan."
+      },
+      {
+        "tag": "li",
+        "isi": "Opsen Pajak Mineral Bukan Logam dan Batuan dipungut oleh pemerintah kabupaten atau kota di wilayah Daerah."
+      },
+      {
+        "tag": "li",
+        "isi": "Pemungutan Opsen Pajak MBLB dilakukan bersamaan dengan pemungutan Pajak Mineral Bukan Logam dan Batuan terutang."
+      },
+      {
+        "tag": "p",
+        "isi": "Dasar pengenaan untuk Opsen Pajak Mineral Bukan Logam dan Batuan merupakan Pajak Mineral Bukan Logam dan Batuan terutang."
+      },
+      {
+        "tag": "p",
+        "isi": "Tarif Opsen Pajak MBLB ditetapkan sebesar 25% (dua puluh lima persen) dihitung dari besaran Pajak terutang."
+      }
+    ],
+    "tabel": []
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "regulasi": {
+    "nama": "Regulasi",
+    "url": "https://bapenda.kalselprov.go.id/regulasi/",
+    "gambar": [],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Regulasi"
+      },
+      {
+        "tag": "p",
+        "isi": "SALINAN PERDA PDRD"
+      },
+      {
+        "tag": "p",
+        "isi": "Keputusan Gubernur KALSEL tentang Pemberian Insentif Pajak Kendaraan Bermotor dan Bea Balik Nama Kendaraan Bermotor Tahun 2025"
+      },
+      {
+        "tag": "p",
+        "isi": "Peraturan Gubernur Kalimantan Selatan Nomor 027 Tahun 2024 tentang Tata Cara Pemungutan Pajak Daerah"
+      },
+      {
+        "tag": "p",
+        "isi": "Rancangan Batang Tubuh Perubahan Perda PDRD Kalsel"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "SALINAN PERDA PDRD",
+        "href": "https://drive.google.com/file/d/1kbq0FS_kc0knjw7_R_uPWw2q-FeMMWjB/view?usp=sharing"
+      },
+      {
+        "teks": "Keputusan Gubernur KALSEL tentang Pemberian Insentif Pajak Kendaraan Bermotor dan Bea Balik Nama Kendaraan Bermotor Tahun 2025",
+        "href": "https://drive.google.com/file/d/1PrULh_JlZmFTKz-iGIzZLCBntQ-xqr0h/view?usp=sharing"
+      },
+      {
+        "teks": "Peraturan Gubernur Kalimantan Selatan Nomor 027 Tahun 2024 tentang Tata Cara Pemungutan Pajak Daerah",
+        "href": "https://drive.google.com/file/d/1yCeiBM8grHodiHbWnH0vDMlUz5O0xDrl/view?usp=sharing"
+      },
+      {
+        "teks": "Rancangan Batang Tubuh Perubahan Perda PDRD Kalsel",
+        "href": "https://drive.google.com/file/d/1g7h1LMcWJXd8v5rmFFF2x1cmo_K_etKX/view?usp=sharing"
+      }
+    ],
+    "embeds": []
+  },
+  "pka": {
+    "nama": "PKA",
+    "url": "https://bapenda.kalselprov.go.id/pka/",
+    "gambar": [],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Perencanaan, Keuangan, dan Aset"
+      },
+      {
+        "tag": "li",
+        "isi": "Rencana Strategis"
+      },
+      {
+        "tag": "li",
+        "isi": "Rencana Kerja"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan DPA"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan RUP"
+      },
+      {
+        "tag": "li",
+        "isi": "Lakip"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Keuangan"
+      },
+      {
+        "tag": "li",
+        "isi": "Realisasi Keuangan"
+      },
+      {
+        "tag": "li",
+        "isi": "Inventaris Aset"
+      },
+      {
+        "tag": "li",
+        "isi": "LAPKIN"
+      },
+      {
+        "tag": "li",
+        "isi": "LHKPN"
+      },
+      {
+        "tag": "li",
+        "isi": "Salinan Renstra Bapenda Kalsel 2023-2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Renstra Bapenda Kalsel 2025-2029"
+      },
+      {
+        "tag": "li",
+        "isi": "Salinan Renja Perubahan Bapenda 2023"
+      },
+      {
+        "tag": "li",
+        "isi": "Rancangan Akhir Renja Perubahan Bapenda dan UPPD 2023"
+      },
+      {
+        "tag": "li",
+        "isi": "Rancangan Perubahan Renja Bapenda 2024"
+      },
+      {
+        "tag": "li",
+        "isi": "Rencana Kerja 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Rencana Kerja 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan DPA Perubahan 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan DPA Murni 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan DPA Perubahan 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Ringkasan DPA Murni 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Sirup 2023"
+      },
+      {
+        "tag": "li",
+        "isi": "Sirup 2024"
+      },
+      {
+        "tag": "li",
+        "isi": "Sirup 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Sirup 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "LAKIP 2023"
+      },
+      {
+        "tag": "li",
+        "isi": "LAKIP 2024"
+      },
+      {
+        "tag": "li",
+        "isi": "LAKIP 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Keuangan Bapenda 2024"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Keuangan Bapenda 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Rekap Belanja SKPD BADAN PENDAPATAN DAERAH APBD-P 2024"
+      },
+      {
+        "tag": "li",
+        "isi": "Rekap RKA Belanja SKPD BADAN PENDAPATAN DAERAH 2024 MURNI"
+      },
+      {
+        "tag": "li",
+        "isi": "KIB A (Tanah)"
+      },
+      {
+        "tag": "li",
+        "isi": "KIB B (Peralatan dan Mesin)"
+      },
+      {
+        "tag": "li",
+        "isi": "KIB C (Gedung dan Bangunan)"
+      },
+      {
+        "tag": "li",
+        "isi": "KIB E (Aset Tetap Lainnya)"
+      },
+      {
+        "tag": "li",
+        "isi": "KIB (Aset Tak Berwujud)"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Hasil Evaluasi Internal Capaian Kinerja TW I 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Hasil Evaluasi Kinerja Internal TW 1 T.A 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Hasil Evaluasi Kinerja Internal TW 2 T.A 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "Laporan Hasil Evaluasi Kinerja Internal TW 3 T.A 2026"
+      },
+      {
+        "tag": "li",
+        "isi": "LHKPN"
+      },
+      {
+        "tag": "li",
+        "isi": "RKA Pendapatan SKPD BADAN PENDAPATAN DAERAH 2024 APBD-P"
+      },
+      {
+        "tag": "li",
+        "isi": "RKA Pendapatan SKPD BADAN PENDAPATAN DAERAH 2024 MURNI"
+      },
+      {
+        "tag": "li",
+        "isi": "LHKPN"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "Salinan Renstra Bapenda Kalsel 2023-2026",
+        "href": "https://drive.google.com/file/d/1qHz5MbWKmwO0O0Y-kfQnORn9qHDvOUXL/view?usp=sharing"
+      },
+      {
+        "teks": "Renstra Bapenda Kalsel 2025-2029",
+        "href": "https://drive.google.com/file/d/1-W9vQ4PKHnMm66ZvSXtTNdAFbYtDJBY-/view?usp=sharing"
+      },
+      {
+        "teks": "Salinan Renja Perubahan Bapenda 2023",
+        "href": "https://drive.google.com/file/d/12qKZfBI5b7dXoWRm9dJREtxOHo6Cx4ht/view?usp=sharing"
+      },
+      {
+        "teks": "Rancangan Akhir Renja Perubahan Bapenda dan UPPD 2023",
+        "href": "https://drive.google.com/file/d/1hg7t6b0QxA2sUUk5Oz00xrr76ydv108l/view?usp=sharing"
+      },
+      {
+        "teks": "Rancangan Perubahan Renja Bapenda 2024",
+        "href": "https://drive.google.com/file/d/15ftgVyeZcSIjsiP_ixSV-Cb0wqfltotI/view?usp=sharing"
+      },
+      {
+        "teks": "Rencana Kerja 2025",
+        "href": "https://drive.google.com/file/d/1XAUFAJeimyuQZlC43DYK8BuWJn37Fb3U/view?usp=sharing"
+      },
+      {
+        "teks": "Rencana Kerja 2026",
+        "href": "https://drive.google.com/file/d/1DdWkZ2ipNix3jbtlV11IePpH5vv3WBsL/view?usp=sharing"
+      },
+      {
+        "teks": "Ringkasan DPA Perubahan 2025",
+        "href": "https://drive.google.com/file/d/15sAT9iS5ERR2me-0tR0LGg8BEDaI10fy/view?usp=sharing"
+      },
+      {
+        "teks": "Ringkasan DPA Murni 2025",
+        "href": "https://drive.google.com/file/d/1yFvVHSqgRGuiItKHs7mqESSSS6jwbNFn/view?usp=sharing"
+      },
+      {
+        "teks": "Ringkasan DPA Perubahan 2026",
+        "href": "https://drive.google.com/file/d/1tB-n6gS63Mqze100GUqa82AF-Wzby6FP/view?usp=sharing"
+      },
+      {
+        "teks": "Ringkasan DPA Murni 2026",
+        "href": "https://drive.google.com/file/d/1Z2I_COZgLOCM4K_RB1Ii4Om2p7zj_18c/view?usp=sharing"
+      },
+      {
+        "teks": "Sirup 2023",
+        "href": "https://drive.google.com/file/d/1JMfvWC-MLqaNFFK_brtT6TCv9Hmeczon/view?usp=sharing"
+      },
+      {
+        "teks": "Sirup 2024",
+        "href": "https://drive.google.com/file/d/1uc5Ak1XDU3JMswpiUVTrEGj1wiu5Uf7R/view?usp=sharing"
+      },
+      {
+        "teks": "Sirup 2025",
+        "href": "https://drive.google.com/file/d/1Dl7EI0Ii9n_ChRdudszldG2wbouM4k_F/view?usp=sharing"
+      },
+      {
+        "teks": "Sirup 2026",
+        "href": "https://drive.google.com/file/d/12Q3GWCnlJwZR7lhPJVVWfzAebHzq3e99/view?usp=sharing"
+      },
+      {
+        "teks": "LAKIP 2023",
+        "href": "https://drive.google.com/file/d/1DMJUlydLZhEMZ-KfF5fbduiIJnd7hBPb/view?usp=sharing"
+      },
+      {
+        "teks": "LAKIP 2024",
+        "href": "https://drive.google.com/file/d/1ICLtTV0RiGTmceeSWBRvxZcre-Dbzvh1/view?usp=sharing"
+      },
+      {
+        "teks": "LAKIP 2025",
+        "href": "https://drive.google.com/file/d/1_CMWWuREh47a__bT84FjvSEfuc54Ynsy/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Keuangan Bapenda 2024",
+        "href": "https://drive.google.com/file/d/1X8d684yG03saIYVofpFR5uA-EGPCe12C/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Keuangan Bapenda 2025",
+        "href": "https://drive.google.com/file/d/17A43-VGtuX8eroWqqRwO60rGfxDxB2Qa/view?usp=sharing"
+      },
+      {
+        "teks": "Rekap Belanja SKPD BADAN PENDAPATAN DAERAH APBD-P 2024",
+        "href": "https://drive.google.com/file/d/1_yein40m83uTS06EnslM7y-y4Vw49oZt/view?usp=sharing"
+      },
+      {
+        "teks": "Rekap RKA Belanja SKPD BADAN PENDAPATAN DAERAH 2024 MURNI",
+        "href": "https://drive.google.com/file/d/1hsvD6uLMFaO86tu8V4VhIQkrNrYpNO3V/view?usp=sharing"
+      },
+      {
+        "teks": "KIB A (Tanah)",
+        "href": "https://drive.google.com/file/d/1gARJCMFvoXL7m-VdooiDjCIpCdEb3GVO/view?usp=sharing"
+      },
+      {
+        "teks": "KIB B (Peralatan dan Mesin)",
+        "href": "https://drive.google.com/file/d/1crWGeRIXdlaqJMle8aP8dru3ZUFUavSt/view?usp=sharing"
+      },
+      {
+        "teks": "KIB C (Gedung dan Bangunan)",
+        "href": "https://drive.google.com/file/d/1geOxLjx_hX3t3a-46E58_tty29zWBZLp/view?usp=sharing"
+      },
+      {
+        "teks": "KIB E (Aset Tetap Lainnya)",
+        "href": "https://drive.google.com/file/d/1VQ34DCqLWXF2vx1CENx58u_NHGK4_vX0/view?usp=sharing"
+      },
+      {
+        "teks": "KIB (Aset Tak Berwujud)",
+        "href": "https://drive.google.com/file/d/1XF5yZuqMXcpV7RbzeIGfU--iECDrAvly/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Hasil Evaluasi Internal Capaian Kinerja TW I 2025",
+        "href": "https://drive.google.com/file/d/1qfC8Zqrh4H3MtuQgcVfr-mztHaDosqbT/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Hasil Evaluasi Kinerja Internal TW 1 T.A 2026",
+        "href": "https://drive.google.com/file/d/1X50in3qZFalaX1Pl0GNYgWmh8FN3O1o0/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Hasil Evaluasi Kinerja Internal TW 2 T.A 2026",
+        "href": "https://drive.google.com/file/d/1NH24w7GMslqUuDjtx1LttPNIhFksYeWt/view?usp=sharing"
+      },
+      {
+        "teks": "Laporan Hasil Evaluasi Kinerja Internal TW 3 T.A 2026",
+        "href": "https://drive.google.com/file/d/1Zj8QsN8JKrRuNL2giu3MGnFMPRcwDRP8/view?usp=sharing"
+      },
+      {
+        "teks": "LHKPN",
+        "href": "https://drive.google.com/file/d/1TZ3oEvVygXrnqPUC5za54mMigm__cnBM/view?usp=sharing"
+      },
+      {
+        "teks": "RKA Pendapatan SKPD BADAN PENDAPATAN DAERAH 2024 APBD-P",
+        "href": "https://drive.google.com/file/d/1aAdgh7SDiqwjompHib5agI3KtUYProZq/view?usp=sharing"
+      },
+      {
+        "teks": "RKA Pendapatan SKPD BADAN PENDAPATAN DAERAH 2024 MURNI",
+        "href": "https://drive.google.com/file/d/1z0I_oBp7W8U-ZfuW3XFg9pXeWxKZlvY_/view?usp=sharing"
+      },
+      {
+        "teks": "LHKPN",
+        "href": "https://drive.google.com/file/d/1TZ3oEvVygXrnqPUC5za54mMigm__cnBM/view?usp=sharing"
+      }
+    ],
+    "embeds": []
+  },
+  "lapor": {
+    "nama": "Lapor",
+    "url": "https://bapenda.kalselprov.go.id/lapor/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/10/1-1-819x1024.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/10/2-1-819x1024.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/10/3-819x1024.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/10/4-819x1024.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "LAPOR"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [],
+    "embeds": []
+  },
+  "skm": {
+    "nama": "SKM (Survei Kepuasan Masyarakat)",
+    "url": "https://bapenda.kalselprov.go.id/skm/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/09/12-Rapat-Tindaklanjut-Hasil-Laporan-Survey-Kepuasan-Masyarakat-SKM-TW.-III-01-819x1024.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/09/12-Rapat-Tindaklanjut-Hasil-Laporan-Survey-Kepuasan-Masyarakat-SKM-TW.-III-02-819x1024.jpg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/09/SKM-Publikasi-TW-II-2026-1024x576.png"
+    ],
+    "konten": [],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [],
+    "embeds": []
+  },
+  "pengaduan": {
+    "nama": "Pengaduan",
+    "url": "https://bapenda.kalselprov.go.id/pengaduan/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/09/Table-dan-Grafik-Publikasi-Pengaduan-1024x683.png",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/11/alur-pengaduan-768x987.png"
+    ],
+    "konten": [
+      {
+        "tag": "h3",
+        "isi": "Tata Cara Pengaduan"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [],
+    "embeds": []
+  },
+  "kalender_kegiatan": {
+    "nama": "Kalender Kegiatan",
+    "url": "https://bapenda.kalselprov.go.id/kalender-kegiatan/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/Kalender-Kegiatan.png"
+    ],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Kalender Kegiatan"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [],
+    "embeds": []
+  }
+}

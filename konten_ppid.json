@@ -1,0 +1,239 @@
+{
+  "seputar_ppid": {
+    "nama": "Seputar PPID Pelaksana",
+    "url": "https://bapenda.kalselprov.go.id/seputar-ppid-pelaksana/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/Banner-Welcome-Website-Bapenda-2.0-3.png",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-09.30.36-1024x768.jpeg",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/VISI-MISI-PPID-1-768x987.png",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/5-768x987.png",
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2026/10/6-768x987.png"
+    ],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Seputar PPID Pelaksana"
+      },
+      {
+        "tag": "p",
+        "isi": "Pembentukan Pejabat Pengelola Informasi dan Dokumentasi (PPID) Bapenda Provinsi Kalimantan Selatan merupakan bentuk pelaksanaan keterbukaan informasi publik di lingkungan Badan Pendapatan Daerah Provinsi Kalimantan Selatan, sesuai dengan ketentuan peraturan perundang-undangan mengenai keterbukaan informasi publik."
+      },
+      {
+        "tag": "p",
+        "isi": "PPID Bapenda dibentuk untuk mendukung pengelolaan dan pelayanan informasi publik secara terencana, terkoordinasi, dan bertanggung jawab, khususnya terhadap informasi yang berkaitan dengan penyelenggaraan urusan pemerintahan di bidang pendapatan daerah. Melalui pembentukan PPID, diharapkan pelayanan informasi kepada masyarakat dapat dilaksanakan secara transparan, efektif, dan akuntabel."
+      },
+      {
+        "tag": "h2",
+        "isi": "Visi dan Misi PPID"
+      },
+      {
+        "tag": "h2",
+        "isi": "Tugas dan Tanggung Jawab"
+      },
+      {
+        "tag": "li",
+        "isi": "PPID Pelaksana melaksanakan pengelolaan dan pelayanan informasi publik di lingkungan Bapenda Provinsi Kalimantan Selatan sesuai dengan tugas dan kewenangan yang ditetapkan."
+      },
+      {
+        "tag": "li",
+        "isi": "Menindaklanjuti kebijakan dan arahan PPID dalam penyelenggaraan keterbukaan informasi publik."
+      },
+      {
+        "tag": "li",
+        "isi": "Menghimpun dan menata informasi serta dokumen yang meliputi proses penyimpanan, pendokumentasian dan penyediaan dan pelayanan infromasi publik di masing-masing unit kerja terkait sebagai bahan pelayanan informasi kepada masyarakat."
+      },
+      {
+        "tag": "li",
+        "isi": "Melakukan pemeriksaan kelengkapan dan kesesuaian dokumen informasi sebelum disampaikan kepada PPID sesuai mekanisme yang berlaku."
+      },
+      {
+        "tag": "li",
+        "isi": "Mendukung penyediaan informasi publik yang akuntabel dan mudah diakses serta memastikan pelayanan permohonan informasi dilaksanakan sesuai prosedur."
+      },
+      {
+        "tag": "h2",
+        "isi": "Cara Untuk Mendapatkan Informasi"
+      },
+      {
+        "tag": "h2",
+        "isi": "Alur Permohonan Informasi Publik"
+      },
+      {
+        "tag": "h2",
+        "isi": "Alur Pengajuan Keberatan Informasi Publik"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "Klik Disini untuk mengajukan Permohonan",
+        "href": "https://forms.gle/Qjnj1UDX81ENCA8C8"
+      },
+      {
+        "teks": "Klik Disini untuk mengajukan Keberatan",
+        "href": "https://forms.gle/MvUBgbGnfTkhc4mt9"
+      }
+    ],
+    "embeds": []
+  },
+  "sk_tim_ppid": {
+    "nama": "SK Tim PPID Pelaksana",
+    "url": "https://bapenda.kalselprov.go.id/sk-tim-ppid-pelaksana/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/06/Bagan-PPID-1024x576.jpg"
+    ],
+    "konten": [
+      {
+        "tag": "p",
+        "isi": "Kontak Nama : PPID Pelaksana Badan Pendapatan Daerah No. HP : 0853-89857774 Email : [email protected]"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "Klik Disini untuk melihat SK",
+        "href": "https://drive.google.com/file/d/16bagrmS88Kg2_U1ZrkWb7CZGlnSHYpe-/view?usp=drive_link"
+      }
+    ],
+    "embeds": []
+  },
+  "sop_ppid": {
+    "nama": "SOP PPID Pelaksana",
+    "url": "https://bapenda.kalselprov.go.id/sop/",
+    "gambar": [],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "SOP PPID Pelaksana"
+      },
+      {
+        "tag": "li",
+        "isi": "SOP Permohonan Informasi Publik"
+      },
+      {
+        "tag": "li",
+        "isi": "SOP Penyelesaian Keberatan"
+      },
+      {
+        "tag": "li",
+        "isi": "SOP Pemutakhiran dan Penetapan Daftar Informasi Publik PID"
+      },
+      {
+        "tag": "li",
+        "isi": "SOP Uji Konsekuensi Informasi yang Dikecualikan"
+      },
+      {
+        "tag": "li",
+        "isi": "SOP Pendokumentasian Informasi Publik"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "SOP Permohonan Informasi Publik",
+        "href": "https://drive.google.com/file/d/1eWKKa6bQY8XjbGumBEtKVriWRMkFRfLe/view?usp=sharing"
+      },
+      {
+        "teks": "SOP Penyelesaian Keberatan",
+        "href": "https://drive.google.com/file/d/1eWKKa6bQY8XjbGumBEtKVriWRMkFRfLe/view?usp=sharing"
+      },
+      {
+        "teks": "SOP Pemutakhiran dan Penetapan Daftar Informasi Publik PID",
+        "href": "https://drive.google.com/file/d/10LLVefZ8xq_WbWBtFEW5oYyDC6sWv2QH/view?usp=sharing"
+      },
+      {
+        "teks": "SOP Uji Konsekuensi Informasi yang Dikecualikan",
+        "href": "https://drive.google.com/file/d/1kkHNtazvh6muU_ZTic9ushW4mLA1AECO/view?usp=sharing"
+      },
+      {
+        "teks": "SOP Pendokumentasian Informasi Publik",
+        "href": "https://drive.google.com/file/d/1Fh9933aFdzBfDVkvw1x6QCADqMtpHJbD/view?usp=sharing"
+      }
+    ],
+    "embeds": []
+  },
+  "informasi_ppid": {
+    "nama": "Informasi PPID",
+    "url": "https://bapenda.kalselprov.go.id/informasi/",
+    "gambar": [],
+    "konten": [
+      {
+        "tag": "h2",
+        "isi": "Informasi"
+      },
+      {
+        "tag": "li",
+        "isi": "Informasi Berkala"
+      },
+      {
+        "tag": "li",
+        "isi": "Informasi Dikecualikan"
+      },
+      {
+        "tag": "li",
+        "isi": "Informasi Serta Merta"
+      },
+      {
+        "tag": "li",
+        "isi": "Informasi Setiap Saat"
+      },
+      {
+        "tag": "li",
+        "isi": "Rekap Permohonan Data 2025"
+      },
+      {
+        "tag": "li",
+        "isi": "Rekap Permohonan Data 2026"
+      }
+    ],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "Informasi Berkala",
+        "href": "https://drive.google.com/file/d/1iLx6aZqQOk_ubaIJoQVHt_h1ApOb-_pU/view?usp=sharing"
+      },
+      {
+        "teks": "Informasi Dikecualikan",
+        "href": "https://drive.google.com/file/d/1yccgn1148JhvczYOnbKYyaykBYKUtqmp/view?usp=sharing"
+      },
+      {
+        "teks": "Informasi Serta Merta",
+        "href": "https://drive.google.com/file/d/1-rsqxYnioUgMCCFS-bReT7dAA7Qc13iJ/view?usp=sharing"
+      },
+      {
+        "teks": "Informasi Setiap Saat",
+        "href": "https://drive.google.com/file/d/1NaNF5RMB1FGMZ1fVfNkvAMZ-q_9Ox4wy/view?usp=sharing"
+      },
+      {
+        "teks": "Rekap Permohonan Data 2025",
+        "href": "https://drive.google.com/file/d/1XV7c4Pb9BXNsYdHunaOKl3VPKPS8jUwq/view?usp=sharing"
+      },
+      {
+        "teks": "Rekap Permohonan Data 2026",
+        "href": "https://drive.google.com/file/d/1Q9HfSBqTGACFnIf3P5-HNEb4hVx6wjlJ/view?usp=sharing"
+      }
+    ],
+    "embeds": []
+  },
+  "standar_pelayanan_uppd": {
+    "nama": "Standar Pelayanan UPPD Se-Kalsel",
+    "url": "https://bapenda.kalselprov.go.id/standar-pelayanan-uppd-se-kalsel/",
+    "gambar": [
+      "https://bapenda.kalselprov.go.id/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-25-at-11.56.54_fe86e716-1024x576.jpg"
+    ],
+    "konten": [],
+    "tabel": [],
+    "dokumen": [],
+    "tautan_penting": [
+      {
+        "teks": "Klik Disini untuk melihat file",
+        "href": "https://docs.google.com/spreadsheets/d/1PrmIlkHeF3y5yn80YcKWsyOMUL9J5rvL/edit?usp=sharing&ouid=117012771225688738887&rtpof=true&sd=true"
+      }
+    ],
+    "embeds": []
+  }
+}
