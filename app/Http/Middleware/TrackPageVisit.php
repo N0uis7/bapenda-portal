@@ -15,13 +15,15 @@ class TrackPageVisit
 
         $userAgent = (string) $request->userAgent();
 
-        // Only record successful human public GET HTML page requests (exclude bots, AJAX, JSON, admin, login, and assets)
+        // Only record HTTP 200 human public GET page requests (exclude bots, AJAX, JSON, Inertia partial/pagination reloads, admin, login, and assets)
         if (
             ! $request->isMethod('GET') ||
             $request->ajax() ||
             $request->expectsJson() ||
+            $request->hasHeader('X-Inertia-Partial-Data') ||
+            (int) $request->query('page', 1) > 1 ||
             $request->is('admin', 'admin/*', 'login', 'logout', 'storage/*', 'assets/*') ||
-            $response->getStatusCode() >= 400 ||
+            $response->getStatusCode() !== 200 ||
             $this->isBotUserAgent($userAgent)
         ) {
             return $response;

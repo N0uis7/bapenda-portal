@@ -7,7 +7,7 @@ use App\Models\Category;
 use App\Models\News;
 use App\Models\PageVisit;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -15,7 +15,9 @@ use Tests\TestCase;
 
 class PortalSmokeTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
+
+    protected bool $seed = true;
 
     public function test_public_pages_render_successfully(): void
     {

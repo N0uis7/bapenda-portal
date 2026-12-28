@@ -62,7 +62,6 @@ class InfoPageController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatePayload($request);
-        $data['slug'] = Str::slug($data['slug'] ?: $data['title']);
         $data['is_active'] = $request->boolean('is_active');
         $data['content_blocks'] = $this->parseContentText($request->input('content_text', ''));
         $data['documents'] = $this->parseDocuments($request);
@@ -116,9 +115,17 @@ class InfoPageController extends Controller
     public function update(Request $request, InfoPage $infoPage): RedirectResponse
     {
         $data = $this->validatePayload($request, $infoPage->id);
-        $data['slug'] = Str::slug($data['slug'] ?: $data['title']);
         $data['is_active'] = $request->boolean('is_active');
-        $data['content_blocks'] = $this->parseContentText($request->input('content_text', ''));
+
+        $editableTags = ['h1', 'h2', 'h3', 'h4', 'li', 'p'];
+        $preservedBlocks = array_values(array_filter(
+            $infoPage->content_blocks ?? [],
+            fn ($block) => ! in_array(strtolower((string) ($block['tag'] ?? 'p')), $editableTags, true)
+        ));
+        $data['content_blocks'] = array_merge(
+            $this->parseContentText($request->input('content_text', '')),
+            $preservedBlocks
+        );
         $data['documents'] = $this->parseDocuments($request);
 
         if ($request->hasFile('featured_image')) {
@@ -154,11 +161,13 @@ class InfoPageController extends Controller
     private function validatePayload(Request $request, ?int $ignoreId = null): array
     {
         $section = $request->input('section', 'data');
+        $normalizedSlug = Str::slug((string) ($request->input('slug') ?: $request->input('title')));
+        $request->merge(['slug' => $normalizedSlug]);
 
         return $request->validate([
             'section' => ['required', 'in:data,ppid'],
             'slug' => [
-                'nullable',
+                'required',
                 'string',
                 'max:120',
                 Rule::unique('info_pages', 'slug')->where(fn ($q) => $q->where('section', $section))->ignore($ignoreId),
@@ -169,7 +178,7 @@ class InfoPageController extends Controller
             'sort_order' => ['required', 'integer', 'min:1'],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:min_width=100,min_height=100,max_width=6000,max_height=6000'],
             'doc_urls' => ['nullable', 'array'],
-            'doc_urls.*' => ['nullable', 'string', 'max:2000', 'regex:#^(https?://|/)#i'],
+            'doc_urls.*' => ['nullable', 'string', 'max:2000', 'regex:#^(https?://|/(?!\/))#i'],
         ]);
     }
 
@@ -202,7 +211,7 @@ class InfoPageController extends Controller
         foreach ($titles as $idx => $title) {
             $t = trim((string) $title);
             $u = trim((string) ($urls[$idx] ?? ''));
-            if ($t === '' || $u === '' || ! preg_match('#^(https?://|/)#i', $u)) {
+            if ($t === '' || $u === '' || ! preg_match('#^(https?://|/(?!\/))#i', $u)) {
                 continue;
             }
             $docs[] = ['title' => $t, 'url' => $u];

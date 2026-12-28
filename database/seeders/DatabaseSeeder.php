@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
             BannerSeeder::class,
             GallerySeeder::class,
             NewsSeeder::class,
+            BeritaVideoSeeder::class,
+            DataPpidSeeder::class,
             ComplaintSeeder::class,
             ActivityLogSeeder::class,
             PageVisitSeeder::class,

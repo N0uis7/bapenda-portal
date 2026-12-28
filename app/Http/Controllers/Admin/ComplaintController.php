@@ -107,11 +107,11 @@ class ComplaintController extends Controller
         }
 
         if (Storage::disk('local')->exists($complaint->attachment)) {
-            return Storage::disk('local')->response($complaint->attachment);
+            return Storage::disk('local')->download($complaint->attachment);
         }
 
         if (Storage::disk('public')->exists($complaint->attachment)) {
-            return Storage::disk('public')->response($complaint->attachment);
+            return Storage::disk('public')->download($complaint->attachment);
         }
 
         abort(404);

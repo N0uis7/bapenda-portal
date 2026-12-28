@@ -22,7 +22,7 @@ class BannerRequest extends FormRequest
             'subtitle' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
             'image' => $imageRule,
-            'link_url' => ['nullable', 'string', 'max:255', 'regex:#^(https?://|/)#i'],
+            'link_url' => ['nullable', 'string', 'max:255', 'regex:#^(https?://|/(?!\/))#i'],
             'sort_order' => ['required', 'integer', 'min:1'],
             'is_active' => ['nullable', 'boolean'],
             'start_date' => ['nullable', 'date'],

@@ -18,6 +18,9 @@ class RoleMiddleware
 
         if (! $user->is_active) {
             auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
             return redirect()->route('login')->withErrors([
                 'email' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.',
             ]);
