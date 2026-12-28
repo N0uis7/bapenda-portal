@@ -9,27 +9,48 @@ use App\Services\ActivityLogger;
 use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class GalleryController extends Controller
 {
     public function __construct(private readonly ImageUploadService $imageUploader)
     {
     }
-    public function index(Request $request): View
+
+    public function index(Request $request): Response
     {
+        $category = trim((string) $request->query('category', ''));
+
         $galleries = Gallery::with('creator')
-            ->when($request->filled('category'), fn ($q) => $q->where('category', $request->category))
+            ->when($category !== '', fn ($q) => $q->where('category', $category))
             ->latest('event_date')
             ->paginate(12)
             ->withQueryString();
 
-        return view('admin.galleries.index', compact('galleries'));
+        $galleries->through(fn (Gallery $item) => [
+            'id' => $item->id,
+            'title' => $item->title,
+            'category' => $item->category,
+            'is_active' => (bool) $item->is_active,
+            'image_url' => $item->image_url,
+            'event_date_label' => $item->event_date?->format('d/m/Y') ?? '-',
+        ]);
+
+        return Inertia::render('Admin/Galleries/Index', [
+            'galleries' => $galleries,
+            'filters' => [
+                'category' => $category,
+            ],
+        ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.galleries.form', ['gallery' => new Gallery(['is_active' => true, 'event_date' => now()])]);
+        return Inertia::render('Admin/Galleries/Form', [
+            'gallery' => null,
+            'defaultDate' => now()->format('Y-m-d'),
+        ]);
     }
 
     public function store(GalleryRequest $request): RedirectResponse
@@ -45,9 +66,20 @@ class GalleryController extends Controller
         return redirect()->route('admin.galleries.index')->with('success', 'Foto galeri berhasil ditambahkan.');
     }
 
-    public function edit(Gallery $gallery): View
+    public function edit(Gallery $gallery): Response
     {
-        return view('admin.galleries.form', compact('gallery'));
+        return Inertia::render('Admin/Galleries/Form', [
+            'gallery' => [
+                'id' => $gallery->id,
+                'title' => $gallery->title,
+                'category' => $gallery->category,
+                'description' => $gallery->description ?? '',
+                'event_date' => $gallery->event_date?->format('Y-m-d') ?? '',
+                'is_active' => (bool) $gallery->is_active,
+                'image_url' => $gallery->image_url,
+            ],
+            'defaultDate' => now()->format('Y-m-d'),
+        ]);
     }
 
     public function update(GalleryRequest $request, Gallery $gallery): RedirectResponse

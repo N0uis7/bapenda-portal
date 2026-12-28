@@ -8,19 +8,20 @@ use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ServiceController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $services = Service::orderBy('sort_order')->paginate(15);
-        return view('admin.services.index', compact('services'));
+        return Inertia::render('Admin/Services/Index', compact('services'));
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.services.form', ['service' => new Service(['sort_order' => 1, 'is_active' => true, 'icon' => 'bi bi-grid-fill'])]);
+        return Inertia::render('Admin/Services/Form', ['service' => null]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -43,9 +44,9 @@ class ServiceController extends Controller
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil ditambahkan.');
     }
 
-    public function edit(Service $service): View
+    public function edit(Service $service): Response
     {
-        return view('admin.services.form', compact('service'));
+        return Inertia::render('Admin/Services/Form', ['service' => $service]);
     }
 
     public function update(Request $request, Service $service): RedirectResponse

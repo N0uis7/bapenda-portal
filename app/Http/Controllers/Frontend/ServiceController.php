@@ -5,11 +5,12 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ServiceController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $search = trim((string) $request->query('q', ''));
 
@@ -23,11 +24,20 @@ class ServiceController extends Controller
             });
         }
 
-        $samsatServices = $baseQuery->get()->values();
+        $samsatServices = $baseQuery->get()->map(fn (Service $service) => [
+            'id' => $service->id,
+            'name' => $service->name,
+            'slug' => $service->slug,
+            'icon' => $service->icon,
+            'short_description' => $service->short_description,
+            'detail_content' => $service->detail_content,
+            'detail_url' => $service->detail_url,
+            'is_external_detail_url' => $service->is_external_detail_url,
+        ])->values();
 
-        return view('frontend.services.index', compact(
-            'samsatServices',
-            'search'
-        ));
+        return Inertia::render('Frontend/Services/Index', [
+            'samsatServices' => $samsatServices,
+            'search' => $search,
+        ]);
     }
 }

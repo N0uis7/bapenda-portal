@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class LayananSamsatController extends Controller
 {
-    public function show(string $slug): View
+    public function show(string $slug): Response
     {
         $services = $this->getServicesData();
 
@@ -18,7 +19,10 @@ class LayananSamsatController extends Controller
 
         $service = $services[$slug];
 
-        return view('frontend.layanan-samsat.show', compact('service', 'services'));
+        return Inertia::render('Frontend/LayananSamsat/Show', [
+            'service' => $service,
+            'services' => array_values($services),
+        ]);
     }
 
     public function getServicesData(): array

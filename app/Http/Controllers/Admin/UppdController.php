@@ -9,18 +9,19 @@ use App\Services\ActivityLogger;
 use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class UppdController extends Controller
 {
     public function __construct(private readonly ImageUploadService $imageUploader)
     {
     }
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $query = Uppd::query();
-        if ($request->filled('q')) {
-            $search = $request->q;
+        $search = trim((string) $request->query('q', ''));
+        if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('regency', 'like', "%{$search}%");
@@ -28,12 +29,25 @@ class UppdController extends Controller
         }
 
         $uppds = $query->orderBy('name')->paginate(15)->withQueryString();
-        return view('admin.uppds.index', compact('uppds'));
+        $uppds->through(fn (Uppd $u) => [
+            'id' => $u->id,
+            'code' => $u->code,
+            'name' => $u->name,
+            'regency' => $u->regency,
+            'address' => $u->address,
+            'phone' => $u->phone,
+            'status' => $u->status,
+        ]);
+
+        return Inertia::render('Admin/Uppds/Index', [
+            'uppds' => $uppds,
+            'filters' => ['q' => $search],
+        ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.uppds.form', ['uppd' => new Uppd(['status' => 'aktif'])]);
+        return Inertia::render('Admin/Uppds/Form', ['uppd' => null]);
     }
 
     public function store(UppdRequest $request): RedirectResponse
@@ -47,9 +61,26 @@ class UppdController extends Controller
         return redirect()->route('admin.uppds.index')->with('success', 'Data UPPD berhasil ditambahkan.');
     }
 
-    public function edit(Uppd $uppd): View
+    public function edit(Uppd $uppd): Response
     {
-        return view('admin.uppds.form', compact('uppd'));
+        return Inertia::render('Admin/Uppds/Form', [
+            'uppd' => [
+                'id' => $uppd->id,
+                'code' => $uppd->code,
+                'name' => $uppd->name,
+                'regency' => $uppd->regency,
+                'address' => $uppd->address,
+                'phone' => $uppd->phone ?? '',
+                'email' => $uppd->email ?? '',
+                'operational_hours' => $uppd->operational_hours ?? '',
+                'services' => $uppd->services ?? '',
+                'status' => $uppd->status,
+                'maps_url' => $uppd->maps_url ?? '',
+                'maklumat_image_url' => $uppd->maklumat_image_url,
+                'layanan_unggulan_image_url' => $uppd->layanan_unggulan_image_url,
+                'sarana_prasarana_image_url' => $uppd->sarana_prasarana_image_url,
+            ],
+        ]);
     }
 
     public function update(UppdRequest $request, Uppd $uppd): RedirectResponse

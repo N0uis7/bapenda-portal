@@ -10,7 +10,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class InfoPageController extends Controller
 {
@@ -18,7 +19,7 @@ class InfoPageController extends Controller
     {
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $section = in_array($request->query('section'), ['data', 'ppid'], true)
             ? $request->query('section')
@@ -30,25 +31,30 @@ class InfoPageController extends Controller
         }
 
         $pages = $query->paginate(20)->withQueryString();
+        $pages->through(fn (InfoPage $p) => [
+            'id' => $p->id,
+            'section' => $p->section,
+            'slug' => $p->slug,
+            'title' => $p->title,
+            'subtitle' => $p->subtitle,
+            'icon' => $p->icon,
+            'sort_order' => $p->sort_order,
+            'is_active' => (bool) $p->is_active,
+            'documents_count' => count($p->documents ?? []),
+        ]);
 
-        return view('admin.info-pages.index', compact('pages', 'section'));
+        return Inertia::render('Admin/InfoPages/Index', compact('pages', 'section'));
     }
 
-    public function create(Request $request): View
+    public function create(Request $request): Response
     {
         $section = in_array($request->query('section'), ['data', 'ppid'], true)
             ? $request->query('section')
             : 'data';
 
-        $infoPage = new InfoPage([
-            'section' => $section,
-            'icon' => 'bi bi-file-earmark-text',
-            'sort_order' => 1,
-            'is_active' => true,
-        ]);
-
-        return view('admin.info-pages.form', [
-            'infoPage' => $infoPage,
+        return Inertia::render('Admin/InfoPages/Form', [
+            'infoPage' => null,
+            'defaultSection' => $section,
             'contentText' => '',
         ]);
     }
@@ -71,7 +77,7 @@ class InfoPageController extends Controller
         return redirect()->route('admin.info_pages.index', ['section' => $page->section])->with('success', 'Halaman informasi berhasil ditambahkan.');
     }
 
-    public function edit(InfoPage $infoPage): View
+    public function edit(InfoPage $infoPage): Response
     {
         $lines = [];
         foreach ($infoPage->content_blocks ?? [] as $block) {
@@ -89,8 +95,20 @@ class InfoPageController extends Controller
             }
         }
 
-        return view('admin.info-pages.form', [
-            'infoPage' => $infoPage,
+        return Inertia::render('Admin/InfoPages/Form', [
+            'infoPage' => [
+                'id' => $infoPage->id,
+                'section' => $infoPage->section,
+                'slug' => $infoPage->slug,
+                'title' => $infoPage->title,
+                'subtitle' => $infoPage->subtitle ?? '',
+                'icon' => $infoPage->icon,
+                'sort_order' => $infoPage->sort_order,
+                'is_active' => (bool) $infoPage->is_active,
+                'documents' => $infoPage->documents ?? [],
+                'featured_image_url' => $infoPage->featured_image_url,
+            ],
+            'defaultSection' => $infoPage->section,
             'contentText' => implode("\n", $lines),
         ]);
     }

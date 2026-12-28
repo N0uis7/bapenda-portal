@@ -17,18 +17,21 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 
 class ReportController extends Controller
 {
-    public function news(Request $request): View|Response
+    public function news(Request $request): InertiaResponse|Response
     {
         [$startDate, $endDate] = $this->resolveDates($request);
+        $categoryId = (string) $request->query('category_id', '');
+        $status = (string) $request->query('status', '');
 
         $query = News::with(['category', 'author'])
             ->tap(fn (Builder $q) => $this->applyCreatedAtRange($q, $startDate, $endDate))
-            ->when($request->filled('category_id'), fn ($q) => $q->where('category_id', $request->category_id))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status));
+            ->when($categoryId !== '', fn ($q) => $q->where('category_id', $categoryId))
+            ->when($status !== '', fn ($q) => $q->where('status', $status));
 
         $items = $query->latest('published_at')->latest('created_at')->get();
 
@@ -40,26 +43,51 @@ class ReportController extends Controller
                 'draft' => $group->where('status', 'draft')->count(),
             ])->values();
 
-        $categories = Category::orderBy('name')->get();
-
-        $data = compact('items', 'summaryByCategory', 'categories', 'startDate', 'endDate');
+        $categories = Category::orderBy('name')->get(['id', 'name']);
 
         if ($request->boolean('export_pdf')) {
+            $data = compact('items', 'summaryByCategory', 'categories', 'startDate', 'endDate');
             $pdf = Pdf::loadView('admin.reports.pdf.news', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-publikasi-berita-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.news', $data);
+        return Inertia::render('Admin/Reports/News', [
+            'items' => $items->map(fn (News $item) => [
+                'id' => $item->id,
+                'title' => $item->title,
+                'category_name' => $item->category?->name ?? '-',
+                'author_name' => $item->author?->name ?? 'Admin Bapenda',
+                'status' => $item->status,
+                'published_at_label' => $item->published_at?->format('d/m/Y H:i') ?? '-',
+                'views_count' => (int) $item->views_count,
+            ])->values(),
+            'summaryByCategory' => $summaryByCategory,
+            'totals' => [
+                'total' => $items->count(),
+                'published' => $items->where('status', 'published')->count(),
+                'draft' => $items->where('status', 'draft')->count(),
+                'views' => (int) $items->sum('views_count'),
+            ],
+            'categories' => $categories,
+            'filters' => [
+                'start_date' => $startDate ?? '',
+                'end_date' => $endDate ?? '',
+                'category_id' => $categoryId,
+                'status' => $status,
+            ],
+        ]);
     }
 
-    public function complaints(Request $request): View|Response
+    public function complaints(Request $request): InertiaResponse|Response
     {
         [$startDate, $endDate] = $this->resolveDates($request);
+        $status = (string) $request->query('status', '');
+        $type = (string) $request->query('type', '');
 
         $query = Complaint::with(['uppd', 'responder'])
             ->tap(fn (Builder $q) => $this->applyCreatedAtRange($q, $startDate, $endDate))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->when($request->filled('type'), fn ($q) => $q->where('type', $request->type));
+            ->when($status !== '', fn ($q) => $q->where('status', $status))
+            ->when($type !== '', fn ($q) => $q->where('type', $type));
 
         $items = $query->latest()->get();
 
@@ -70,41 +98,81 @@ class ReportController extends Controller
             'selesai' => $items->where('status', 'Selesai')->count(),
         ];
 
-        $data = compact('items', 'summary', 'startDate', 'endDate');
-
         if ($request->boolean('export_pdf')) {
+            $data = compact('items', 'summary', 'startDate', 'endDate');
             $pdf = Pdf::loadView('admin.reports.pdf.complaints', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-pengaduan-publik-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.complaints', $data);
+        return Inertia::render('Admin/Reports/Complaints', [
+            'items' => $items->map(fn (Complaint $item) => [
+                'id' => $item->id,
+                'ticket_number' => $item->ticket_number,
+                'reporter_name' => $item->reporter_name,
+                'reporter_phone' => $item->reporter_phone,
+                'type_label' => $item->type_label,
+                'uppd_name' => $item->uppd?->name ?? 'Pusat',
+                'subject' => $item->subject,
+                'status' => $item->status,
+                'created_at_label' => $item->created_at->format('d/m/Y H:i'),
+                'responded_at_label' => $item->responded_at?->format('d/m/Y H:i'),
+                'response_duration' => $item->response_duration,
+            ])->values(),
+            'summary' => $summary,
+            'filters' => [
+                'start_date' => $startDate ?? '',
+                'end_date' => $endDate ?? '',
+                'status' => $status,
+                'type' => $type,
+            ],
+        ]);
     }
 
-    public function uppds(Request $request): View|Response
+    public function uppds(Request $request): InertiaResponse|Response
     {
         [$startDate, $endDate] = $this->resolveDates($request);
+        $status = (string) $request->query('status', '');
+        $regency = (string) $request->query('regency', '');
 
         $query = Uppd::query()
             ->tap(fn (Builder $q) => $this->applyCreatedAtRange($q, $startDate, $endDate))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->when($request->filled('regency'), fn ($q) => $q->where('regency', $request->regency));
+            ->when($status !== '', fn ($q) => $q->where('status', $status))
+            ->when($regency !== '', fn ($q) => $q->where('regency', $regency));
 
         $items = $query->orderBy('name')->get();
-        $regencies = Uppd::select('regency')->distinct()->orderBy('regency')->pluck('regency');
-
-        $data = compact('items', 'regencies', 'startDate', 'endDate');
+        $regencies = Uppd::select('regency')->distinct()->orderBy('regency')->pluck('regency')->values();
 
         if ($request->boolean('export_pdf')) {
+            $data = compact('items', 'regencies', 'startDate', 'endDate');
             $pdf = Pdf::loadView('admin.reports.pdf.uppds', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-direktori-uppd-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.uppds', $data);
+        return Inertia::render('Admin/Reports/Uppds', [
+            'items' => $items->map(fn (Uppd $item) => [
+                'id' => $item->id,
+                'code' => $item->code,
+                'name' => $item->name,
+                'regency' => $item->regency,
+                'address' => $item->address,
+                'phone' => $item->phone,
+                'email' => $item->email,
+                'status' => $item->status,
+            ])->values(),
+            'regencies' => $regencies,
+            'filters' => [
+                'start_date' => $startDate ?? '',
+                'end_date' => $endDate ?? '',
+                'status' => $status,
+                'regency' => $regency,
+            ],
+        ]);
     }
 
-    public function banners(Request $request): View|Response
+    public function banners(Request $request): InertiaResponse|Response
     {
         [$startDate, $endDate] = $this->resolveDates($request);
+        $isActiveParam = (string) $request->query('is_active', '');
 
         $query = Banner::with('creator')
             ->when($startDate, function ($q) use ($startDate) {
@@ -117,7 +185,7 @@ class ReportController extends Controller
                     $sub->whereNull('start_date')->orWhereDate('start_date', '<=', $endDate);
                 });
             })
-            ->when($request->filled('is_active') && $request->is_active !== '', fn ($q) => $q->where('is_active', $request->boolean('is_active')));
+            ->when($isActiveParam !== '', fn ($q) => $q->where('is_active', $request->boolean('is_active')));
 
         $items = $query->orderBy('sort_order')->get();
 
@@ -127,41 +195,88 @@ class ReportController extends Controller
             'nonaktif' => $items->where('is_active', false)->count(),
         ];
 
-        $data = compact('items', 'summary', 'startDate', 'endDate');
-
         if ($request->boolean('export_pdf')) {
+            $data = compact('items', 'summary', 'startDate', 'endDate');
             $pdf = Pdf::loadView('admin.reports.pdf.banners', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-inventaris-banner-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.banners', $data);
+        return Inertia::render('Admin/Reports/Banners', [
+            'items' => $items->map(fn (Banner $item) => [
+                'id' => $item->id,
+                'sort_order' => $item->sort_order,
+                'title' => $item->title,
+                'subtitle' => $item->subtitle ?: '-',
+                'period_label' => ($item->start_date?->format('d/m/Y') ?? '∞') . ' s.d. ' . ($item->end_date?->format('d/m/Y') ?? '∞'),
+                'is_active' => (bool) $item->is_active,
+                'creator_name' => $item->creator?->name ?? 'Sistem',
+            ])->values(),
+            'summary' => $summary,
+            'filters' => [
+                'start_date' => $startDate ?? '',
+                'end_date' => $endDate ?? '',
+                'is_active' => $isActiveParam,
+            ],
+        ]);
     }
 
-    public function activities(Request $request): View|Response
+    public function activities(Request $request): InertiaResponse|Response
     {
         [$startDate, $endDate] = $this->resolveDates($request);
+        $userId = (string) $request->query('user_id', '');
+        $action = (string) $request->query('action', '');
+        $module = (string) $request->query('module', '');
 
         $query = ActivityLog::query()
             ->tap(fn (Builder $q) => $this->applyCreatedAtRange($q, $startDate, $endDate))
-            ->when($request->filled('user_id'), fn ($q) => $q->where('user_id', $request->user_id))
-            ->when($request->filled('action'), fn ($q) => $q->where('action', $request->action))
-            ->when($request->filled('module'), fn ($q) => $q->where('module', $request->module));
+            ->when($userId !== '', fn ($q) => $q->where('user_id', $userId))
+            ->when($action !== '', fn ($q) => $q->where('action', $action))
+            ->when($module !== '', fn ($q) => $q->where('module', $module));
 
-        $items = $query->latest('created_at')->get();
-        $users = User::orderBy('name')->get();
-        $modules = ActivityLog::select('module')->distinct()->orderBy('module')->pluck('module');
-
-        $data = compact('items', 'users', 'modules', 'startDate', 'endDate');
+        $users = User::orderBy('name')->get(['id', 'name']);
+        $modules = ActivityLog::select('module')->distinct()->orderBy('module')->pluck('module')->values();
 
         if ($request->boolean('export_pdf')) {
+            $items = $query->latest('created_at')->get();
+            $data = compact('items', 'users', 'modules', 'startDate', 'endDate');
             $pdf = Pdf::loadView('admin.reports.pdf.activities', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-log-aktivitas-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.activities', $data);
+        $paginator = $query->latest('created_at')->paginate(25)->withQueryString();
+
+        $activityItems = $paginator->getCollection()->map(fn (ActivityLog $item) => [
+            'id' => $item->id,
+            'created_at_label' => $item->created_at?->format('d/m/Y H:i:s') ?? '-',
+            'user_name' => $item->user_name,
+            'user_role' => $item->user_role,
+            'action' => $item->action,
+            'module' => $item->module,
+            'description' => $item->description,
+            'ip_address' => $item->ip_address,
+        ])->values()->all();
+
+        return Inertia::render('Admin/Reports/Activities', [
+            'activityItems' => Inertia::merge(fn () => $activityItems),
+            'activityMeta' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+                'next_page' => $paginator->hasMorePages() ? $paginator->currentPage() + 1 : null,
+            ],
+            'users' => $users,
+            'modules' => $modules,
+            'filters' => [
+                'start_date' => $startDate ?? '',
+                'end_date' => $endDate ?? '',
+                'user_id' => $userId,
+                'action' => $action,
+                'module' => $module,
+            ],
+        ]);
     }
 
-    public function visits(Request $request): View|Response
+    public function visits(Request $request): InertiaResponse|Response
     {
         [$validatedStart, $validatedEnd] = $this->resolveDates($request);
         $startDate = $request->has('start_date')
@@ -226,24 +341,48 @@ class ReportController extends Controller
 
         $topPage = $perPageStats->first();
 
-        $data = compact(
-            'startDate',
-            'endDate',
-            'totalHits',
-            'totalUniqueVisitors',
-            'avgHitsPerDay',
-            'maxDailyHits',
-            'topPage',
-            'dailyTrends',
-            'perPageStats'
-        );
-
         if ($request->boolean('export_pdf')) {
+            $data = compact(
+                'startDate',
+                'endDate',
+                'totalHits',
+                'totalUniqueVisitors',
+                'avgHitsPerDay',
+                'maxDailyHits',
+                'topPage',
+                'dailyTrends',
+                'perPageStats'
+            );
             $pdf = Pdf::loadView('admin.reports.pdf.visits', $data)->setPaper('a4', 'landscape');
             return $pdf->download('laporan-statistik-kunjungan-bapenda-' . now()->format('Ymd') . '.pdf');
         }
 
-        return view('admin.reports.visits', $data);
+        return Inertia::render('Admin/Reports/Visits', [
+            'startDate' => $startDate ?? '',
+            'endDate' => $endDate ?? '',
+            'totalHits' => $totalHits,
+            'totalUniqueVisitors' => $totalUniqueVisitors,
+            'avgHitsPerDay' => $avgHitsPerDay,
+            'maxDailyHits' => $maxDailyHits,
+            'topPage' => $topPage ? [
+                'url_path' => $topPage->url_path,
+                'page_title' => $topPage->page_title,
+                'total_hits' => (int) $topPage->total_hits,
+            ] : null,
+            'dailyTrends' => $dailyTrends->map(fn ($day) => [
+                'visit_date' => $day->visit_date,
+                'short_date' => Carbon::parse($day->visit_date)->format('d/m'),
+                'full_date' => Carbon::parse($day->visit_date)->format('d/m/Y'),
+                'hits' => (int) $day->hits,
+                'unique_visitors' => (int) $day->unique_visitors,
+            ])->values(),
+            'perPageStats' => $perPageStats->map(fn ($row) => [
+                'url_path' => $row->url_path,
+                'page_title' => $row->page_title ?: '-',
+                'total_hits' => (int) $row->total_hits,
+                'unique_visitors' => (int) $row->unique_visitors,
+            ])->values(),
+        ]);
     }
 
     private function resolveDates(Request $request): array

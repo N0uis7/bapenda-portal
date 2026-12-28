@@ -10,19 +10,34 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $users = User::orderBy('role')->orderBy('name')->paginate(15);
-        return view('admin.users.index', compact('users'));
+        $users->through(fn (User $u) => [
+            'id' => $u->id,
+            'name' => $u->name,
+            'email' => $u->email,
+            'role' => $u->role,
+            'is_active' => (bool) $u->is_active,
+        ]);
+
+        return Inertia::render('Admin/Users/Index', [
+            'users' => $users,
+            'currentUserId' => auth()->id(),
+        ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.users.form', ['user' => new User(['role' => 'operator', 'is_active' => true])]);
+        return Inertia::render('Admin/Users/Form', [
+            'user' => null,
+            'currentUserId' => auth()->id(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -43,9 +58,18 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
-    public function edit(User $user): View
+    public function edit(User $user): Response
     {
-        return view('admin.users.form', compact('user'));
+        return Inertia::render('Admin/Users/Form', [
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role,
+                'is_active' => (bool) $user->is_active,
+            ],
+            'currentUserId' => auth()->id(),
+        ]);
     }
 
     public function update(Request $request, User $user): RedirectResponse

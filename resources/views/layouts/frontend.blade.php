@@ -146,7 +146,7 @@
                             <li>
                                 <a class="dropdown-item {{ request()->routeIs('pajak.pbbkb') ? 'active' : '' }}" href="{{ route('pajak.pbbkb') }}">
                                     <span class="fw-semibold d-block"><i class="bi bi-fuel-pump-fill me-2" aria-hidden="true"></i>Pajak Bahan Bakar (PBBKB)</span>
-                                    <small class="bpd-dropdown-desc">Tarif 10% atas penyerahan bahan bakar</small>
+                                    <small class="bpd-dropdown-desc"></small>
                                 </a>
                             </li>
                             <li>

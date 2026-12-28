@@ -8,14 +8,15 @@ use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CategoryController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $categories = Category::withCount('news')->orderBy('name')->paginate(10);
-        return view('admin.categories.index', compact('categories'));
+        return Inertia::render('Admin/Categories/Index', compact('categories'));
     }
 
     public function store(Request $request): RedirectResponse

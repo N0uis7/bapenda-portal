@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProfilController extends Controller
 {
-    public function strukturOrganisasi(): View
+    public function strukturOrganisasi(): Response
     {
         $units = [
             [
@@ -134,13 +135,13 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.struktur-organisasi', [
+        return Inertia::render('Frontend/Profil/StrukturOrganisasi', [
             'baganImage' => asset('images/profil/struktur_organisasi-Bagan-Bapenda.jpg'),
             'units' => $units,
         ]);
     }
 
-    public function tupoksi(): View
+    public function tupoksi(): Response
     {
         $tugasPokok = 'Badan Pendapatan Daerah Provinsi Kalimantan Selatan mempunyai tugas melaksanakan fungsi penunjang urusan pemerintahan yang menjadi kewenangan Daerah dalam bidang pengelolaan pendapatan daerah.';
 
@@ -162,10 +163,10 @@ class ProfilController extends Controller
             'Pembinaan, pengawasan, dan pengendalian UPPD serta pengelolaan kesekretariatan.',
         ];
 
-        return view('frontend.profil.tupoksi', compact('tugasPokok', 'uraianTugas', 'fungsi'));
+        return Inertia::render('Frontend/Profil/Tupoksi', compact('tugasPokok', 'uraianTugas', 'fungsi'));
     }
 
-    public function kepalaBapenda(): View
+    public function kepalaBapenda(): Response
     {
         $leader = [
             'name' => 'H. Subhan Nor Yaumil, SE., M.Si',
@@ -208,10 +209,10 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.kepala-bapenda', compact('leader'));
+        return Inertia::render('Frontend/Profil/KepalaBapenda', compact('leader'));
     }
 
-    public function sekretariat(): View
+    public function sekretariat(): Response
     {
         $unit = [
             'breadcrumb' => 'Sekretariat Bapenda',
@@ -275,10 +276,10 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.unit', compact('unit'));
+        return Inertia::render('Frontend/Profil/Unit', compact('unit'));
     }
 
-    public function bidangPppd(): View
+    public function bidangPppd(): Response
     {
         $unit = [
             'breadcrumb' => 'Bidang PPPD',
@@ -344,10 +345,10 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.unit', compact('unit'));
+        return Inertia::render('Frontend/Profil/Unit', compact('unit'));
     }
 
-    public function bidangPpd(): View
+    public function bidangPpd(): Response
     {
         $unit = [
             'breadcrumb' => 'Bidang PPD',
@@ -415,10 +416,10 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.unit', compact('unit'));
+        return Inertia::render('Frontend/Profil/Unit', compact('unit'));
     }
 
-    public function bidangIpsipd(): View
+    public function bidangIpsipd(): Response
     {
         $unit = [
             'breadcrumb' => 'Bidang IPSIPD',
@@ -484,6 +485,6 @@ class ProfilController extends Controller
             ],
         ];
 
-        return view('frontend.profil.unit', compact('unit'));
+        return Inertia::render('Frontend/Profil/Unit', compact('unit'));
     }
 }

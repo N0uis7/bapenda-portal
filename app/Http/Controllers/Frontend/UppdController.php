@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Uppd;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class UppdController extends Controller
 {
@@ -27,12 +28,13 @@ class UppdController extends Controller
         'tanjung' => ['code' => 'UPPD-TJG', 'name' => 'UPPD Samsat Tanjung', 'short' => 'Tanjung', 'in_nav' => false],
     ];
 
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $query = Uppd::aktif();
+        $search = trim((string) $request->query('q', ''));
+        $regency = trim((string) $request->query('regency', ''));
 
-        if ($request->filled('q')) {
-            $search = $request->q;
+        if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('regency', 'like', "%{$search}%")
@@ -41,22 +43,43 @@ class UppdController extends Controller
             });
         }
 
-        if ($request->filled('regency')) {
-            $query->where('regency', $request->regency);
+        if ($regency !== '') {
+            $query->where('regency', $regency);
         }
-
-        $uppds = $query->orderBy('name')->get();
-        $regencies = Uppd::aktif()->select('regency')->distinct()->orderBy('regency')->pluck('regency');
 
         $codeToSlug = [];
         foreach (self::UPPD_SLUG_MAP as $slug => $meta) {
             $codeToSlug[$meta['code']] = $slug;
         }
 
-        return view('frontend.uppd.index', compact('uppds', 'regencies', 'codeToSlug'));
+        $uppds = $query->orderBy('name')->get()->map(fn (Uppd $u) => [
+            'id' => $u->id,
+            'code' => $u->code,
+            'slug' => $codeToSlug[$u->code] ?? null,
+            'name' => $u->name,
+            'regency' => $u->regency,
+            'address' => $u->address,
+            'phone' => $u->phone,
+            'email' => $u->email,
+            'operational_hours' => $u->operational_hours,
+            'services_array' => array_values($u->services_array),
+            'google_maps_url' => $u->google_maps_url,
+            'google_maps_embed_url' => $u->google_maps_embed_url,
+        ])->values();
+
+        $regencies = Uppd::aktif()->select('regency')->distinct()->orderBy('regency')->pluck('regency')->values();
+
+        return Inertia::render('Frontend/Uppd/Index', [
+            'uppds' => $uppds,
+            'regencies' => $regencies,
+            'filters' => [
+                'q' => $search,
+                'regency' => $regency,
+            ],
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): Response
     {
         if (! isset(self::UPPD_SLUG_MAP[$slug])) {
             abort(404);
@@ -92,10 +115,25 @@ class UppdController extends Controller
             }
         }
 
-        return view('frontend.uppd.show', [
+        return Inertia::render('Frontend/Uppd/Show', [
             'unit' => $unit,
-            'allUnits' => $allUnits,
-            'uppdModel' => $uppdModel,
+            'allUnits' => array_values(array_map(fn ($u) => [
+                'slug' => $u['slug'],
+                'name' => $u['name'],
+            ], $allUnits)),
+            'uppdModel' => $uppdModel ? [
+                'id' => $uppdModel->id,
+                'code' => $uppdModel->code,
+                'name' => $uppdModel->name,
+                'regency' => $uppdModel->regency,
+                'address' => $uppdModel->address,
+                'phone' => $uppdModel->phone,
+                'email' => $uppdModel->email,
+                'operational_hours' => $uppdModel->operational_hours,
+                'services_array' => array_values($uppdModel->services_array),
+                'google_maps_url' => $uppdModel->google_maps_url,
+                'google_maps_embed_url' => $uppdModel->google_maps_embed_url,
+            ] : null,
         ]);
     }
 

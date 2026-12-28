@@ -9,30 +9,58 @@ use App\Models\Uppd;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ComplaintController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
-        $uppds = Uppd::aktif()->orderBy('name')->get();
+        $uppds = Uppd::aktif()->orderBy('name')->get()->map(fn (Uppd $u) => [
+            'id' => $u->id,
+            'name' => $u->name,
+            'regency' => $u->regency,
+        ])->values();
+
         $ticketResult = null;
         $searchedTicket = trim((string) $request->query('ticket', ''));
         $searchedEmail = trim((string) $request->query('email', ''));
+        $activeTab = $request->query('tab') === 'cek-tiket' || $searchedTicket !== '' || $searchedEmail !== ''
+            ? 'cek-tiket'
+            : 'kirim';
 
         if ($searchedTicket !== '' && $searchedEmail !== '') {
-            $ticketResult = Complaint::with(['uppd', 'responder'])
+            $found = Complaint::with(['uppd', 'responder'])
                 ->where('ticket_number', $searchedTicket)
                 ->whereRaw('LOWER(reporter_email) = ?', [strtolower($searchedEmail)])
                 ->first();
+
+            if ($found) {
+                $ticketResult = [
+                    'ticket_number' => $found->ticket_number,
+                    'reporter_name' => $found->reporter_name,
+                    'type_label' => $found->type_label,
+                    'uppd_name' => $found->uppd?->name ?? 'Umum / Bapenda Provinsi Kalsel',
+                    'subject' => $found->subject,
+                    'message' => $found->message,
+                    'status' => $found->status,
+                    'official_response' => $found->official_response,
+                    'responder_name' => $found->responder?->name,
+                    'created_at_label' => $found->created_at?->translatedFormat('d M Y, H:i') ?? '-',
+                    'responded_at_label' => $found->responded_at?->translatedFormat('d M Y, H:i'),
+                    'response_duration' => $found->response_duration,
+                ];
+            }
         }
 
-        return view('frontend.complaints.index', compact(
-            'uppds',
-            'ticketResult',
-            'searchedTicket',
-            'searchedEmail'
-        ));
+        return Inertia::render('Frontend/Complaints/Index', [
+            'uppds' => $uppds,
+            'ticketResult' => $ticketResult,
+            'searchedTicket' => $searchedTicket,
+            'searchedEmail' => $searchedEmail,
+            'activeTab' => $activeTab,
+            'lastTicketNumber' => fn () => $request->session()->get('ticket_number'),
+        ]);
     }
 
     public function store(StoreComplaintRequest $request): RedirectResponse

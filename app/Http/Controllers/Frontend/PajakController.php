@@ -3,18 +3,21 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class PajakController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $taxes = $this->getTaxesData();
 
-        return view('frontend.pajak.index', compact('taxes'));
+        return Inertia::render('Frontend/Pajak/Index', [
+            'taxes' => array_values($taxes),
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): Response
     {
         $taxes = $this->getTaxesData();
 
@@ -24,7 +27,10 @@ class PajakController extends Controller
 
         $tax = $taxes[$slug];
 
-        return view('frontend.pajak.show', compact('tax', 'taxes'));
+        return Inertia::render('Frontend/Pajak/Show', [
+            'tax' => $tax,
+            'taxes' => array_values($taxes),
+        ]);
     }
 
     public function getTaxesData(): array

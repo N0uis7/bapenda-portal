@@ -11,32 +11,64 @@ use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class NewsController extends Controller
 {
     public function __construct(private readonly ImageUploadService $imageUploader)
     {
     }
-    public function index(Request $request): View
+
+    public function index(Request $request): Response
     {
         $query = News::with(['category', 'author']);
 
-        if ($request->filled('q')) {
-            $query->where('title', 'like', '%' . $request->q . '%');
+        $search = trim((string) $request->query('q', ''));
+        $status = trim((string) $request->query('status', ''));
+
+        if ($search !== '') {
+            $query->where('title', 'like', "%{$search}%");
         }
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if ($status !== '') {
+            $query->where('status', $status);
         }
 
-        $newsList = $query->latest()->paginate(10)->withQueryString();
-        return view('admin.news.index', compact('newsList'));
+        $paginator = $query->latest()->paginate(10)->withQueryString();
+
+        $newsItems = $paginator->getCollection()->map(fn (News $item) => [
+            'id' => $item->id,
+            'title' => $item->title,
+            'slug' => $item->slug,
+            'thumbnail_url' => $item->thumbnail_url,
+            'category_name' => $item->category?->name ?? 'Tanpa Kategori',
+            'author_name' => $item->author?->name ?? 'Admin Bapenda',
+            'status' => $item->status,
+            'views_count' => (int) $item->views_count,
+            'published_at_label' => $item->published_at?->format('d/m/Y H:i') ?? '-',
+        ])->values()->all();
+
+        return Inertia::render('Admin/News/Index', [
+            'newsItems' => Inertia::merge(fn () => $newsItems),
+            'newsMeta' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+                'next_page' => $paginator->hasMorePages() ? $paginator->currentPage() + 1 : null,
+            ],
+            'filters' => [
+                'q' => $search,
+                'status' => $status,
+            ],
+        ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        $categories = Category::orderBy('name')->get();
-        return view('admin.news.form', ['news' => new News(), 'categories' => $categories]);
+        return Inertia::render('Admin/News/Form', [
+            'news' => null,
+            'categories' => Category::orderBy('name')->get(['id', 'name']),
+        ]);
     }
 
     public function store(NewsRequest $request): RedirectResponse
@@ -59,10 +91,21 @@ class NewsController extends Controller
         return redirect()->route('admin.news.index')->with('success', 'Berita berhasil disimpan.');
     }
 
-    public function edit(News $news): View
+    public function edit(News $news): Response
     {
-        $categories = Category::orderBy('name')->get();
-        return view('admin.news.form', compact('news', 'categories'));
+        return Inertia::render('Admin/News/Form', [
+            'news' => [
+                'id' => $news->id,
+                'category_id' => $news->category_id,
+                'title' => $news->title,
+                'excerpt' => $news->excerpt ?? '',
+                'content' => $news->content,
+                'status' => $news->status,
+                'published_at' => $news->published_at?->format('Y-m-d\TH:i') ?? '',
+                'thumbnail_url' => $news->thumbnail ? $news->thumbnail_url : null,
+            ],
+            'categories' => Category::orderBy('name')->get(['id', 'name']),
+        ]);
     }
 
     public function update(NewsRequest $request, News $news): RedirectResponse

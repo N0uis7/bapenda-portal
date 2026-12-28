@@ -9,11 +9,12 @@ use App\Models\Uppd;
 use App\Models\VideoNews;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class SearchController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
@@ -165,10 +166,15 @@ class SearchController extends Controller
 
         $totalResults = collect($groups)->sum(fn ($items) => $items->count());
 
-        return view('frontend.search.index', [
+        return Inertia::render('Frontend/Search/Index', [
             'query' => $query,
             'suggestions' => $suggestions,
-            'groups' => $groups,
+            'groups' => [
+                'berita' => $groups['berita']->values()->all(),
+                'pajak_layanan' => $groups['pajak_layanan']->values()->all(),
+                'uppd' => $groups['uppd']->values()->all(),
+                'data_ppid' => $groups['data_ppid']->values()->all(),
+            ],
             'totalResults' => $totalResults,
         ]);
     }

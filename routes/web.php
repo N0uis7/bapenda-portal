@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\VideoNewsController as AdminVideoNewsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Frontend\ComplaintController;
 use App\Http\Controllers\Frontend\DataPpidController;
+use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\LayananPajakController;
 use App\Http\Controllers\Frontend\LayananSamsatController;
@@ -64,6 +65,7 @@ Route::middleware('track.visit')->group(function () {
     Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
     Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
     Route::get('/berita-video', [VideoNewsController::class, 'index'])->name('berita-video.index');
+    Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
     Route::get('/uppd', [UppdController::class, 'index'])->name('uppd.index');
     Route::get('/uppd/{slug}', [UppdController::class, 'show'])->name('uppd.show');
     Route::redirect('/direktori-uppd', '/uppd');

@@ -10,7 +10,8 @@ use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class VideoNewsController extends Controller
 {
@@ -18,26 +19,43 @@ class VideoNewsController extends Controller
     {
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $query = VideoNews::query();
+        $search = trim((string) $request->query('q', ''));
+        $status = trim((string) $request->query('status', ''));
 
-        if ($request->filled('q')) {
-            $query->where('title', 'like', '%' . $request->q . '%');
+        if ($search !== '') {
+            $query->where('title', 'like', "%{$search}%");
         }
-        if ($request->filled('status')) {
-            $query->where('is_published', $request->status === 'published');
+        if ($status !== '') {
+            $query->where('is_published', $status === 'published');
         }
 
         $videos = $query->orderByDesc('published_at')->orderByDesc('id')->paginate(10)->withQueryString();
+        $videos->through(fn (VideoNews $item) => [
+            'id' => $item->id,
+            'title' => $item->title,
+            'description' => $item->description,
+            'video_url' => $item->video_url,
+            'thumbnail_url' => $item->thumbnail_url,
+            'is_published' => (bool) $item->is_published,
+            'published_at_label' => $item->published_at?->format('d/m/Y H:i') ?? '-',
+        ]);
 
-        return view('admin.video-news.index', compact('videos'));
+        return Inertia::render('Admin/VideoNews/Index', [
+            'videos' => $videos,
+            'filters' => [
+                'q' => $search,
+                'status' => $status,
+            ],
+        ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.video-news.form', [
-            'video' => new VideoNews(['is_published' => true]),
+        return Inertia::render('Admin/VideoNews/Form', [
+            'video' => null,
         ]);
     }
 
@@ -65,9 +83,19 @@ class VideoNewsController extends Controller
         return redirect()->route('admin.video-news.index')->with('success', 'Berita video berhasil disimpan.');
     }
 
-    public function edit(VideoNews $video_news): View
+    public function edit(VideoNews $video_news): Response
     {
-        return view('admin.video-news.form', ['video' => $video_news]);
+        return Inertia::render('Admin/VideoNews/Form', [
+            'video' => [
+                'id' => $video_news->id,
+                'title' => $video_news->title,
+                'video_url' => $video_news->video_url,
+                'description' => $video_news->description ?? '',
+                'is_published' => (bool) $video_news->is_published,
+                'published_at' => $video_news->published_at?->format('Y-m-d\TH:i') ?? '',
+                'thumbnail_url' => $video_news->thumbnail_url,
+            ],
+        ]);
     }
 
     public function update(VideoNewsRequest $request, VideoNews $video_news): RedirectResponse

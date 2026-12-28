@@ -8,22 +8,49 @@ use App\Models\Banner;
 use App\Services\ActivityLogger;
 use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class BannerController extends Controller
 {
     public function __construct(private readonly ImageUploadService $imageUploader)
     {
     }
-    public function index(): View
+
+    public function index(): Response
     {
         $banners = Banner::with('creator')->orderBy('sort_order')->paginate(10);
-        return view('admin.banners.index', compact('banners'));
+        $banners->through(function (Banner $banner) {
+            $daysLeft = null;
+            if ($banner->is_active && $banner->end_date) {
+                $diff = (int) now()->startOfDay()->diffInDays($banner->end_date->copy()->startOfDay(), false);
+                if ($diff >= 0 && $diff < 14) {
+                    $daysLeft = $diff;
+                }
+            }
+
+            return [
+                'id' => $banner->id,
+                'title' => $banner->title,
+                'subtitle' => $banner->subtitle,
+                'link_url' => $banner->link_url,
+                'sort_order' => $banner->sort_order,
+                'is_active' => (bool) $banner->is_active,
+                'image_url' => $banner->image_url,
+                'start_date_label' => $banner->start_date?->format('d/m/Y') ?? '∞',
+                'end_date_label' => $banner->end_date?->format('d/m/Y') ?? '∞',
+                'expiring_days_left' => $daysLeft,
+            ];
+        });
+
+        return Inertia::render('Admin/Banners/Index', compact('banners'));
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('admin.banners.form', ['banner' => new Banner(['sort_order' => 1, 'is_active' => true])]);
+        return Inertia::render('Admin/Banners/Form', [
+            'banner' => null,
+        ]);
     }
 
     public function store(BannerRequest $request): RedirectResponse
@@ -39,9 +66,22 @@ class BannerController extends Controller
         return redirect()->route('admin.banners.index')->with('success', 'Banner berhasil ditambahkan.');
     }
 
-    public function edit(Banner $banner): View
+    public function edit(Banner $banner): Response
     {
-        return view('admin.banners.form', compact('banner'));
+        return Inertia::render('Admin/Banners/Form', [
+            'banner' => [
+                'id' => $banner->id,
+                'title' => $banner->title,
+                'subtitle' => $banner->subtitle ?? '',
+                'description' => $banner->description ?? '',
+                'link_url' => $banner->link_url ?? '',
+                'sort_order' => $banner->sort_order,
+                'is_active' => (bool) $banner->is_active,
+                'start_date' => $banner->start_date?->format('Y-m-d') ?? '',
+                'end_date' => $banner->end_date?->format('Y-m-d') ?? '',
+                'image_url' => $banner->image_url,
+            ],
+        ]);
     }
 
     public function update(BannerRequest $request, Banner $banner): RedirectResponse

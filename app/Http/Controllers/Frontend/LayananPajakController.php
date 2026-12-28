@@ -3,18 +3,21 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class LayananPajakController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $services = $this->getServicesData();
 
-        return view('frontend.layanan-pajak.index', compact('services'));
+        return Inertia::render('Frontend/LayananPajak/Index', [
+            'services' => array_values($services),
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): Response
     {
         $services = $this->getServicesData();
 
@@ -24,7 +27,10 @@ class LayananPajakController extends Controller
 
         $service = $services[$slug];
 
-        return view('frontend.layanan-pajak.show', compact('service', 'services'));
+        return Inertia::render('Frontend/LayananPajak/Show', [
+            'service' => $service,
+            'services' => array_values($services),
+        ]);
     }
 
     private function getServicesData(): array
