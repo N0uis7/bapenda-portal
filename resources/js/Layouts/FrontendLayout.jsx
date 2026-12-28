@@ -112,9 +112,9 @@ export default function FrontendLayout({ title, children }) {
                                     <i className="bi bi-speedometer2 me-1" aria-hidden="true" /> Dashboard Admin
                                 </a>
                             ) : (
-                                <Link href="/login" aria-label="Halaman Login Petugas">
+                                <a href="/login" aria-label="Halaman Login Petugas">
                                     <i className="bi bi-box-arrow-in-right me-1" aria-hidden="true" /> Login Petugas
-                                </Link>
+                                </a>
                             )}
                         </div>
                     </div>
