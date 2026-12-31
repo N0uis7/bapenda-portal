@@ -92,6 +92,8 @@ class GalleryController extends Controller
                 ? $gallery->image
                 : null;
             $data['image'] = $this->imageUploader->store($request->file('image'), 'galleries', 'gallery', $oldImage);
+        } else {
+            unset($data['image']);
         }
 
         $gallery->update($data);

@@ -121,6 +121,8 @@ class VideoNewsController extends Controller
         } elseif (! $video_news->thumbnail || str_starts_with($video_news->thumbnail, 'https://img.youtube.com/')) {
             $videoId = VideoNews::extractYoutubeId($data['video_url']);
             $data['thumbnail'] = VideoNews::youtubeThumbnailUrl($videoId);
+        } else {
+            unset($data['thumbnail']);
         }
 
         $video_news->update($data);

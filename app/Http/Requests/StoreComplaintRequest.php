@@ -16,7 +16,7 @@ class StoreComplaintRequest extends FormRequest
         return [
             'reporter_name' => ['required', 'string', 'max:150'],
             'reporter_email' => ['required', 'email', 'max:150'],
-            'reporter_phone' => ['required', 'string', 'max:30'],
+            'reporter_phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
             'type' => ['required', 'in:pengaduan,permohonan_informasi,pertanyaan_pajak'],
             'uppd_id' => ['nullable', 'exists:uppds,id'],
             'subject' => ['required', 'string', 'max:255'],
@@ -31,6 +31,7 @@ class StoreComplaintRequest extends FormRequest
             'reporter_name.required' => 'Nama lengkap wajib diisi.',
             'reporter_email.required' => 'Alamat email wajib diisi.',
             'reporter_phone.required' => 'Nomor telepon/WhatsApp wajib diisi.',
+            'reporter_phone.regex' => 'Format nomor telepon/WhatsApp hanya boleh berisi angka, spasi, +, -, atau tanda kurung.',
             'subject.required' => 'Subjek/judul laporan wajib diisi.',
             'message.required' => 'Uraian pengaduan atau pertanyaan wajib diisi.',
             'message.min' => 'Uraian minimal 10 karakter.',

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import ImageUploadPreview from '@/Components/ImageUploadPreview';
+import RichTextEditor from '@/Components/RichTextEditor';
 
 export default function AdminNewsForm({ news = null, categories = [] }) {
     const isEdit = Boolean(news?.id);
@@ -87,19 +88,20 @@ export default function AdminNewsForm({ news = null, categories = [] }) {
                                 rows="2"
                                 value={form.data.excerpt}
                                 onChange={(e) => form.setData('excerpt', e.target.value)}
-                                className="form-control"
+                                className={`form-control${form.errors.excerpt ? ' is-invalid' : ''}`}
+                                style={{ resize: 'vertical' }}
                             />
+                            {form.errors.excerpt && <div className="invalid-feedback">{form.errors.excerpt}</div>}
                         </div>
                         <div className="col-md-8">
                             <label htmlFor="newsContent" className="form-label small fw-semibold">Isi Artikel <span className="text-danger">*</span></label>
-                            <textarea
+                            <RichTextEditor
                                 id="newsContent"
-                                rows="10"
                                 value={form.data.content}
-                                onChange={(e) => form.setData('content', e.target.value)}
-                                className="form-control"
-                                required
+                                onChange={(html) => form.setData('content', html)}
+                                invalid={Boolean(form.errors.content)}
                             />
+                            {form.errors.content && <div className="invalid-feedback d-block">{form.errors.content}</div>}
                         </div>
                         <div className="col-md-4">
                             <ImageUploadPreview

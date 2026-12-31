@@ -27,7 +27,7 @@ class LayananSamsatController extends Controller
 
     public function getServicesData(): array
     {
-        $jsonPath = base_path('layanan_samsat.json');
+        $jsonPath = database_path('data/layanan_samsat.json');
         if (! is_file($jsonPath)) {
             return [];
         }
@@ -166,6 +166,8 @@ class LayananSamsatController extends Controller
 
             $heroImage = null;
             $images = [];
+            $infographics = [];
+            $documentationImages = [];
             foreach ($entry['gambar'] ?? [] as $idx => $url) {
                 $path = parse_url((string) $url, PHP_URL_PATH) ?: '';
                 $origName = urldecode(basename($path));
@@ -187,6 +189,12 @@ class LayananSamsatController extends Controller
                 }
 
                 $images[] = $item;
+
+                if ($this->isInfographicFilename($origName)) {
+                    $infographics[] = $item;
+                } else {
+                    $documentationImages[] = $item;
+                }
             }
 
             $services[$slug] = [
@@ -206,14 +214,25 @@ class LayananSamsatController extends Controller
                 'dokumen' => is_array($entry['dokumen'] ?? null) ? $entry['dokumen'] : [],
                 'hero_image' => $heroImage,
                 'images' => $images,
+                'infographics' => $infographics,
+                'documentation_images' => $documentationImages,
             ];
         }
 
         return $services;
     }
 
+    private function isInfographicFilename(string $filename): bool
+    {
+        return (bool) preg_match('/(persyaratan|infografis|alur|maklumat)/i', $filename);
+    }
+
     private function formatImageTitle(string $filename, string $serviceName, int $index): string
     {
+        if (str_contains($filename, '307657368_411057934525349_5281672409758373700_n')) {
+            return 'Gedung UPPD Samsat Rantau';
+        }
+
         $base = pathinfo($filename, PATHINFO_FILENAME);
         $base = preg_replace('/-\d+x\d+$/', '', $base);
         $base = str_replace(['_-_', '_', '-'], [' / ', ' ', ' '], $base);

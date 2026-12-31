@@ -133,7 +133,7 @@ function findReadableTarget(target) {
 export default function AccessibilityWidget() {
     const { url } = usePage();
     const [prefs, setPrefs] = useState(loadState);
-    const [panelOpen, setPanelOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
     const triggerRef = useRef(null);
     const panelRef = useRef(null);
@@ -242,29 +242,29 @@ export default function AccessibilityWidget() {
         };
     }, [prefs, url]);
 
-    // Global keyboard shortcut CTRL+U & Escape + click outside
+    // Global keyboard shortcut Alt+A & Escape + click outside
     useEffect(() => {
         const onKeyDown = (event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'u') {
+            if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'a') {
                 event.preventDefault();
-                setPanelOpen((prev) => !prev);
+                setIsOpen((prev) => !prev);
                 return;
             }
-            if (event.key === 'Escape' && panelOpen) {
-                setPanelOpen(false);
+            if (event.key === 'Escape' && isOpen) {
+                setIsOpen(false);
                 triggerRef.current?.focus();
             }
         };
 
         const onClickOutside = (event) => {
             if (
-                panelOpen &&
+                isOpen &&
                 panelRef.current &&
                 !panelRef.current.contains(event.target) &&
                 triggerRef.current &&
                 !triggerRef.current.contains(event.target)
             ) {
-                setPanelOpen(false);
+                setIsOpen(false);
             }
         };
 
@@ -274,7 +274,7 @@ export default function AccessibilityWidget() {
             document.removeEventListener('keydown', onKeyDown);
             document.removeEventListener('mousedown', onClickOutside);
         };
-    }, [panelOpen]);
+    }, [isOpen]);
 
     // Mode Suara (TTS) delegated listeners
     useEffect(() => {
@@ -372,14 +372,14 @@ export default function AccessibilityWidget() {
                 id="a11yTriggerBtn"
                 className="a11y-trigger-btn"
                 aria-label="Menu Aksesibilitas"
-                aria-expanded={panelOpen}
+                aria-expanded={isOpen}
                 aria-controls="a11yPanel"
-                title="Menu Aksesibilitas (CTRL+U)"
-                onClick={() => setPanelOpen((prev) => !prev)}
+                title="Menu Aksesibilitas (Alt+A)"
+                onClick={() => setIsOpen((prev) => !prev)}
             >
                 <i className="bi bi-universal-access" aria-hidden="true" />
                 {activeCount > 0 && (
-                    <span id="a11yActiveCountBadge" className="a11y-trigger-badge is-visible" aria-hidden="true">
+                    <span id="a11yActiveCountBadge" className="a11y-trigger-badge visible" aria-hidden="true">
                         {activeCount}
                     </span>
                 )}
@@ -388,11 +388,11 @@ export default function AccessibilityWidget() {
             <section
                 ref={panelRef}
                 id="a11yPanel"
-                className={`a11y-panel${panelOpen ? ' is-open' : ''}`}
+                className={`a11y-panel${isOpen ? ' open' : ''}`}
                 role="dialog"
                 aria-modal="false"
                 aria-labelledby="a11yPanelTitle"
-                aria-hidden={!panelOpen}
+                aria-hidden={!isOpen}
             >
                 <header className="a11y-panel-header">
                     <h2 id="a11yPanelTitle" className="a11y-header-title">
@@ -420,7 +420,7 @@ export default function AccessibilityWidget() {
                             aria-label="Tutup menu aksesibilitas"
                             title="Tutup"
                             onClick={() => {
-                                setPanelOpen(false);
+                                setIsOpen(false);
                                 triggerRef.current?.focus();
                             }}
                         >

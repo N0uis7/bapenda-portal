@@ -17,6 +17,7 @@ export default function AdminCategoriesIndex({ categories }) {
 
     const startEdit = (cat) => {
         setEditing(cat);
+        editForm.clearErrors();
         editForm.setData({ name: cat.name, description: cat.description || '' });
     };
 
@@ -43,11 +44,24 @@ export default function AdminCategoriesIndex({ categories }) {
                         <form onSubmit={handleCreate}>
                             <div className="mb-3">
                                 <label className="form-label small fw-semibold">Nama Kategori <span className="text-danger">*</span></label>
-                                <input type="text" value={createForm.data.name} onChange={(e) => createForm.setData('name', e.target.value)} className="form-control form-control-sm" required />
+                                <input
+                                    type="text"
+                                    value={createForm.data.name}
+                                    onChange={(e) => createForm.setData('name', e.target.value)}
+                                    className={`form-control form-control-sm${createForm.errors.name ? ' is-invalid' : ''}`}
+                                    required
+                                />
+                                {createForm.errors.name && <div className="invalid-feedback">{createForm.errors.name}</div>}
                             </div>
                             <div className="mb-3">
                                 <label className="form-label small fw-semibold">Deskripsi</label>
-                                <textarea rows="3" value={createForm.data.description} onChange={(e) => createForm.setData('description', e.target.value)} className="form-control form-control-sm" />
+                                <textarea
+                                    rows="3"
+                                    value={createForm.data.description}
+                                    onChange={(e) => createForm.setData('description', e.target.value)}
+                                    className={`form-control form-control-sm${createForm.errors.description ? ' is-invalid' : ''}`}
+                                />
+                                {createForm.errors.description && <div className="invalid-feedback">{createForm.errors.description}</div>}
                             </div>
                             <button type="submit" className="btn btn-sm btn-primary w-100" disabled={createForm.processing}>
                                 <i className="bi bi-plus-lg me-1" /> Tambah Kategori
@@ -106,11 +120,24 @@ export default function AdminCategoriesIndex({ categories }) {
                                 <div className="modal-body">
                                     <div className="mb-3">
                                         <label className="form-label small fw-semibold">Nama Kategori</label>
-                                        <input type="text" value={editForm.data.name} onChange={(e) => editForm.setData('name', e.target.value)} className="form-control" required />
+                                        <input
+                                            type="text"
+                                            value={editForm.data.name}
+                                            onChange={(e) => editForm.setData('name', e.target.value)}
+                                            className={`form-control${editForm.errors.name ? ' is-invalid' : ''}`}
+                                            required
+                                        />
+                                        {editForm.errors.name && <div className="invalid-feedback">{editForm.errors.name}</div>}
                                     </div>
                                     <div>
                                         <label className="form-label small fw-semibold">Deskripsi</label>
-                                        <textarea rows="3" value={editForm.data.description} onChange={(e) => editForm.setData('description', e.target.value)} className="form-control" />
+                                        <textarea
+                                            rows="3"
+                                            value={editForm.data.description}
+                                            onChange={(e) => editForm.setData('description', e.target.value)}
+                                            className={`form-control${editForm.errors.description ? ' is-invalid' : ''}`}
+                                        />
+                                        {editForm.errors.description && <div className="invalid-feedback">{editForm.errors.description}</div>}
                                     </div>
                                 </div>
                                 <div className="modal-footer">

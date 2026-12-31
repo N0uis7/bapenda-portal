@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\NewsRequest;
 use App\Models\Category;
 use App\Models\News;
 use App\Services\ActivityLogger;
+use App\Services\HtmlSanitizer;
 use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -74,6 +75,7 @@ class NewsController extends Controller
     public function store(NewsRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data['content'] = HtmlSanitizer::sanitize($data['content']);
         $data['user_id'] = auth()->id();
         $data['slug'] = $this->generateUniqueSlug($data['title']);
 
@@ -111,6 +113,7 @@ class NewsController extends Controller
     public function update(NewsRequest $request, News $news): RedirectResponse
     {
         $data = $request->validated();
+        $data['content'] = HtmlSanitizer::sanitize($data['content']);
 
         if ($news->title !== $data['title']) {
             $data['slug'] = $this->generateUniqueSlug($data['title'], $news->id);
@@ -126,6 +129,8 @@ class NewsController extends Controller
             if ($oldThumb && $oldThumb !== $data['thumbnail']) {
                 $this->deleteThumbnailIfUnused($oldThumb, $news->id);
             }
+        } else {
+            unset($data['thumbnail']);
         }
 
         $news->update($data);

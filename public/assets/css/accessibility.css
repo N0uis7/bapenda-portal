@@ -56,7 +56,8 @@
     border: 2px solid #ffffff;
 }
 
-.a11y-trigger-badge.visible {
+.a11y-trigger-badge.visible,
+.a11y-trigger-badge.is-visible {
     display: flex;
 }
 
@@ -77,13 +78,16 @@
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(16px) scale(0.97);
     transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
 }
 
-.a11y-panel.open {
+.a11y-panel.open,
+.a11y-panel.is-open {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0) scale(1);
 }
 
@@ -616,21 +620,26 @@ html.a11y-big-cursor .bpd-gallery-card {
 
 @media (max-width: 575.98px) {
     #a11y-widget-root {
-        bottom: 16px;
-        left: 16px;
+        bottom: 14px;
+        right: 14px;
+        left: auto;
     }
     .a11y-trigger-btn {
-        width: 50px;
-        height: 50px;
-        font-size: 22px;
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
     }
     .a11y-panel {
-        left: 4vw;
-        bottom: 76px;
+        left: auto;
+        right: 4vw;
+        bottom: 70px;
         width: 92vw;
         max-width: 360px;
-        max-height: calc(100vh - 96px);
+        max-height: calc(100vh - 90px);
         border-radius: 20px;
+    }
+    .bpd-footer {
+        padding-bottom: 5rem;
     }
     .a11y-panel-body {
         padding: 10px;

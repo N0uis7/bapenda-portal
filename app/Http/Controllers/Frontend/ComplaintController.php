@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreComplaintRequest;
+use App\Mail\TicketSubmittedMail;
 use App\Models\Complaint;
 use App\Models\Uppd;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -39,6 +42,7 @@ class ComplaintController extends Controller
                 $ticketResult = [
                     'ticket_number' => $found->ticket_number,
                     'reporter_name' => $found->reporter_name,
+                    'reporter_email' => $found->reporter_email,
                     'type_label' => $found->type_label,
                     'uppd_name' => $found->uppd?->name ?? 'Umum / Bapenda Provinsi Kalsel',
                     'subject' => $found->subject,
@@ -80,7 +84,24 @@ class ComplaintController extends Controller
         $data['ticket_number'] = $ticketNumber;
         $data['status'] = 'Baru';
 
-        Complaint::create($data);
+        $complaint = Complaint::create($data);
+        $complaint->load('uppd');
+
+        try {
+            Mail::mailer('log')
+                ->to($complaint->reporter_email)
+                ->send(new TicketSubmittedMail($complaint));
+
+            Log::info('Simulasi email konfirmasi tiket berhasil dicatat.', [
+                'ticket_number' => $complaint->ticket_number,
+                'reporter_email' => $complaint->reporter_email,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Gagal mencatat simulasi email konfirmasi tiket.', [
+                'ticket_number' => $complaint->ticket_number,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return redirect()
             ->route('complaints.index', [

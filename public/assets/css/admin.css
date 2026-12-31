@@ -281,3 +281,74 @@ body {
     text-align: center;
     padding: 0.75rem;
 }
+
+/* Rich Text Editor (Tiptap) */
+.bpd-rte {
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.bpd-rte-toolbar {
+    row-gap: 0.35rem;
+}
+
+.bpd-rte-btn {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-weight: 600;
+    min-width: 32px;
+}
+
+.bpd-rte-btn:hover:not(:disabled),
+.bpd-rte-btn:focus-visible:not(:disabled) {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.bpd-rte-btn.active {
+    background-color: #1e3a5f;
+    border-color: #1e3a5f;
+    color: #ffffff;
+}
+
+.bpd-rte-content {
+    min-height: 260px;
+    padding: 0.9rem 1rem;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: #1e293b;
+    outline: none;
+}
+
+.bpd-rte-content:focus {
+    box-shadow: inset 0 0 0 2px rgba(30, 58, 95, 0.16);
+}
+
+.bpd-rte-content > * + * {
+    margin-top: 0.65rem;
+}
+
+.bpd-rte-content h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.bpd-rte-content h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.bpd-rte-content blockquote {
+    border-left: 3px solid #1e3a5f;
+    padding-left: 0.9rem;
+    color: #475569;
+    font-style: italic;
+}
+
+.bpd-rte-content ul,
+.bpd-rte-content ol {
+    padding-left: 1.4rem;
+}

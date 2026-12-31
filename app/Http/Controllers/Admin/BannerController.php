@@ -94,6 +94,8 @@ class BannerController extends Controller
                 ? $banner->image
                 : null;
             $data['image'] = $this->imageUploader->store($request->file('image'), 'banners', 'banner', $oldImage);
+        } else {
+            unset($data['image']);
         }
 
         $banner->update($data);

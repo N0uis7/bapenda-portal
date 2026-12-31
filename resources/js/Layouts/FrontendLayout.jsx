@@ -4,13 +4,13 @@ import Preloader from '@/Components/Preloader';
 import AccessibilityWidget from '@/Components/AccessibilityWidget';
 
 const PAJAK_ITEMS = [
-    { href: '/pajak/pkb', title: 'Pajak Kendaraan Bermotor (PKB)', desc: 'Tarif 1,2% pribadi & 0,5% angkutan umum' },
-    { href: '/pajak/pbbkb', title: 'Pajak Bahan Bakar (PBBKB)', desc: 'Tarif 10% atas penyerahan bahan bakar' },
-    { href: '/pajak/bbnkb', title: 'Bea Balik Nama (BBNKB)', desc: 'Tarif 12% penyerahan pertama kendaraan baru' },
-    { href: '/pajak/alat-berat', title: 'Pajak Alat Berat (PAB)', desc: 'Tarif 0,2% dari nilai jual alat berat' },
-    { href: '/pajak/air-permukaan', title: 'Pajak Air Permukaan (PAP)', desc: 'Tarif 10% dari Nilai Perolehan Air Permukaan' },
-    { href: '/pajak/rokok', title: 'Pajak Rokok', desc: 'Tarif 10% dari cukai rokok pemerintah' },
-    { href: '/pajak/opsen-mblb', title: 'Opsen Pajak MBLB', desc: 'Tarif 25% dari Pajak MBLB terutang' },
+    { href: '/pajak/pkb', title: 'Pajak Kendaraan Bermotor (PKB)' },
+    { href: '/pajak/pbbkb', title: 'Pajak Bahan Bakar (PBBKB)' },
+    { href: '/pajak/bbnkb', title: 'Bea Balik Nama (BBNKB)' },
+    { href: '/pajak/alat-berat', title: 'Pajak Alat Berat (PAB)' },
+    { href: '/pajak/air-permukaan', title: 'Pajak Air Permukaan (PAP)' },
+    { href: '/pajak/rokok', title: 'Pajak Rokok' },
+    { href: '/pajak/opsen-mblb', title: 'Opsen Pajak MBLB' },
 ];
 
 const SAMSAT_ITEMS = [
@@ -249,16 +249,14 @@ export default function FrontendLayout({ title, children }) {
                                         <ul className="dropdown-menu bpd-dropdown-menu bpd-pajak-dropdown" aria-labelledby="pajakDropdown">
                                             <li>
                                                 <Link className={`dropdown-item${isExact('/pajak') ? ' active' : ''}`} href="/pajak">
-                                                    <span className="d-block">Ikhtisar Pajak Daerah</span>
-                                                    <small className="bpd-dropdown-desc">Daftar lengkap 7 jenis pajak provinsi</small>
+                                                    Ikhtisar Pajak Daerah
                                                 </Link>
                                             </li>
                                             <li><hr className="dropdown-divider my-1" /></li>
                                             {PAJAK_ITEMS.map((item) => (
                                                 <li key={item.href}>
                                                     <Link className={`dropdown-item${isExact(item.href) ? ' active' : ''}`} href={item.href}>
-                                                        <span className="d-block">{item.title}</span>
-                                                        <small className="bpd-dropdown-desc">{item.desc}</small>
+                                                        {item.title}
                                                     </Link>
                                                 </li>
                                             ))}
@@ -309,21 +307,18 @@ export default function FrontendLayout({ title, children }) {
                                         <ul className="dropdown-menu bpd-dropdown-menu bpd-pajak-dropdown" aria-labelledby="layananPajakDropdown">
                                             <li>
                                                 <Link className={`dropdown-item${isExact('/layanan-pajak') ? ' active' : ''}`} href="/layanan-pajak">
-                                                    <span className="d-block">Ringkasan Layanan Pajak</span>
-                                                    <small className="bpd-dropdown-desc">Panduan PAB &amp; PAP Provinsi Kalsel</small>
+                                                    Ringkasan Layanan Pajak
                                                 </Link>
                                             </li>
                                             <li><hr className="dropdown-divider my-1" /></li>
                                             <li>
                                                 <Link className={`dropdown-item${isExact('/layanan-pajak/alat-berat') ? ' active' : ''}`} href="/layanan-pajak/alat-berat">
-                                                    <span className="d-block">Pelayanan Pajak Alat Berat</span>
-                                                    <small className="bpd-dropdown-desc">Ketentuan &amp; alur pelayanan PAB</small>
+                                                    Pelayanan Pajak Alat Berat
                                                 </Link>
                                             </li>
                                             <li>
                                                 <Link className={`dropdown-item${isExact('/layanan-pajak/air-permukaan') ? ' active' : ''}`} href="/layanan-pajak/air-permukaan">
-                                                    <span className="d-block">Pelayanan Pajak Air Permukaan</span>
-                                                    <small className="bpd-dropdown-desc">Ketentuan &amp; alur pelayanan PAP</small>
+                                                    Pelayanan Pajak Air Permukaan
                                                 </Link>
                                             </li>
                                         </ul>

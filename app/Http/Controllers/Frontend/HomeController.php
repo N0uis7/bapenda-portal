@@ -26,6 +26,19 @@ class HomeController extends Controller
 
         $totalServices = Service::active()->count();
 
+        $samsatServices = Service::active()
+            ->where('category', 'samsat')
+            ->get()
+            ->map(fn (Service $service) => [
+                'id' => $service->id,
+                'name' => $service->name,
+                'slug' => $service->slug,
+                'icon' => $service->icon,
+                'short_description' => $service->short_description,
+                'detail_url' => $service->detail_url,
+                'is_external_detail_url' => $service->is_external_detail_url,
+            ])->values();
+
         $latestNews = News::with(['category', 'author'])
             ->published()
             ->latest('published_at')
@@ -82,6 +95,7 @@ class HomeController extends Controller
         return Inertia::render('Frontend/Home', compact(
             'banners',
             'totalServices',
+            'samsatServices',
             'latestNews',
             'latestVideos',
             'galleries',

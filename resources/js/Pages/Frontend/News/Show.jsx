@@ -3,10 +3,7 @@ import { Link } from '@inertiajs/react';
 import FrontendLayout from '@/Layouts/FrontendLayout';
 
 export default function NewsShow({ news, relatedNews = [] }) {
-    const paragraphs = String(news.content || '')
-        .split(/\r?\n\r?\n/)
-        .map((p) => p.trim())
-        .filter(Boolean);
+    const contentHtml = String(news.content || '');
 
     return (
         <FrontendLayout title={news.title}>
@@ -48,13 +45,10 @@ export default function NewsShow({ news, relatedNews = [] }) {
                                 </p>
                             )}
 
-                            <div className="bpd-samsat-prose d-flex flex-column gap-3">
-                                {paragraphs.map((p, idx) => (
-                                    <p key={idx} className="mb-0" style={{ whiteSpace: 'pre-line' }}>
-                                        {p}
-                                    </p>
-                                ))}
-                            </div>
+                            <div
+                                className="bpd-samsat-prose bpd-article-content"
+                                dangerouslySetInnerHTML={{ __html: contentHtml }}
+                            />
 
                             <div className="mt-4 pt-3 border-top">
                                 <Link href="/berita" className="btn btn-outline-dark btn-sm">

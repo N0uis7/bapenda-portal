@@ -139,7 +139,7 @@ class UppdController extends Controller
 
     private function getUppdUnitsData(): array
     {
-        $jsonPath = base_path('uppd_bapenda.json');
+        $jsonPath = database_path('data/uppd_bapenda.json');
         $decoded = is_file($jsonPath)
             ? json_decode((string) file_get_contents($jsonPath), true)
             : [];
@@ -148,7 +148,7 @@ class UppdController extends Controller
             $decoded = [];
         }
 
-        $detailPath = base_path('uppd_bapenda_detail.json');
+        $detailPath = database_path('data/uppd_bapenda_detail.json');
         $detailDecoded = is_file($detailPath)
             ? json_decode((string) file_get_contents($detailPath), true)
             : [];

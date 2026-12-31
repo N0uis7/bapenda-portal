@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import FrontendLayout from '@/Layouts/FrontendLayout';
 import ProfilSidebar from '@/Components/ProfilSidebar';
 
-export default function KepalaBapenda({ leader }) {
+const TABS = [
+    { id: 'tugas', label: 'Tugas' },
+    { id: 'uraian', label: 'Uraian Tugas' },
+    { id: 'fungsi', label: 'Fungsi' },
+];
+
+export default function KepalaBapenda({ leader = {} }) {
+    const [activeTab, setActiveTab] = useState('tugas');
+    const tugasPokok = leader.tugas_pokok || '';
+    const uraianTugas = Array.isArray(leader.uraian_tugas) ? leader.uraian_tugas : [];
+    const fungsi = Array.isArray(leader.fungsi) ? leader.fungsi : [];
+
     return (
         <FrontendLayout title="Kepala Bapenda">
             <div className="container bpd-subpage-container">
@@ -10,7 +21,7 @@ export default function KepalaBapenda({ leader }) {
                     <ProfilSidebar />
 
                     <div className="col-lg-9">
-                        <section className="bpd-uppd-panel p-4 p-md-5">
+                        <section className="bpd-uppd-panel p-4 p-md-5 mb-4">
                             <div className="row g-4 align-items-start">
                                 <div className="col-md-4 text-center">
                                     {leader.photo && (
@@ -32,37 +43,64 @@ export default function KepalaBapenda({ leader }) {
                                             <strong>Pangkat / Golongan:</strong> {leader.rank}
                                         </div>
                                     )}
-                                    {leader.bio && <p className="bpd-samsat-prose mb-3">{leader.bio}</p>}
-
-                                    {leader.education && leader.education.length > 0 && (
-                                        <div className="mb-3">
-                                            <h2 className="h6 fw-bold text-dark mb-2">Riwayat Pendidikan</h2>
-                                            <ul className="bpd-samsat-checklist mb-0">
-                                                {leader.education.map((edu, idx) => (
-                                                    <li key={idx}>
-                                                        <i className="bi bi-mortarboard-fill" aria-hidden="true" />
-                                                        <span>{typeof edu === 'string' ? edu : `${edu.level || ''} ${edu.institution || edu.title || ''}`.trim()}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    )}
-
-                                    {leader.career && leader.career.length > 0 && (
-                                        <div>
-                                            <h2 className="h6 fw-bold text-dark mb-2">Riwayat Jabatan</h2>
-                                            <ol className="bpd-numbered-list mb-0">
-                                                {leader.career.map((item, idx) => (
-                                                    <li key={idx}>
-                                                        {typeof item === 'string'
-                                                            ? item
-                                                            : `${item.period || item.year ? `${item.period || item.year} - ` : ''}${item.position || item.title || ''}`}
-                                                    </li>
-                                                ))}
-                                            </ol>
-                                        </div>
+                                    {leader.bio && (
+                                        <p
+                                            className="mb-0"
+                                            style={{ color: '#1e293b', lineHeight: 1.7, fontSize: '0.975rem', fontWeight: 400 }}
+                                        >
+                                            {leader.bio}
+                                        </p>
                                     )}
                                 </div>
+                            </div>
+                        </section>
+
+                        <section className="bpd-uppd-panel p-4 p-md-5">
+                            <h2 className="h5 fw-bold text-dark mb-3">Tugas, Uraian Tugas dan Fungsi</h2>
+
+                            <div className="bpd-leader-tabs" role="tablist" aria-label="Tugas, Uraian Tugas dan Fungsi Kepala Bapenda">
+                                {TABS.map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        id={`tab-${tab.id}`}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeTab === tab.id}
+                                        aria-controls={`panel-${tab.id}`}
+                                        className={`bpd-leader-tab${activeTab === tab.id ? ' active' : ''}`}
+                                        onClick={() => setActiveTab(tab.id)}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div className="pt-3">
+                                {activeTab === 'tugas' && (
+                                    <div id="panel-tugas" role="tabpanel" aria-labelledby="tab-tugas">
+                                        <p className="bpd-samsat-prose mb-0">{tugasPokok}</p>
+                                    </div>
+                                )}
+
+                                {activeTab === 'uraian' && (
+                                    <div id="panel-uraian" role="tabpanel" aria-labelledby="tab-uraian">
+                                        <ol className="bpd-numbered-list mb-0">
+                                            {uraianTugas.map((item, idx) => (
+                                                <li key={idx}>{item}</li>
+                                            ))}
+                                        </ol>
+                                    </div>
+                                )}
+
+                                {activeTab === 'fungsi' && (
+                                    <div id="panel-fungsi" role="tabpanel" aria-labelledby="tab-fungsi">
+                                        <ol className="bpd-numbered-list mb-0">
+                                            {fungsi.map((item, idx) => (
+                                                <li key={idx}>{item}</li>
+                                            ))}
+                                        </ol>
+                                    </div>
+                                )}
                             </div>
                         </section>
                     </div>

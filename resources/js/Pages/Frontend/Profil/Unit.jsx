@@ -105,9 +105,6 @@ export default function ProfilUnit({ unit }) {
                                                     </div>
                                                 )}
                                                 <div className={sub.photo ? 'col-sm-8 col-md-9' : 'col-12'}>
-                                                    <span className="badge bpd-cat-badge mb-2">
-                                                        Unit {String(idx + 1).padStart(2, '0')}
-                                                    </span>
                                                     <h3 className="h5 fw-bold text-dark mb-1">{sub.name}</h3>
                                                     <p className="small text-muted fw-semibold mb-3">{sub.role}</p>
 

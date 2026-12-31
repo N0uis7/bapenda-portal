@@ -14,12 +14,13 @@ class TrackPageVisit
         $response = $next($request);
 
         $userAgent = (string) $request->userAgent();
+        $isInertiaNavigation = $request->hasHeader('X-Inertia')
+            && ! $request->hasHeader('X-Inertia-Partial-Data');
 
-        // Only record HTTP 200 human public GET page requests (exclude bots, AJAX, JSON, Inertia partial/pagination reloads, admin, login, and assets)
+        // Only record HTTP 200 human public GET page requests (exclude bots, non-Inertia AJAX/JSON, partial/pagination reloads, admin, login, and assets)
         if (
             ! $request->isMethod('GET') ||
-            $request->ajax() ||
-            $request->expectsJson() ||
+            (! $isInertiaNavigation && ($request->ajax() || $request->expectsJson())) ||
             $request->hasHeader('X-Inertia-Partial-Data') ||
             (int) $request->query('page', 1) > 1 ||
             $request->is('admin', 'admin/*', 'login', 'logout', 'storage/*', 'assets/*') ||

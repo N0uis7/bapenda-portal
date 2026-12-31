@@ -165,6 +165,13 @@ export default function AdminLayout({ title = 'Dashboard', pageTitle = 'Dashboar
                                     <i className="bi bi-grid-3x3-gap" aria-hidden="true" /> Layanan &amp; Info Pajak
                                 </Link>
                                 <Link
+                                    href="/admin/profil"
+                                    className={`nav-link${isPrefix('/admin/profil') ? ' active' : ''}`}
+                                    onClick={closeSidebarMobile}
+                                >
+                                    <i className="bi bi-person-lines-fill" aria-hidden="true" /> Profil Bapenda
+                                </Link>
+                                <Link
                                     href="/admin/users"
                                     className={`nav-link${isPrefix('/admin/users') ? ' active' : ''}`}
                                     onClick={closeSidebarMobile}

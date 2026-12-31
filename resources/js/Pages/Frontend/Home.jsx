@@ -11,13 +11,27 @@ function formatCategoryLabel(raw) {
     return cat.toUpperCase();
 }
 
+const FEATURED_SLUGS = ['e-samsat', 'signal-samsat-digital'];
+
+const SERVICE_SHORT_COPY = {
+    'e-samsat': 'Bayar PKB daring via perbankan dan kanal digital.',
+    'signal-samsat-digital': 'Aplikasi nasional pengesahan STNK dan pembayaran PKB.',
+    'mall-pelayanan-publik': 'Loket pajak terpadu di MPP daerah.',
+    'samsat-keliling': 'Unit bergerak di kecamatan dan pasar.',
+    'pelayanan-kesamsatan': 'Registrasi kendaraan, PKB, BBNKB, dan SWDKLLJ.',
+    'kedai-samsat': 'Perpanjangan tahunan hingga sore dan malam.',
+    'galuh-samsat': 'Jalur khusus ramah perempuan untuk pajak tahunan.',
+    'samsat-antar-jemput': 'Jemput berkas dan antar STNK ke rumah.',
+    'samsat-sore-malam': 'Layanan PKB di luar jam kerja reguler.',
+    'samsat-pembantu': 'Kantor sub-Samsat di kecamatan strategis.',
+};
+
 export default function Home({
     banners = [],
+    samsatServices = [],
     latestNews = [],
     latestVideos = [],
     galleries = [],
-    uppds = [],
-    totalUppd = 0,
 }) {
     const [galleryFilter, setGalleryFilter] = useState('all');
     const [gallerySearch, setGallerySearch] = useState('');
@@ -135,13 +149,11 @@ export default function Home({
                 </div>
             </section>
 
-            {/* Info Strip + 3 Quick Access Cards */}
-            <section className="bpd-quick-section" aria-label="Pengumuman dan akses cepat layanan utama">
+            {/* Info Strip */}
+            <section className="bpd-quick-section pb-3" aria-label="Pengumuman penting">
                 <div className="container">
-                    <h2 className="visually-hidden">Pengumuman dan Akses Cepat Layanan Utama</h2>
-
                     <div
-                        className="bpd-info-strip d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 mb-3"
+                        className="bpd-info-strip d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2"
                         role="region"
                         aria-label="Pengumuman penting"
                     >
@@ -152,64 +164,113 @@ export default function Home({
                                 Program Insentif PKB Kalsel berlaku s.d. 31 Desember 2026
                             </span>
                         </div>
-                        <Link href="/pajak/pkb" className="bpd-info-strip-link flex-shrink-0">
-                            Selengkapnya <i className="bi bi-arrow-right-short" aria-hidden="true" />
-                        </Link>
-                    </div>
-
-                    <div className="row g-3">
-                        <div className="col-md-4">
-                            <Link href="/direktori-layanan" className="bpd-quick-card bpd-quick-card-primary h-100">
-                                <div className="d-flex align-items-center gap-3 mb-2">
-                                    <div className="bpd-quick-icon mb-0 flex-shrink-0" aria-hidden="true">
-                                        <i className="bi bi-car-front-fill" />
-                                    </div>
-                                    <h3 className="h6 mb-0">Layanan &amp; Info Pajak Daerah</h3>
-                                </div>
-                                <p>Tarif PKB, BBNKB, layanan Samsat, dan kanal E-Samsat.</p>
-                                <span className="bpd-quick-link mt-auto">
-                                    Lihat Layanan <i className="bi bi-arrow-right-short" aria-hidden="true" />
-                                </span>
+                        <div className="d-flex flex-wrap align-items-center gap-3 flex-shrink-0">
+                            <Link href="/pajak/pkb" className="bpd-info-strip-link">
+                                Info PKB <i className="bi bi-arrow-right-short" aria-hidden="true" />
                             </Link>
-                        </div>
-
-                        <div className="col-md-4">
-                            <Link href="/uppd" className="bpd-quick-card h-100">
-                                <div className="d-flex align-items-center gap-3 mb-2">
-                                    <div className="bpd-quick-icon mb-0 flex-shrink-0" aria-hidden="true">
-                                        <i className="bi bi-geo-alt-fill" />
-                                    </div>
-                                    <h3 className="h6 mb-0">Direktori UPPD / Samsat</h3>
-                                </div>
-                                <p>Alamat, jam operasional, dan kontak {totalUppd} unit UPPD se-Kalsel.</p>
-                                <span className="bpd-quick-link mt-auto">
-                                    Lihat Lokasi <i className="bi bi-arrow-right-short" aria-hidden="true" />
-                                </span>
+                            <Link href="/pengaduan" className="bpd-info-strip-link">
+                                Pengaduan &amp; Lacak Tiket <i className="bi bi-arrow-right-short" aria-hidden="true" />
                             </Link>
-                        </div>
-
-                        <div className="col-md-4">
-                            <div className="bpd-quick-card h-100">
-                                <div className="d-flex align-items-center gap-3 mb-2">
-                                    <div className="bpd-quick-icon mb-0 flex-shrink-0" aria-hidden="true">
-                                        <i className="bi bi-chat-dots-fill" />
-                                    </div>
-                                    <h3 className="h6 mb-0">Pengaduan &amp; Lacak Tiket</h3>
-                                </div>
-                                <p>Aduan layanan, permohonan PPID, atau cek status tiket.</p>
-                                <div className="d-flex flex-wrap align-items-center gap-3 mt-auto">
-                                    <Link href="/pengaduan" className="bpd-quick-link text-decoration-none">
-                                        Buat Tiket <i className="bi bi-arrow-right-short" aria-hidden="true" />
-                                    </Link>
-                                    <Link href="/pengaduan?tab=cek-tiket" className="bpd-quick-link text-decoration-none">
-                                        Cek Status <i className="bi bi-arrow-right-short" aria-hidden="true" />
-                                    </Link>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            {/* Informasi dan Layanan Kami */}
+            {samsatServices.length > 0 && (() => {
+                const featuredServices = samsatServices.filter((svc) => FEATURED_SLUGS.includes(svc.slug));
+                const otherServices = samsatServices.filter((svc) => !FEATURED_SLUGS.includes(svc.slug));
+
+                const renderServiceLink = (svc, className, content) => {
+                    const href = svc.detail_url || `/direktori-layanan?q=${encodeURIComponent(svc.name)}`;
+                    if (svc.is_external_detail_url) {
+                        return (
+                            <a
+                                key={svc.id}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={className}
+                            >
+                                {content}
+                            </a>
+                        );
+                    }
+                    return (
+                        <Link key={svc.id} href={href} className={className}>
+                            {content}
+                        </Link>
+                    );
+                };
+
+                return (
+                    <section className="bpd-home-services-section" aria-label="Informasi dan Layanan Kami">
+                        <div className="container">
+                            <div className="bpd-home-services-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                                <div>
+                                    <h2 className="bpd-home-services-title mb-2">Informasi dan Layanan Kami</h2>
+                                    <p className="bpd-home-services-subtitle mb-0">
+                                        Kanal layanan Samsat dan pembayaran pajak kendaraan bermotor Kalimantan Selatan.
+                                    </p>
+                                </div>
+                                <Link href="/direktori-layanan" className="bpd-home-services-all text-nowrap flex-shrink-0">
+                                    Direktori Layanan <i className="bi bi-arrow-right ms-1" aria-hidden="true" />
+                                </Link>
+                            </div>
+
+                            {featuredServices.length > 0 && (
+                                <div className="row g-3 mb-4">
+                                    {featuredServices.map((svc) =>
+                                        renderServiceLink(
+                                            svc,
+                                            'col-md-6 d-flex text-decoration-none',
+                                            <div className="bpd-svc-featured w-100 d-flex flex-column">
+                                                <div className="d-flex align-items-center gap-2 mb-2">
+                                                    <i className={`${svc.icon || 'bi bi-laptop'} bpd-svc-featured-icon`} aria-hidden="true" />
+                                                    <span className="bpd-svc-featured-label">Layanan Digital</span>
+                                                </div>
+                                                <h3 className="bpd-svc-featured-title mb-2">{svc.name}</h3>
+                                                <p className="bpd-svc-featured-desc mb-3">
+                                                    {SERVICE_SHORT_COPY[svc.slug] || svc.short_description}
+                                                </p>
+                                                <span className="bpd-home-svc-link mt-auto">
+                                                    {svc.is_external_detail_url ? 'Buka Layanan' : 'Selengkapnya'}{' '}
+                                                    <i className="bi bi-arrow-right-short" aria-hidden="true" />
+                                                </span>
+                                            </div>
+                                        )
+                                    )}
+                                </div>
+                            )}
+
+                            {otherServices.length > 0 && (
+                                <div className="bpd-svc-list">
+                                    <div className="row g-0">
+                                        {otherServices.map((svc) => (
+                                            <div key={svc.id} className="col-md-6 bpd-svc-list-col">
+                                                {renderServiceLink(
+                                                    svc,
+                                                    'bpd-svc-list-item',
+                                                    <>
+                                                        <i className={`${svc.icon || 'bi bi-grid'} bpd-svc-list-icon`} aria-hidden="true" />
+                                                        <div className="min-w-0 flex-grow-1">
+                                                            <h3 className="bpd-svc-list-title mb-0">{svc.name}</h3>
+                                                            {SERVICE_SHORT_COPY[svc.slug] && (
+                                                                <p className="bpd-svc-list-desc mb-0">{SERVICE_SHORT_COPY[svc.slug]}</p>
+                                                            )}
+                                                        </div>
+                                                        <i className="bi bi-arrow-right bpd-svc-list-arrow flex-shrink-0" aria-hidden="true" />
+                                                    </>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </section>
+                );
+            })()}
 
             {/* Galeri Kegiatan & Publikasi */}
             <section className="bpd-section-white py-5" aria-label="Galeri kegiatan dan publikasi Bapenda Kalsel">
@@ -454,47 +515,6 @@ export default function Home({
                     </div>
                 </section>
             )}
-
-            {/* Direktori UPPD */}
-            <section className="bpd-section-white py-5 border-top">
-                <div className="container">
-                    <div className="bpd-section-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
-                        <div>
-                            <h2 className="bpd-section-title">Direktori UPPD / Samsat Kalimantan Selatan</h2>
-                            <p className="text-muted mb-0">
-                                Unit Pelayanan Pendapatan Daerah di kabupaten dan kota se-Kalimantan Selatan.
-                            </p>
-                        </div>
-                        <Link href="/uppd" className="btn btn-outline-dark btn-sm px-3">
-                            Lihat {totalUppd} UPPD <i className="bi bi-arrow-right ms-1" aria-hidden="true" />
-                        </Link>
-                    </div>
-
-                    <div className="bpd-uppd-directory-list">
-                        <div className="row g-0">
-                            {uppds.map((uppd) => (
-                                <div key={uppd.id} className="col-md-6">
-                                    <div className="bpd-uppd-dir-item">
-                                        <div className="d-flex justify-content-between align-items-baseline gap-2 mb-1">
-                                            <span className="bpd-uppd-dir-regency">{uppd.regency}</span>
-                                            <span className="bpd-uppd-dir-code">{uppd.code}</span>
-                                        </div>
-                                        <h3 className="h6 fw-bold text-dark mb-2">{uppd.name}</h3>
-                                        <p className="small text-muted mb-1">
-                                            <i className="bi bi-geo-alt me-1 text-secondary" aria-hidden="true" />
-                                            {uppd.address}
-                                        </p>
-                                        <p className="small text-muted mb-0">
-                                            <i className="bi bi-telephone me-1 text-secondary" aria-hidden="true" />
-                                            {uppd.phone || '-'}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <LightboxModal
                 show={Boolean(lightbox)}

@@ -490,5 +490,15 @@ class PortalSmokeTest extends TestCase
 
         $this->actingAs($admin)->get('/admin/reports/news?start_date=2026-12-15&end_date=2026-12-01')
             ->assertSessionHasErrors('end_date');
+
+        $banner = \App\Models\Banner::firstOrFail();
+        $originalBannerImage = $banner->image;
+        $this->actingAs($admin)->put('/admin/banners/' . $banner->id, [
+            'title' => $banner->title . ' (Updated)',
+            'image' => null,
+            'sort_order' => $banner->sort_order,
+            'is_active' => $banner->is_active ? 1 : 0,
+        ])->assertRedirect('/admin/banners');
+        $this->assertSame($originalBannerImage, $banner->fresh()->image);
     }
 }

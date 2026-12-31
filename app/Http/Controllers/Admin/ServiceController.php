@@ -29,8 +29,8 @@ class ServiceController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'icon' => ['required', 'string', 'max:80'],
-            'short_description' => ['required', 'string'],
-            'detail_content' => ['nullable', 'string'],
+            'short_description' => ['required', 'string', 'max:500'],
+            'detail_content' => ['nullable', 'string', 'max:10000'],
             'category' => ['required', 'in:samsat,pajak_daerah'],
             'sort_order' => ['required', 'integer', 'min:1'],
         ]);
@@ -54,8 +54,8 @@ class ServiceController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'icon' => ['required', 'string', 'max:80'],
-            'short_description' => ['required', 'string'],
-            'detail_content' => ['nullable', 'string'],
+            'short_description' => ['required', 'string', 'max:500'],
+            'detail_content' => ['nullable', 'string', 'max:10000'],
             'category' => ['required', 'in:samsat,pajak_daerah'],
             'sort_order' => ['required', 'integer', 'min:1'],
         ]);

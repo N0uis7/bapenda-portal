@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\InfoPageController as AdminInfoPageController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\ProfilePageController as AdminProfilePageController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\UppdController as AdminUppdController;
@@ -113,6 +114,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,operator
         Route::delete('/complaints/{complaint}', [AdminComplaintController::class, 'destroy'])->name('complaints.destroy');
         Route::resource('uppds', AdminUppdController::class)->except(['show']);
         Route::resource('services', AdminServiceController::class)->except(['show']);
+        Route::get('/profil', [AdminProfilePageController::class, 'index'])->name('profil.index');
+        Route::get('/profil/{profilePage}/edit', [AdminProfilePageController::class, 'edit'])->name('profil.edit');
+        Route::put('/profil/{profilePage}', [AdminProfilePageController::class, 'update'])->name('profil.update');
         Route::resource('users', AdminUserController::class)->except(['show']);
         Route::get('/reports/activities', [AdminReportController::class, 'activities'])->name('reports.activities');
     });

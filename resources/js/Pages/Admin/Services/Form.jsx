@@ -33,22 +33,50 @@ export default function AdminServicesForm({ service = null }) {
                     <div className="row g-3">
                         <div className="col-md-6">
                             <label className="form-label small fw-semibold">Nama Layanan <span className="text-danger">*</span></label>
-                            <input type="text" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} className="form-control" required />
+                            <input
+                                type="text"
+                                value={form.data.name}
+                                onChange={(e) => form.setData('name', e.target.value)}
+                                className={`form-control${form.errors.name ? ' is-invalid' : ''}`}
+                                required
+                            />
+                            {form.errors.name && <div className="invalid-feedback">{form.errors.name}</div>}
                         </div>
                         <div className="col-md-3">
                             <label className="form-label small fw-semibold">Kategori <span className="text-danger">*</span></label>
-                            <select value={form.data.category} onChange={(e) => form.setData('category', e.target.value)} className="form-select" required>
+                            <select
+                                value={form.data.category}
+                                onChange={(e) => form.setData('category', e.target.value)}
+                                className={`form-select${form.errors.category ? ' is-invalid' : ''}`}
+                                required
+                            >
                                 <option value="samsat">Layanan Samsat</option>
                                 <option value="pajak_daerah">Pajak Daerah</option>
                             </select>
+                            {form.errors.category && <div className="invalid-feedback">{form.errors.category}</div>}
                         </div>
                         <div className="col-md-3">
                             <label className="form-label small fw-semibold">Urutan <span className="text-danger">*</span></label>
-                            <input type="number" min="1" value={form.data.sort_order} onChange={(e) => form.setData('sort_order', e.target.value)} className="form-control" required />
+                            <input
+                                type="number"
+                                min="1"
+                                value={form.data.sort_order}
+                                onChange={(e) => form.setData('sort_order', e.target.value)}
+                                className={`form-control${form.errors.sort_order ? ' is-invalid' : ''}`}
+                                required
+                            />
+                            {form.errors.sort_order && <div className="invalid-feedback">{form.errors.sort_order}</div>}
                         </div>
                         <div className="col-md-6">
                             <label className="form-label small fw-semibold">Kelas Ikon Bootstrap <span className="text-danger">*</span></label>
-                            <input type="text" value={form.data.icon} onChange={(e) => form.setData('icon', e.target.value)} className="form-control" required />
+                            <input
+                                type="text"
+                                value={form.data.icon}
+                                onChange={(e) => form.setData('icon', e.target.value)}
+                                className={`form-control${form.errors.icon ? ' is-invalid' : ''}`}
+                                required
+                            />
+                            {form.errors.icon && <div className="invalid-feedback">{form.errors.icon}</div>}
                         </div>
                         <div className="col-md-6 d-flex align-items-end">
                             <div className="form-check form-switch mb-2">
@@ -58,11 +86,24 @@ export default function AdminServicesForm({ service = null }) {
                         </div>
                         <div className="col-12">
                             <label className="form-label small fw-semibold">Deskripsi Singkat <span className="text-danger">*</span></label>
-                            <textarea rows="3" value={form.data.short_description} onChange={(e) => form.setData('short_description', e.target.value)} className="form-control" required />
+                            <textarea
+                                rows="3"
+                                value={form.data.short_description}
+                                onChange={(e) => form.setData('short_description', e.target.value)}
+                                className={`form-control${form.errors.short_description ? ' is-invalid' : ''}`}
+                                required
+                            />
+                            {form.errors.short_description && <div className="invalid-feedback">{form.errors.short_description}</div>}
                         </div>
                         <div className="col-12">
                             <label className="form-label small fw-semibold">Konten Detail (Opsional)</label>
-                            <textarea rows="4" value={form.data.detail_content} onChange={(e) => form.setData('detail_content', e.target.value)} className="form-control" />
+                            <textarea
+                                rows="4"
+                                value={form.data.detail_content}
+                                onChange={(e) => form.setData('detail_content', e.target.value)}
+                                className={`form-control${form.errors.detail_content ? ' is-invalid' : ''}`}
+                            />
+                            {form.errors.detail_content && <div className="invalid-feedback">{form.errors.detail_content}</div>}
                         </div>
                         <div className="col-12 pt-2 d-flex gap-2">
                             <button type="submit" className="btn btn-primary px-4" disabled={form.processing}>

@@ -98,8 +98,8 @@ class DataPpidSeeder extends Seeder
             ],
         ];
 
-        $this->seedSection('data', base_path('konten_layanan_informasi.json'), $dataDefinitions);
-        $this->seedSection('ppid', base_path('konten_ppid.json'), $ppidDefinitions);
+        $this->seedSection('data', database_path('data/konten_layanan_informasi.json'), $dataDefinitions);
+        $this->seedSection('ppid', database_path('data/konten_ppid.json'), $ppidDefinitions);
     }
 
     private function seedSection(string $section, string $jsonPath, array $definitions): void

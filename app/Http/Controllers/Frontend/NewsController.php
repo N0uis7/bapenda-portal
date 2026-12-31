@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\News;
+use App\Services\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -104,7 +105,7 @@ class NewsController extends Controller
                 'title' => $news->title,
                 'slug' => $news->slug,
                 'excerpt' => $news->excerpt,
-                'content' => $news->content,
+                'content' => HtmlSanitizer::sanitize($news->content),
                 'thumbnail_url' => $news->thumbnail_url,
                 'category_name' => $news->category?->name ?? 'Berita',
                 'category_slug' => $news->category?->slug ?? '',

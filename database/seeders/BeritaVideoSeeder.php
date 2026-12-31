@@ -11,7 +11,7 @@ class BeritaVideoSeeder extends Seeder
 {
     public function run(): void
     {
-        $jsonPath = base_path('berita_video.json');
+        $jsonPath = database_path('data/berita_video.json');
         if (! File::exists($jsonPath)) {
             $this->command?->warn("File berita_video.json tidak ditemukan di {$jsonPath}.");
             return;

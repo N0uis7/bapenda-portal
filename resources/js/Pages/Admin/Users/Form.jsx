@@ -30,25 +30,52 @@ export default function AdminUsersForm({ user = null }) {
                 <form onSubmit={handleSubmit}>
                     <div className="mb-3">
                         <label className="form-label small fw-semibold">Nama Lengkap <span className="text-danger">*</span></label>
-                        <input type="text" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} className="form-control" required />
+                        <input
+                            type="text"
+                            value={form.data.name}
+                            onChange={(e) => form.setData('name', e.target.value)}
+                            className={`form-control${form.errors.name ? ' is-invalid' : ''}`}
+                            required
+                        />
+                        {form.errors.name && <div className="invalid-feedback">{form.errors.name}</div>}
                     </div>
                     <div className="mb-3">
                         <label className="form-label small fw-semibold">Email <span className="text-danger">*</span></label>
-                        <input type="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} className="form-control" required />
+                        <input
+                            type="email"
+                            value={form.data.email}
+                            onChange={(e) => form.setData('email', e.target.value)}
+                            className={`form-control${form.errors.email ? ' is-invalid' : ''}`}
+                            required
+                        />
+                        {form.errors.email && <div className="invalid-feedback">{form.errors.email}</div>}
                     </div>
                     <div className="mb-3">
                         <label className="form-label small fw-semibold">
                             Kata Sandi {isEdit ? '(Kosongkan jika tidak diubah)' : <span className="text-danger">*</span>}
                         </label>
-                        <input type="password" value={form.data.password} onChange={(e) => form.setData('password', e.target.value)} className="form-control" required={!isEdit} />
+                        <input
+                            type="password"
+                            value={form.data.password}
+                            onChange={(e) => form.setData('password', e.target.value)}
+                            className={`form-control${form.errors.password ? ' is-invalid' : ''}`}
+                            required={!isEdit}
+                        />
+                        {form.errors.password && <div className="invalid-feedback">{form.errors.password}</div>}
                         <div className="form-text">Minimal 8 karakter, kombinasi huruf besar, huruf kecil, dan angka.</div>
                     </div>
                     <div className="mb-3">
                         <label className="form-label small fw-semibold">Role <span className="text-danger">*</span></label>
-                        <select value={form.data.role} onChange={(e) => form.setData('role', e.target.value)} className="form-select" required>
+                        <select
+                            value={form.data.role}
+                            onChange={(e) => form.setData('role', e.target.value)}
+                            className={`form-select${form.errors.role ? ' is-invalid' : ''}`}
+                            required
+                        >
                             <option value="operator">Operator</option>
                             <option value="admin">Admin</option>
                         </select>
+                        {form.errors.role && <div className="invalid-feedback">{form.errors.role}</div>}
                     </div>
                     <div className="mb-4">
                         <div className="form-check form-switch">
